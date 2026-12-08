@@ -2304,7 +2304,7 @@ async function handleSubmission() {
     });
     if (r.ok) {
       msg.style.color = 'var(--sage)';
-      msg.textContent = '✦ Received. Thank you — we'll be in touch if it's a fit.';
+      msg.textContent = "✦ Received. Thank you — we'll be in touch if it's a fit.";
       ['sub-what','sub-link','sub-why','sub-name','sub-email'].forEach(id => { document.getElementById(id).value = ''; });
     } else { throw new Error(); }
   } catch(e) {

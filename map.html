@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // THEME INIT — runs before paint (same key as the rest of KIN-NECT)
+  (function(){
+    try {
+      var t = localStorage.getItem('kin-theme');
+      if (t === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — KIN-NECT</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0D0A06;
+    --cream: #F5EDD8;
+    --blush: #E8C9A0;
+    --ochre: #C8732A;
+    --sage: #6B7C5E;
+    --sea: #130E08;
+    --land: #2B1C10;
+    --land-hi: #5A3416;
+    --border: rgba(232,184,75,0.16);
+    --card: rgba(44,26,14,0.5);
+  }
+  html.light-mode {
+    --night: #F7F1E6;
+    --cream: #1A0E06;
+    --blush: #3A2010;
+    --ochre: #B8621A;
+    --sage: #3A5830;
+    --sea: #EDE4D4;
+    --land: #D8C9B0;
+    --land-hi: #E6B988;
+    --border: rgba(184,98,26,0.25);
+    --card: #F9F4EB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--night); }
+  body {
+    background: var(--night);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.2rem 2rem; border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900;
+    letter-spacing: 0.15em; color: var(--ochre); text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); font-style: italic; font-weight: 400; }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .mono {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .nav-link { color: var(--blush); text-decoration: none; opacity: 0.8; padding: 0.6rem 0; }
+  .nav-link:hover { color: var(--ochre); opacity: 1; }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border); border-radius: 20px;
+    padding: 0.55rem 0.9rem; cursor: pointer; color: var(--blush); opacity: 0.85;
+  }
+  .theme-toggle:hover { opacity: 1; border-color: var(--ochre); }
+
+  /* HEADER */
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+  .head { padding: 3rem 0 1.5rem; }
+  .eyebrow { color: var(--ochre); display: block; margin-bottom: 0.8rem; }
+  h1 {
+    font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.05;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+  }
+  h1 em { color: var(--ochre); font-style: italic; }
+  .sub { font-size: 1.15rem; color: var(--blush); opacity: 0.8; margin-top: 0.8rem; max-width: 560px; line-height: 1.6; }
+
+  /* CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.6rem 0 1.4rem; }
+  .chip {
+    min-height: 44px; padding: 0 1.2rem; background: transparent; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 22px; color: var(--blush);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .chip:hover { border-color: var(--ochre); color: var(--ochre); }
+  .chip[aria-pressed="true"] { background: var(--ochre); border-color: var(--ochre); color: var(--night); }
+
+  /* STAGE */
+  .stage { display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; padding-bottom: 5rem; }
+  .map-wrap {
+    position: relative; border: 1px solid var(--border); background: var(--sea);
+    height: clamp(420px, 72vh, 680px); overflow: hidden;
+    background-image: radial-gradient(ellipse at 50% 40%, rgba(200,115,42,0.10), transparent 70%);
+  }
+  #map { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  #map.zoomed { touch-action: none; cursor: grab; }
+  #map.zoomed:active { cursor: grabbing; }
+  .map-msg {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem; color: var(--blush); font-style: italic; font-size: 1.1rem;
+  }
+  .ctrls { position: absolute; right: 0.8rem; bottom: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .ctrl {
+    width: 44px; height: 44px; background: var(--sea); border: 1px solid var(--border);
+    color: var(--cream); cursor: pointer; font-size: 1.2rem; line-height: 1;
+  }
+  .ctrl:hover { border-color: var(--ochre); color: var(--ochre); }
+  .hint { position: absolute; left: 0.9rem; bottom: 0.8rem; color: var(--blush); opacity: 0.5; font-size: 0.55rem; }
+
+  /* MAP DRAWING */
+  .sea { fill: var(--sea); }
+  .graticule { fill: none; stroke: var(--border); stroke-width: 0.5; opacity: 0.5; vector-effect: non-scaling-stroke; }
+  .land { fill: var(--land); transition: fill 0.4s; }
+  .land.hi { fill: var(--land-hi); }
+  .borders { fill: none; stroke: var(--night); stroke-width: 0.6; vector-effect: non-scaling-stroke; opacity: 0.9; }
+  .pin { cursor: pointer; }
+  .pin .core { fill: var(--ochre); stroke: var(--night); stroke-width: 1.5; }
+  .pin .pulse { fill: var(--ochre); opacity: 0; animation: pulse 2.6s ease-out infinite; }
+  .pin text {
+    font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    fill: var(--cream); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; stroke-linejoin: round;
+  }
+  .pin:hover .core, .pin:focus-visible .core { fill: var(--cream); }
+  .spot { cursor: pointer; }
+  .spot circle { fill: var(--cream); stroke: var(--ochre); stroke-width: 2; }
+  .spot text {
+    font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600;
+    fill: var(--cream); paint-order: stroke; stroke: var(--sea); stroke-width: 3.5px; stroke-linejoin: round;
+  }
+  @keyframes pulse { from { r: 5; opacity: 0.55; } to { r: 22; opacity: 0; } }
+
+  /* PANEL */
+  .panel {
+    border: 1px solid var(--border); background: var(--card); padding: 1.8rem;
+    height: clamp(420px, 72vh, 680px); overflow-y: auto;
+  }
+  .panel h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin-bottom: 0.4rem; }
+  .panel .meta { color: var(--sage); display: block; margin-bottom: 1.4rem; font-size: 0.6rem; }
+  .panel .back {
+    background: none; border: none; cursor: pointer; color: var(--ochre);
+    padding: 0.6rem 0; margin-bottom: 0.6rem; font-size: 0.6rem;
+  }
+  .panel .back:hover { text-decoration: underline; }
+  .hot-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.2rem; }
+  .hot-btn {
+    width: 100%; text-align: left; background: transparent; cursor: pointer;
+    border: 1px solid var(--border); padding: 1rem 1.1rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .hot-btn:hover { border-color: var(--ochre); background: rgba(200,115,42,0.07); }
+  .hot-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+  .hot-count { color: var(--sage); font-size: 0.55rem; white-space: nowrap; }
+  .panel p.lede { font-size: 1.05rem; color: var(--blush); opacity: 0.85; line-height: 1.7; }
+  .spot-card { border-left: 2px solid var(--ochre); padding: 0.2rem 0 0.2rem 1.1rem; margin-bottom: 1.8rem; }
+  .spot-tag { color: var(--ochre); font-size: 0.55rem; display: block; margin-bottom: 0.4rem; }
+  .spot-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .spot-desc { font-size: 1rem; line-height: 1.65; color: var(--blush); opacity: 0.85; margin-bottom: 0.8rem; }
+  .spot-addr { font-size: 0.95rem; color: var(--sage); font-style: italic; margin-bottom: 0.8rem; }
+  .spot-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .spot-links a {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem;
+    border: 1px solid var(--ochre); color: var(--ochre); text-decoration: none; font-size: 0.55rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .spot-links a:hover { background: var(--ochre); color: var(--night); }
+  .empty { border: 1px dashed var(--border); padding: 1.4rem; color: var(--blush); opacity: 0.7; font-style: italic; line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.2rem; }
+    .wrap { padding: 0 1.2rem; }
+    .stage { grid-template-columns: 1fr; }
+    .map-wrap { height: clamp(320px, 62vw, 460px); }
+    .panel { height: auto; max-height: none; }
+    .hint { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin .pulse { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">KIN<span>-</span>NECT</a>
+  <div class="nav-right">
+    <a class="nav-link mono" href="community-portal.html">← Portal</a>
+    <button class="theme-toggle mono" id="theme-btn" type="button">☀ Light</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="head">
+    <span class="eyebrow mono">✦ Destinations</span>
+    <h1>KIN <em>Destinations</em></h1>
+    <p class="sub">Places to eat, move and gather around the world. Pick a hotspot to zoom in.</p>
+  </header>
+
+  <div class="chips" id="chips" role="group" aria-label="Choose a hotspot"></div>
+
+  <div class="stage">
+    <div class="map-wrap" id="map-wrap">
+      <svg id="map" role="img" aria-label="World map with hotspots in London, Amsterdam, New York and Jamaica"></svg>
+      <div class="map-msg" id="map-msg">Loading the map…</div>
+      <div class="ctrls">
+        <button class="ctrl" id="z-in" type="button" aria-label="Zoom in">+</button>
+        <button class="ctrl" id="z-out" type="button" aria-label="Zoom out">−</button>
+        <button class="ctrl" id="z-reset" type="button" aria-label="Back to the world view">⌂</button>
+      </div>
+      <span class="hint mono">Ctrl + scroll to zoom · drag to pan when zoomed</span>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+/* ────────────────────────────────────────────────────────────
+   EDIT HERE: hotspots and the places inside them.
+   ll = [longitude, latitude]   span = how many degrees of map to show when zoomed
+   iso = numeric country code to tint on the map (826 UK, 528 NL, 840 USA, 388 Jamaica)
+   A spot with an "ll" gets a dot on the map; without one it only appears in the list.
+   ──────────────────────────────────────────────────────────── */
+const PLACES = [
+  {
+    id: "london", name: "London", country: "United Kingdom", ll: [-0.1278, 51.5074], span: 1.2, iso: "826", labelLeft: true,
+    spots: [
+      {
+        name: "Isofi", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Shai Space", type: "Music venue",
+        desc: "Community-led music venue in Peckham, centred on deep listening, connection and time spent with sound.",
+        address: "Studio 4, 17 Latona Road, Peckham, SE15 6RX", ll: [-0.0702, 51.4745],
+        links: [
+          { label: "Events", url: "https://www.tickettailor.com/events/shaispace" },
+          { label: "Directions", url: "https://www.google.com/maps/search/?api=1&query=Studio+4+17+Latona+Rd+London+SE15+6RX" }
+        ]
+      },
+      {
+        name: "R3 Impact", type: "Community interest company",
+        desc: "Uses psychologically informed methods to support people aged 11 to 30 who are at risk of, or already involved with, the justice system.",
+        address: "", ll: null,
+        links: [ { label: "Website", url: "https://r3impact.co.uk/" } ]
+      },
+      {
+        name: "SNMS", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "ADHD Babes", type: "Support group",
+        desc: "A support group for Black women and Black non-binary people of African-Caribbean descent with ADHD.",
+        address: "", ll: null,
+        links: [ { label: "Website", url: "https://www.adhdbabes.com/" } ]
+      },
+      {
+        name: "Nuff Yoga", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Yes Gurl", type: "Community",
+        desc: "A friendship-first platform and community that helps women meet, connect and build meaningful relationships, online and in real life.",
+        address: "", ll: null, links: []
+      },
+      {
+        name: "Fund Her Ship", type: "Funding", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Orrii", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Fiksy", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Mind the Skin", type: "Listing", desc: "", address: "", ll: null, links: []
+      },
+      {
+        name: "Bud2Bloom", type: "Listing", desc: "", address: "", ll: null, links: []
+      }
+    ]
+  },
+  {
+    id: "amsterdam", name: "Amsterdam", country: "Netherlands", ll: [4.9041, 52.3676], span: 2.6, iso: "528",
+    spots: [
+      {
+        name: "TerraZen Centre", type: "Food",
+        desc: "Family-run, 100% plant-based Japanese and Jamaican restaurant near Amsterdam Centraal.",
+        address: "Sint Jacobsstraat 19h, 1012 NC Amsterdam", ll: [4.8955, 52.3768],
+        links: [
+          { label: "Reserve", url: "https://terrazencentre.nl/reserveren" },
+          { label: "Directions", url: "https://www.google.com/maps/search/?api=1&query=Sint+Jacobsstraat+19h+1012NC+Amsterdam" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "new-york", name: "New York", country: "United States", ll: [-74.006, 40.7128], span: 2.6, iso: "840",
+    spots: [
+      {
+        name: "Traphaus", type: "Fitness",
+        desc: "Two-floor fitness studio with 50-minute workouts set to trap and house music.",
+        address: "121 Ludlow Street, Lower East Side", ll: [-73.9876, 40.7202],
+        links: [
+          { label: "Book a class", url: "https://traphausfit.com/#week" },
+          { label: "First class", url: "https://traphausfit.com/first-class.html" },
+          { label: "Directions", url: "https://www.google.com/maps/search/?api=1&query=121+Ludlow+Street+New+York+NY" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "jamaica", name: "Jamaica", country: "Jamaica", ll: [-77.3, 18.15], span: 4.2, iso: "388",
+    spots: [
+      {
+        name: "Lemongrass JA", type: "Instagram",
+        desc: "Find them on Instagram.",
+        address: "", ll: null,
+        links: [
+          { label: "Instagram", url: "https://www.instagram.com/lemongrass_ja/" }
+        ]
+      }
+    ]
+  }
+];
+
+/* ── state ── */
+const byId = Object.fromEntries(PLACES.map(p => [p.id, p]));
+let current = "world";
+let world = null, projection = null, W = 0, H = 0, K = 1;
+let svg, zoomLayer, pinLayer, spotLayer, zoomBehaviour;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const $ = id => document.getElementById(id);
+const plural = n => n + (n === 1 ? " spot" : " spots");
+
+/* ── chips + panel ── */
+function buildChips() {
+  const box = $("chips");
+  box.innerHTML = "";
+  const all = [{ id: "world", name: "World" }].concat(PLACES);
+  all.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip mono"; b.dataset.id = p.id; b.textContent = p.name;
+    b.addEventListener("click", () => go(p.id));
+    box.appendChild(b);
+  });
+}
+
+function renderPanel() {
+  const panel = $("panel");
+  if (current === "world") {
+    panel.innerHTML =
+      '<span class="meta mono">All hotspots</span>' +
+      "<h2>Around the world</h2>" +
+      '<p class="lede">Choose a hotspot on the map, or from the list.</p>' +
+      '<ul class="hot-list">' +
+      PLACES.map(p =>
+        '<li><button class="hot-btn" type="button" data-go="' + p.id + '">' +
+        '<span class="hot-name">' + p.name + "</span>" +
+        '<span class="hot-count mono">' + (p.spots.length ? plural(p.spots.length) : "Coming soon") + "</span>" +
+        "</button></li>").join("") +
+      "</ul>";
+  } else {
+    const p = byId[current];
+    panel.innerHTML =
+      '<button class="back mono" type="button" data-go="world">← All hotspots</button>' +
+      '<span class="meta mono">' + p.country + "</span>" +
+      "<h2>" + p.name + "</h2>" +
+      (p.spots.length ? "" : '<div class="empty">No spots here yet. This one is coming soon.</div>') +
+      p.spots.map(s =>
+        '<div class="spot-card">' +
+        '<span class="spot-tag mono">' + s.type + "</span>" +
+        '<div class="spot-name">' + s.name + "</div>" +
+        (s.desc ? '<p class="spot-desc">' + s.desc + "</p>" : "") +
+        (s.address ? '<p class="spot-addr">' + s.address + "</p>" : "") +
+        (s.links && s.links.length
+          ? '<div class="spot-links mono">' +
+            s.links.map(l => '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + "</a>").join("") +
+            "</div>"
+          : "") +
+        "</div>").join("");
+  }
+  panel.scrollTop = 0;
+  panel.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => go(el.dataset.go)));
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.id === current)));
+}
+
+/* ── map ── */
+function drawMap() {
+  const wrap = $("map-wrap");
+  W = wrap.clientWidth; H = wrap.clientHeight;
+  if (!world || !W || !H) return;
+
+  svg = d3.select("#map");
+  svg.selectAll("*").remove();
+  svg.attr("viewBox", [0, 0, W, H]);
+
+  projection = d3.geoEqualEarth().fitExtent([[6, 6], [W - 6, H - 6]], { type: "Sphere" });
+  const path = d3.geoPath(projection);
+
+  zoomLayer = svg.append("g");
+  zoomLayer.append("path").attr("class", "sea").attr("d", path({ type: "Sphere" }));
+  zoomLayer.append("path").attr("class", "graticule").attr("d", path(d3.geoGraticule10()));
+
+  const countries = topojson.feature(world, world.objects.countries).features;
+  const hiIds = new Set(PLACES.map(p => p.iso));
+  zoomLayer.append("g").selectAll("path").data(countries).join("path")
+    .attr("class", d => "land" + (hiIds.has(String(d.id)) ? " hi" : ""))
+    .attr("d", path);
+  zoomLayer.append("path").attr("class", "borders")
+    .attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a !== b)));
+
+  spotLayer = zoomLayer.append("g");
+  pinLayer = zoomLayer.append("g");
+
+  const pins = pinLayer.selectAll("g.pin").data(PLACES).join("g")
+    .attr("class", "pin").attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", d => "Zoom to " + d.name)
+    .attr("transform", d => "translate(" + projection(d.ll) + ")")
+    .on("click", (e, d) => go(d.id))
+    .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(d.id); } });
+  const inner = pins.append("g").attr("class", "scaler");
+  inner.append("circle").attr("class", "pulse").attr("r", 5);
+  inner.append("circle").attr("class", "core").attr("r", 5.5);
+  inner.append("circle").attr("r", 18).attr("fill", "transparent");
+  inner.append("text").attr("x", d => d.labelLeft ? -12 : 12).attr("y", 4)
+    .attr("text-anchor", d => d.labelLeft ? "end" : "start").text(d => d.name);
+
+  zoomBehaviour = d3.zoom()
+    .scaleExtent([1, 150])
+    .translateExtent([[0, 0], [W, H]])
+    .filter(e => {
+      if (e.type === "wheel") return e.ctrlKey;
+      if (e.type === "dblclick") return false;
+      return !e.button && K > 1.01;
+    })
+    .on("zoom", e => {
+      K = e.transform.k;
+      zoomLayer.attr("transform", e.transform);
+      svg.selectAll(".scaler").attr("transform", "scale(" + 1 / K + ")");
+      svg.classed("zoomed", K > 1.01);
+    });
+  svg.call(zoomBehaviour);
+
+  drawSpots();
+  // restore the current view after a resize
+  K = 1;
+  applyView(current, true);
+}
+
+function drawSpots() {
+  spotLayer.selectAll("*").remove();
+  // the active hotspot pin steps aside so it does not sit on top of its own spots
+  pinLayer.selectAll("g.pin").style("display", d => (d.id === current && d.spots.some(s => s.ll &&
+      Math.abs(s.ll[0] - d.ll[0]) < 0.05 && Math.abs(s.ll[1] - d.ll[1]) < 0.05)) ? "none" : null);
+  if (current === "world") return;
+  const spots = byId[current].spots.filter(s => s.ll);
+  const g = spotLayer.selectAll("g.spot").data(spots).join("g")
+    .attr("class", "spot").attr("transform", d => "translate(" + projection(d.ll) + ")");
+  const inner = g.append("g").attr("class", "scaler").attr("transform", "scale(" + 1 / K + ")");
+  inner.append("circle").attr("r", 5);
+  inner.append("text").attr("x", 11).attr("y", 5).text(d => d.name);
+}
+
+function targetTransform(id) {
+  if (id === "world") return d3.zoomIdentity;
+  const p = byId[id];
+  const pt = projection(p.ll);
+  const ppd = Math.abs(projection([p.ll[0] + 1, p.ll[1]])[0] - pt[0]);
+  const k = Math.max(1, Math.min(150, (W * 0.6) / (p.span * ppd)));
+  return d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-pt[0], -pt[1]);
+}
+
+function applyView(id, instant) {
+  if (!svg) return;
+  const t = targetTransform(id);
+  const sel = (instant || reduceMotion) ? svg : svg.transition().duration(1700).ease(d3.easeCubicInOut);
+  // the zoom filter blocks programmatic drags only for user input, so this always applies
+  sel.call(zoomBehaviour.transform, t);
+}
+
+function go(id) {
+  if (id !== "world" && !byId[id]) id = "world";
+  current = id;
+  try { history.replaceState(null, "", id === "world" ? location.pathname + location.search : "#" + id); } catch (e) {}
+  renderPanel();
+  if (svg) { drawSpots(); applyView(id); }
+  if (id !== "world") {
+    $("map-wrap").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+}
+
+/* ── controls ── */
+function bindControls() {
+  $("z-in").addEventListener("click", () => svg && svg.transition().duration(350).call(zoomBehaviour.scaleBy, 1.8));
+  $("z-out").addEventListener("click", () => svg && svg.transition().duration(350).call(zoomBehaviour.scaleBy, 1 / 1.8));
+  $("z-reset").addEventListener("click", () => go("world"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && current !== "world") go("world"); });
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawMap, 150); });
+
+  const btn = $("theme-btn");
+  const light = () => document.documentElement.classList.contains("light-mode");
+  btn.textContent = light() ? "☾ Dark" : "☀ Light";
+  btn.addEventListener("click", () => {
+    document.documentElement.classList.toggle("light-mode");
+    btn.textContent = light() ? "☾ Dark" : "☀ Light";
+    try { localStorage.setItem("kin-theme", light() ? "light" : "dark"); } catch (e) {}
+  });
+}
+
+/* ── boot ── */
+buildChips();
+bindControls();
+const startId = location.hash.replace("#", "");
+current = byId[startId] ? startId : "world";
+renderPanel();
+
+fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
+  .then(r => { if (!r.ok) throw new Error("map data " + r.status); return r.json(); })
+  .then(data => { world = data; $("map-msg").remove(); drawMap(); })
+  .catch(() => { $("map-msg").textContent = "The map could not load. You can still use the list on the right."; });
+</script>
+</body>
+</html>

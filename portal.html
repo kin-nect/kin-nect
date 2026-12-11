@@ -1727,14 +1727,14 @@ boot();
 
   function banner(label) { return '<span class="view-banner founder">' + label + '</span>'; }
   window.dynamicPanels = window.dynamicPanels || {};
-  window.dynamicPanels["k-world"] = function (el) {
-    el.innerHTML = '<div class="ph">' + banner("✦ In development") + '<div class="pe">The map</div><div class="pt">KIN-World</div><div class="ps">A world map of conscious spaces that zooms into London, Amsterdam, New York and Jamaica.</div></div>' +
-      '<a class="sbtn" href="map.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open the map ✦</a>';
-  };
-  window.dynamicPanels["f-divine"] = function (el) {
-    el.innerHTML = '<div class="ph">' + banner("✦ In development") + '<div class="pe">18+ · Future pillar</div><div class="pt">Divine Play</div><div class="ps">Conscious sexuality, intimacy and education. Not live yet, concept only.</div></div>' +
-      '<a class="sbtn" href="divine-play.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open Divine Play ✦</a>';
-  };
+  function embed(el, label, eyebrow, title, src) {
+    el.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem">' +
+      '<div><span class="view-banner founder">' + label + '</span> <b style="font-family:Playfair Display,serif;font-size:1.3rem;margin-left:.5rem">' + title + '</b></div>' +
+      '<a class="sbtn" href="' + src + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open in new tab ↗</a></div>' +
+      '<iframe src="' + src + '?embed=1" title="' + title + '" style="width:100%;height:calc(100vh - 8rem);min-height:520px;border:1px solid rgba(232,184,75,.2);background:#0D0A06" loading="lazy"></iframe>';
+  }
+  window.dynamicPanels["k-world"] = function (el) { embed(el, "✦ In development", "The map", "KIN-World", "map.html"); };
+  window.dynamicPanels["f-divine"] = function (el) { embed(el, "✦ In development · 18+", "Future pillar", "Divine Play", "divine-play.html"); };
 })();
 </script>
 </body>

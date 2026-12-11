@@ -414,6 +414,8 @@
     .page-header, .calendar-layout, .submit-section { padding-left: 1.5rem; padding-right: 1.5rem; }
   }
 </style>
+<style>html.embed nav,html.embed footer{display:none!important}</style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
 </head>
 <body>
 
@@ -447,6 +449,25 @@
       <button class="filter-btn" onclick="setFilter(this,'moon')">🌕 Moon Cycles</button>
       <button class="filter-btn" onclick="setFilter(this,'seasonal')">🌱 Seasonal</button>
       <button class="filter-btn" onclick="setFilter(this,'workshop')">✍🏾 Workshops</button>
+    </div>
+
+    <!-- DATE TBC -->
+    <div class="month-section">
+      <div class="month-header">✦ Autumn 2026 · Date TBC</div>
+
+      <div class="event-row" data-etag="spiritual">
+        <div class="event-date"><span class="event-day">TBC</span><span class="event-mon">Autumn</span></div>
+        <div>
+          <span class="event-type-tag">🎧 Listening Session · In Person · Venue TBC</span>
+          <div class="event-name">KIN-NECT x ISO-4 — As Within, So Without</div>
+          <div class="event-detail">An intuitive listening experience in partnership with ISO-4. Details to follow — venue, full description and exact date coming soon. Be the first to know.</div>
+          <span class="event-location">📍 London — venue to be confirmed</span>
+        </div>
+        <div class="event-action">
+          <span class="event-price-tag">£15</span>
+          <button class="btn-ticket" style="opacity:0.5;cursor:not-allowed;" disabled>Tickets coming soon</button>
+        </div>
+      </div>
     </div>
 
     <!-- MAY 2026 -->

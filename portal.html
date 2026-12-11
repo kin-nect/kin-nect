@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Portal — KIN-NECT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0a06">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0d0a06;--card:#131008;--card2:#1a1208;--ochre:#c8732a;--cream:#e8dcc8;--muted:#8a7a5a;--dim:#5a4a3a;--border:rgba(232,220,200,0.08);--border2:rgba(232,220,200,0.15);}
@@ -138,9 +142,142 @@
   .musage{font-size:0.85rem;color:#c8b890;line-height:1.7;margin:0 0 1.25rem;}
   .mcaut{background:rgba(180,50,30,0.08);border:1px solid rgba(180,50,30,0.2);border-radius:4px;padding:10px 12px;}
   .mcaut p{margin:0;font-size:0.78rem;color:#a06050;line-height:1.5;}
+
+/* ═══ STUDIO LAYER ═══ */
+
+  /* ───────────── STUDIO LAYER (login, inbox, queue, editorial, calendar, team) ───────────── */
+  .k-login{position:fixed;inset:0;z-index:20000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto;}
+  .k-login.hide{display:none;}
+  .k-login-box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:2rem;}
+  .k-login-box h2{font-weight:normal;font-size:1.5rem;margin:1.25rem 0 .5rem;letter-spacing:.03em;}
+  .k-note{font-size:.92rem;color:var(--muted);line-height:1.6;margin-bottom:1.1rem;}
+  .k-note.warn{color:#c8a060;border-left:2px solid var(--ochre);padding-left:.8rem;}
+  .k-stack{display:flex;flex-direction:column;gap:.6rem;}
+  .k-msg{font-size:.9rem;min-height:1.2rem;margin-top:.8rem;color:var(--muted);}
+  .k-msg.err{color:#c07060;}
+  .k-msg.ok{color:#8FAE7A;}
+
+  .k-btn{background:var(--ochre);color:#0d0a06;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.3rem;border:1px solid var(--ochre);border-radius:2rem;cursor:pointer;font-weight:700;min-height:44px;transition:opacity .15s;}
+  .k-btn:hover{opacity:.88;}
+  .k-btn.ghost{background:transparent;color:var(--ochre);}
+  .k-btn.danger{background:transparent;color:#c07060;border-color:rgba(192,112,96,.5);}
+  .k-btn.small{min-height:36px;padding:.5rem 1rem;font-size:.62rem;}
+  .k-btn:disabled{opacity:.45;cursor:default;}
+  .k-btn:focus-visible,.k-tab:focus-visible,.k-item:focus-visible,.k-qcard:focus-visible,.k-day:focus-visible,.k-chip:focus-visible,.vt-btn:focus-visible,.fi:focus-visible{outline:2px solid var(--ochre);outline-offset:2px;}
+  .k-signout{background:none;border:none;color:var(--dim);font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:.4rem 0;display:block;margin-top:.4rem;}
+  .k-signout:hover{color:var(--muted);}
+
+  .k-mode{display:inline-block;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;border-radius:3px;margin-bottom:1.25rem;}
+  .k-mode.demo{background:rgba(200,160,96,.1);color:#c8a060;border:1px solid rgba(200,160,96,.25);}
+  .k-mode.live{background:rgba(107,124,94,.12);color:#8FAE7A;border:1px solid rgba(107,124,94,.25);}
+  .k-loading,.k-empty{color:var(--muted);font-style:italic;padding:1.25rem 0;font-size:.95rem;}
+  .k-empty{border:1px dashed var(--border2);border-radius:4px;padding:1.5rem;text-align:center;}
+
+  .k-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:1.1rem;}
+  .k-tabs{display:flex;gap:.45rem;flex-wrap:wrap;}
+  .k-tab,.k-chip{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem .9rem;border-radius:2rem;cursor:pointer;min-height:38px;}
+  .k-tab span{opacity:.6;margin-left:.3rem;}
+  .k-tab.on,.k-chip.on{border-color:var(--ochre);color:var(--ochre);background:rgba(200,115,42,.08);}
+  .k-tab:hover,.k-chip:hover{color:var(--cream);}
+
+  .k-list{display:flex;flex-direction:column;gap:.6rem;}
+  .k-item{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:.9rem 1.1rem;cursor:pointer;color:var(--cream);font-family:Georgia,serif;transition:border-color .15s;}
+  .k-item:hover{border-color:var(--border2);}
+  .k-ico{font-size:1.2rem;flex-shrink:0;}
+  .k-main{flex:1;min-width:0;}
+  .k-title{font-size:.98rem;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .k-sub{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--dim);margin-top:.25rem;letter-spacing:.05em;}
+  .k-pill{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem;border-radius:2px;white-space:nowrap;background:rgba(138,122,90,.14);color:var(--muted);}
+  .k-pill.new,.k-pill.scheduled,.k-pill.prep{background:rgba(200,115,42,.12);color:var(--ochre);}
+  .k-pill.accepted,.k-pill.published,.k-pill.live,.k-pill.ready{background:rgba(107,124,94,.16);color:#8FAE7A;}
+  .k-pill.rejected{background:rgba(192,112,96,.12);color:#c07060;}
+
+  .k-board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:.8rem;overflow-x:auto;padding-bottom:.5rem;align-items:start;}
+  .k-col{background:rgba(255,255,255,.015);border:1px solid var(--border);border-radius:4px;padding:.7rem;min-height:140px;}
+  .k-col h4{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:normal;margin-bottom:.7rem;display:flex;justify-content:space-between;}
+  .k-col h4 span{color:var(--dim);}
+  .k-qcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:.75rem;margin-bottom:.55rem;cursor:pointer;color:var(--cream);font-family:Georgia,serif;}
+  .k-qcard:hover{border-color:var(--border2);}
+  .k-qcard .k-tag{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre);opacity:.8;display:block;margin-bottom:.35rem;}
+  .k-qcard .k-qt{font-size:.9rem;line-height:1.35;word-break:break-word;}
+  .k-qcard .k-due{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);margin-top:.45rem;display:block;}
+
+  .k-form{display:flex;flex-direction:column;gap:1rem;max-width:720px;}
+  .k-form .fg{margin:0;}
+  .k-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .k-l{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);opacity:.85;display:block;margin:.9rem 0 .35rem;}
+  .k-form .k-l{margin:0 0 .35rem;}
+  .k-radios{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .k-radios label{display:flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border:1px solid var(--border);border-radius:2rem;cursor:pointer;font-size:.9rem;color:var(--muted);min-height:40px;}
+  .k-radios input{accent-color:#c8732a;}
+  .k-radios label:has(input:checked){border-color:var(--ochre);color:var(--ochre);}
+  .k-help{font-size:.85rem;color:var(--muted);line-height:1.55;}
+  .k-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem;}
+
+  .k-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+  .k-dow{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:center;padding:.3rem 0;}
+  .k-day{min-height:84px;background:var(--card);border:1px solid var(--border);border-radius:3px;padding:.35rem;text-align:left;cursor:pointer;color:var(--cream);font-family:Georgia,serif;display:flex;flex-direction:column;gap:2px;overflow:hidden;}
+  .k-day.out{opacity:.35;}
+  .k-day.today{border-color:var(--ochre);}
+  .k-day.sel{background:rgba(200,115,42,.1);}
+  .k-day .k-n{font-size:.8rem;color:var(--muted);}
+  .k-day .k-ev{font-size:.62rem;line-height:1.25;padding:1px 4px;border-radius:2px;background:rgba(200,115,42,.16);color:var(--ochre);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .k-day .k-ev.q{background:rgba(107,124,94,.2);color:#8FAE7A;}
+  .k-day .k-more{font-size:.58rem;color:var(--dim);}
+
+  .k-kv{display:grid;grid-template-columns:110px 1fr;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.92rem;}
+  .k-kv .k-k{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:.2rem;}
+  .k-kv .k-v{color:var(--cream);word-break:break-word;line-height:1.5;}
+  .k-kv a{color:var(--ochre);}
+
+  .k-modal{position:fixed;inset:0;z-index:15000;background:rgba(0,0,0,.82);display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;overflow-y:auto;backdrop-filter:blur(3px);}
+  .k-modal-box{position:relative;background:#131008;border:1px solid var(--border2);border-radius:6px;padding:1.75rem;width:100%;max-width:560px;margin:auto;}
+  .k-x{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;width:44px;height:44px;line-height:1;}
+  .k-eyebrow{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);opacity:.8;margin-bottom:.4rem;}
+  .k-h{font-weight:normal;font-size:1.4rem;line-height:1.3;margin-bottom:.4rem;padding-right:2rem;word-break:break-word;}
+  .k-meta{font-size:.9rem;color:var(--muted);margin-bottom:1rem;}
+  .k-toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#1a1208;border:1px solid var(--border2);color:var(--cream);padding:.75rem 1.2rem;border-radius:2rem;font-size:.9rem;z-index:30000;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;}
+  .k-toast.show{opacity:1;}
+  .k-toast.err{border-color:rgba(192,112,96,.6);color:#e0a090;}
+  .k-sel-day{margin-top:1.1rem;}
+
+  @media (max-width:820px){
+    .wrap{grid-template-columns:1fr;}
+    .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}
+    .sb-top{padding:1rem 1.1rem .7rem;}
+    .view-toggle{padding:.7rem 1.1rem;}
+    .profile{padding:.8rem 1.1rem;}
+    nav{display:flex;overflow-x:auto;padding:.4rem .6rem;gap:.2rem;flex:none;}
+    .nsec{display:none;}
+    .ni{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;padding:.7rem .8rem;font-size:.6rem;min-height:44px;}
+    .ni.active{border-left-color:transparent;border-bottom-color:var(--ochre);}
+    .sb-back{padding:.7rem 1.1rem;}
+    main{padding:1.25rem 1rem;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .g3,.g2{grid-template-columns:1fr;}
+    .k-row2{grid-template-columns:1fr;}
+    .k-board{grid-template-columns:repeat(5,230px);}
+    .k-day{min-height:58px;padding:.25rem;}
+    .k-day .k-ev{display:none;}
+    .k-day .k-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ochre);margin-right:2px;}
+    .k-day .k-dot.q{background:#8FAE7A;}
+    .k-kv{grid-template-columns:1fr;gap:.1rem;}
+  }
+  @media (min-width:821px){ .k-dot{display:none;} }
+
 </style>
 </head>
 <body>
+<!-- LOGIN GATE -->
+<div class="k-login" id="k-login" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="k-login-box">
+    <div class="sb-logo">KIN-NECT</div>
+    <div class="sb-sub">Portal ✦</div>
+    <div id="k-login-body"></div>
+  </div>
+</div>
+<div class="k-toast" id="k-toast" role="status" aria-live="polite"></div>
+
 <div class="wrap">
 
   <!-- SIDEBAR -->
@@ -151,11 +288,13 @@
     </div>
 
     <!-- VIEW TOGGLE -->
-    <div class="view-toggle">
+    <div class="view-toggle" id="k-viewtoggle" style="display:none">
       <div class="vt-label">View as</div>
       <div class="vt-btns">
-        <button class="vt-btn active" onclick="setView('founder',this)">Founder</button>
-        <button class="vt-btn" onclick="setView('community',this)">Community</button>
+        <button class="vt-btn active" data-role="admin" type="button">Admin</button>
+        <button class="vt-btn" data-role="team" type="button">Team</button>
+        <button class="vt-btn" data-role="partner" type="button">Partner</button>
+        <button class="vt-btn" data-role="member" type="button">Member</button>
       </div>
     </div>
 
@@ -171,7 +310,7 @@
       <!-- Populated by JS -->
     </nav>
 
-    <div class="sb-back"><a href="index.html">← Back to KIN-NECT</a></div>
+    <div class="sb-back"><a href="index.html">← Back to KIN-NECT</a><button class="k-signout" id="k-signout" type="button">Sign out</button></div>
   </aside>
 
   <!-- MAIN -->
@@ -587,27 +726,6 @@ const panels = {
 let currentView = 'founder';
 let currentPanel = 'f-overview';
 
-function setView(view, btn) {
-  currentView = view;
-  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  // Update profile
-  if (view === 'founder') {
-    document.getElementById('sb-name').textContent = 'Jayde';
-    document.getElementById('sb-role').textContent = '✦ Founder & Director';
-    document.getElementById('sb-role').style.color = 'var(--ochre)';
-    renderNav(founderNav);
-    loadPanel('f-overview');
-  } else {
-    document.getElementById('sb-name').textContent = 'Muna';
-    document.getElementById('sb-role').textContent = '🌿 Community Member';
-    document.getElementById('sb-role').style.color = '#8FAE7A';
-    renderNav(communityNav);
-    loadPanel('c-overview');
-  }
-}
-
 function renderNav(navConfig) {
   const nav = document.getElementById('sidebar-nav');
   nav.innerHTML = navConfig.map(item => {
@@ -634,6 +752,10 @@ function loadPanel(id) {
     herbFilter = 'all';
     renderHerbFilters();
     renderHerbs();
+  }
+  if (window.dynamicPanels && window.dynamicPanels[id]) {
+    const box = document.getElementById('panel-' + id);
+    Promise.resolve().then(() => window.dynamicPanels[id](box)).catch(e => { console.error(e); box.insertAdjacentHTML('beforeend','<p style="color:#c0392b">Could not load this section.</p>'); });
   }
 }
 
@@ -793,8 +915,7 @@ function openTcDetail(t) {
 }
 
 // ── INIT ──
-renderNav(founderNav);
-loadPanel('f-overview');
+window.dynamicPanels = window.dynamicPanels || {};
 </script>
 
 <!-- TEA CUPBOARD OVERLAY -->
@@ -824,6 +945,625 @@ window.openTeaCupboard = function() {
   renderTcFilters();
   renderTcCards();
 };
+</script>
+<script>
+
+/* ═══════════════════════════════════════════════════════════════════
+   KIN-NECT PORTAL — STUDIO LAYER
+   Login · Inbox · Queue · Editorial scheduler · Calendar · Team & roles
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+"use strict";
+
+/* ────────────── EDIT HERE ──────────────
+   Leave both empty to run in DEMO MODE (sample data, saved in this browser only).
+   To go live: create a free Supabase project, run supabase-setup.sql, then paste
+   the Project URL and the public "anon" key here. The anon key is meant to be
+   public; the database rules (row level security) are what protect the data. */
+const KIN_CONFIG = {
+  SUPABASE_URL: "https://tvuqdbidpvrujpwtnsli.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_QCK75DMHt0TnX1MhQXEofg_FyJi8wDf",
+  BOOKSHOP_AFFILIATE_ID: "17452"
+};
+/* ─────────────────────────────────────── */
+
+const LIVE = !!(KIN_CONFIG.SUPABASE_URL && KIN_CONFIG.SUPABASE_ANON_KEY);
+const SB_LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+const DEMO_KEY = "kin-portal-demo-v1";
+
+const app = { user: null, view: null };
+let sb = null;
+
+/* ────────────── small helpers ────────────── */
+const $id = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const fmtDT = iso => iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+const fmtDay = s => { if (!s) return ""; const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); };
+const toLocalInput = iso => { const d = new Date(iso); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "post";
+const isUrl = v => typeof v === "string" && /^https?:\/\/\S+$/i.test(v);
+
+let toastTimer = null;
+function toast(msg, isErr) {
+  const t = $id("k-toast");
+  t.textContent = msg;
+  t.className = "k-toast show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = "k-toast"; }, 3200);
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error("Could not load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+/* ────────────── labels ────────────── */
+const TYPES = {
+  directory: { label: "Directory", icon: "🌿" },
+  editorial: { label: "Editorial", icon: "✍🏾" },
+  calendar: { label: "Calendar", icon: "🗓" },
+  library: { label: "Library", icon: "📚" }
+};
+const KIND_TO_TYPE = { directory: "directory", editorial: "editorial", calendar: "calendar", library: "library", other: "editorial" };
+const STAGES = [["idea", "Idea"], ["prep", "Prep"], ["review", "Review"], ["ready", "Ready"], ["live", "Live"]];
+const SUB_STATUS = ["new", "reviewing", "accepted", "rejected"];
+const ROLES = ["admin", "team", "partner", "member"];
+const ROLE_LABEL = { admin: "✦ Admin", team: "Team", partner: "Founding partner", member: "🌿 Community Member" };
+const kindLabel = k => (TYPES[k] ? TYPES[k].label : "Other");
+const kindIcon = k => (TYPES[k] ? TYPES[k].icon : "✦");
+const effStatus = p => (p.status === "scheduled" && p.publish_at && new Date(p.publish_at) <= new Date()) ? "published" : p.status;
+
+/* ────────────── DEMO DATA ────────────── */
+let demoMem = null;
+function demoSeed() {
+  const now = Date.now(), day = 86400000;
+  const at = (off, h) => { const d = new Date(now + off * day); d.setHours(h == null ? 9 : h, 0, 0, 0); return d.toISOString(); };
+  const q = (type, title, status, due, data) => ({ id: uid(), type, title, status, due_date: due || null, notes: "", data: data || {}, submission_id: null, created_at: at(-5), updated_at: at(-5) });
+  return {
+    profiles: [
+      { id: "demo-admin", email: "founder@example.com", name: "Jayde", role: "admin", created_at: at(-90) },
+      { id: "demo-team", email: "team@example.com", name: "Team member", role: "team", created_at: at(-60) },
+      { id: "demo-partner", email: "partner@example.com", name: "Founding partner", role: "partner", created_at: at(-30) },
+      { id: "demo-member", email: "muna@example.com", name: "Muna", role: "member", created_at: at(-10) }
+    ],
+    submissions: [
+      { id: uid(), kind: "directory", title: "ISO-1 — Music Therapy App", payload: { link: "https://apps.apple.com/", category: "App", why: "Intentional music listening for mood, focus and calm." }, submitter_name: "Sample submitter", submitter_email: "", status: "reviewing", notes: "", created_at: at(-7) },
+      { id: uid(), kind: "library", title: "Braiding Sweetgrass — Robin Wall Kimmerer", payload: { link: "", why: "Indigenous wisdom and the teachings of plants." }, submitter_name: "Sample submitter", submitter_email: "", status: "accepted", notes: "", created_at: at(-14) },
+      { id: uid(), kind: "directory", title: "Sample: new listing from the Get Listed form", payload: { link: "https://example.com", category: "Practitioner", location: "London", why: "This is what a real submission looks like once the forms point at the database." }, submitter_name: "Sample submitter", submitter_email: "sample@example.com", status: "new", notes: "", created_at: at(-1, 14) },
+      { id: uid(), kind: "editorial", title: "Sample: pitch for an editorial piece", payload: { link: "", why: "A reader suggestion would land here." }, submitter_name: "Sample submitter", submitter_email: "", status: "new", notes: "", created_at: at(0, 8) }
+    ],
+    posts: [
+      { id: uid(), title: "Sample — The Wheel of the Year", slug: "sample-the-wheel-of-the-year", category: "Spirituality", excerpt: "What the equinoxes and solstices actually mean.", body: "Sample body text.", status: "published", publish_at: at(-30), author_id: "demo-admin", created_at: at(-32), updated_at: at(-32) },
+      { id: uid(), title: "Sample — A scheduled post", slug: "sample-a-scheduled-post", category: "Wellness", excerpt: "This one is set to go out in three days.", body: "Sample body text.", status: "scheduled", publish_at: at(3, 9), author_id: "demo-admin", created_at: at(-1), updated_at: at(-1) },
+      { id: uid(), title: "Sample — A draft in progress", slug: "sample-a-draft", category: "Community", excerpt: "", body: "", status: "draft", publish_at: null, author_id: "demo-admin", created_at: at(0), updated_at: at(0) }
+    ],
+    queue_items: [
+      q("directory", "Isofi", "idea", null, { location: "London" }),
+      q("directory", "Shai Space", "prep", at(5).slice(0, 10), { location: "Peckham, London", link: "https://www.tickettailor.com/events/shaispace", description: "Community-led music venue in Peckham." }),
+      q("directory", "R3 Impact", "prep", null, { location: "London", link: "https://r3impact.co.uk/", description: "Community interest company supporting young people connected to the justice system." }),
+      q("directory", "ADHD Babes", "prep", null, { location: "London", link: "https://www.adhdbabes.com/", description: "Support group for Black women and Black non-binary people of African-Caribbean descent with ADHD." }),
+      q("directory", "SNMS", "idea", null, { location: "London" }),
+      q("directory", "Nuff Yoga", "idea", null, { location: "London" }),
+      q("directory", "Yes Gurl", "idea", null, { location: "London" }),
+      q("directory", "Orrii", "idea", null, { location: "London" }),
+      q("directory", "Fiksy", "idea", null, { location: "London" }),
+      q("directory", "Mind the Skin", "idea", null, { location: "London" }),
+      q("directory", "Bud2Bloom", "idea", null, { location: "London" }),
+      q("calendar", "Spring Equinox — launch gathering", "idea", "2027-03-20", { location: "London" }),
+      q("editorial", "Equinox explainer", "idea", "2027-03-10", {})
+    ]
+  };
+}
+function demoLoad() {
+  if (demoMem) return demoMem;
+  try { const j = localStorage.getItem(DEMO_KEY); if (j) { demoMem = JSON.parse(j); return demoMem; } } catch (e) { /* storage blocked */ }
+  demoMem = demoSeed(); demoSave(); return demoMem;
+}
+function demoSave() { try { localStorage.setItem(DEMO_KEY, JSON.stringify(demoMem)); } catch (e) { /* ignore */ } }
+
+/* ────────────── DATA LAYER (Supabase or demo) ────────────── */
+const db = {
+  async list(table) {
+    if (sb) { const r = await sb.from(table).select("*"); if (r.error) throw r.error; return r.data || []; }
+    return clone(demoLoad()[table] || []);
+  },
+  async insert(table, row) {
+    if (sb) { const r = await sb.from(table).insert(row).select().single(); if (r.error) throw r.error; return r.data; }
+    const d = demoLoad(); const now = new Date().toISOString();
+    const rec = Object.assign({ id: uid(), created_at: now, updated_at: now }, row);
+    d[table].push(rec); demoSave(); return clone(rec);
+  },
+  async update(table, id, patch) {
+    if (sb) { const r = await sb.from(table).update(patch).eq("id", id).select().single(); if (r.error) throw r.error; return r.data; }
+    const d = demoLoad(); const rec = d[table].find(x => x.id === id);
+    if (!rec) throw new Error("Not found");
+    Object.assign(rec, patch, { updated_at: new Date().toISOString() }); demoSave(); return clone(rec);
+  },
+  async remove(table, id) {
+    if (sb) { const r = await sb.from(table).delete().eq("id", id); if (r.error) throw r.error; return; }
+    const d = demoLoad(); d[table] = d[table].filter(x => x.id !== id); demoSave();
+  }
+};
+
+/* ────────────── modal ────────────── */
+let modalEl = null, modalKeyHandler = null;
+function closeModal() {
+  if (modalEl) { modalEl.remove(); modalEl = null; }
+  if (modalKeyHandler) { document.removeEventListener("keydown", modalKeyHandler); modalKeyHandler = null; }
+}
+function openModal(html) {
+  closeModal();
+  modalEl = document.createElement("div");
+  modalEl.className = "k-modal";
+  modalEl.innerHTML = '<div class="k-modal-box" role="dialog" aria-modal="true"><button class="k-x" type="button" aria-label="Close">×</button>' + html + "</div>";
+  document.body.appendChild(modalEl);
+  modalEl.addEventListener("mousedown", e => { if (e.target === modalEl) closeModal(); });
+  modalEl.querySelector(".k-x").onclick = closeModal;
+  modalKeyHandler = e => { if (e.key === "Escape") closeModal(); };
+  document.addEventListener("keydown", modalKeyHandler);
+  const first = modalEl.querySelector("input,select,textarea,button.k-btn");
+  if (first) first.focus();
+  return modalEl;
+}
+
+/* ────────────── shared view pieces ────────────── */
+function head(eyebrow, title, sub) {
+  return '<div class="ph"><span class="view-banner founder">✦ Studio</span><div class="pe">' + eyebrow + '</div><div class="pt">' + title + "</div>" + (sub ? '<div class="ps">' + sub + "</div>" : "") + "</div>";
+}
+const modeBanner = () => '<div class="k-mode ' + (LIVE ? "live" : "demo") + '">' + (LIVE ? "Connected to your database" : "Demo mode · sample data, saved in this browser only") + "</div>";
+function fail(el, e) {
+  console.error(e);
+  const m = (e && e.message) ? e.message : String(e);
+  el.insertAdjacentHTML("beforeend", '<div class="k-note warn">Something went wrong loading this: ' + esc(m) + (LIVE ? " — check that supabase-setup.sql has been run and that your role is admin or team." : "") + "</div>");
+  const l = el.querySelector(".k-loading"); if (l) l.remove();
+}
+function linkify(v) {
+  if (isUrl(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
+  if (v && typeof v === "object") return esc(JSON.stringify(v));
+  return esc(v);
+}
+function typeOptions(sel) { return Object.keys(TYPES).map(k => '<option value="' + k + '"' + (k === sel ? " selected" : "") + ">" + TYPES[k].label + "</option>").join(""); }
+function stageOptions(sel) { return STAGES.map(s => '<option value="' + s[0] + '"' + (s[0] === sel ? " selected" : "") + ">" + s[1] + "</option>").join(""); }
+
+async function refreshBadge() {
+  try {
+    const subs = await db.list("submissions");
+    const n = subs.filter(s => s.status === "new").length;
+    const el = $id("nav-s-inbox"); if (!el) return;
+    el.querySelectorAll(".nb").forEach(x => x.remove());
+    if (n) { const b = document.createElement("span"); b.className = "nb"; b.textContent = n; el.appendChild(b); }
+  } catch (e) { /* badge is optional */ }
+}
+
+/* ═════════ STUDIO OVERVIEW ═════════ */
+async function viewOverview(el) {
+  el.innerHTML = head("Your workspace", "Studio", "What needs you today.") + modeBanner() + '<div class="k-loading">Loading…</div>';
+  let subs, posts, queue;
+  try { [subs, posts, queue] = await Promise.all([db.list("submissions"), db.list("posts"), db.list("queue_items")]); } catch (e) { return fail(el, e); }
+  const nNew = subs.filter(s => s.status === "new").length;
+  const nDraft = posts.filter(p => effStatus(p) === "draft").length;
+  const upcoming = posts.filter(p => p.status === "scheduled" && new Date(p.publish_at) > new Date()).sort((a, b) => new Date(a.publish_at) - new Date(b.publish_at));
+  const nInPrep = queue.filter(i => i.status !== "live").length;
+  const recent = subs.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 4);
+  el.querySelector(".k-loading").outerHTML =
+    '<div class="stats">' +
+    '<div class="stat"><div class="sn">' + nNew + '</div><div class="sl">New in inbox</div></div>' +
+    '<div class="stat"><div class="sn">' + upcoming.length + '</div><div class="sl">Scheduled posts</div></div>' +
+    '<div class="stat"><div class="sn">' + nDraft + '</div><div class="sl">Drafts</div></div>' +
+    '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">Queue, not live</div></div></div>' +
+    '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button></div>' +
+    '<div class="sec"><div class="sh"><div class="st">Going out next</div><div class="sl2" id="o-ed">Editorial →</div></div>' +
+    (upcoming.length ? '<div class="k-list">' + upcoming.slice(0, 4).map(p => '<div class="k-item" style="cursor:default"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(fmtDT(p.publish_at)) + " · " + esc(p.category || "No category") + '</div></div><span class="k-pill scheduled">Scheduled</span></div>').join("") + "</div>" : '<div class="k-empty">Nothing scheduled. Write a post and pick a date.</div>') + "</div>" +
+    '<div class="sec"><div class="sh"><div class="st">Newest in the inbox</div><div class="sl2" id="o-ib">Inbox →</div></div>' +
+    (recent.length ? '<div class="k-list">' + recent.map(s => '<div class="k-item" style="cursor:default"><span class="k-ico">' + kindIcon(s.kind) + '</span><div class="k-main"><div class="k-title">' + esc(s.title) + '</div><div class="k-sub">' + esc(kindLabel(s.kind)) + " · " + esc(fmtDate(s.created_at)) + '</div></div><span class="k-pill ' + esc(s.status) + '">' + esc(s.status) + "</span></div>").join("") + "</div>" : '<div class="k-empty">Nothing yet.</div>') + "</div>";
+  const go = id => () => { window.gotoPanel(id); };
+  $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-editorial"); };
+  $id("o-queue").onclick = () => { queueState.openNew = true; window.gotoPanel("s-queue"); };
+  $id("o-ed").onclick = go("s-editorial");
+  $id("o-ib").onclick = go("s-inbox");
+}
+
+/* ═════════ INBOX ═════════ */
+let inboxFilter = "new";
+async function viewInbox(el) {
+  el.innerHTML = head("Everything people send you", "Inbox", "Submissions from the Library, Directory and Get Listed forms.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  const body = el.querySelector("#k-body");
+  let subs = [];
+  async function reload() {
+    subs = (await db.list("submissions")).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    draw(); refreshBadge();
+  }
+  function draw() {
+    const counts = { all: subs.length };
+    SUB_STATUS.forEach(s => { counts[s] = subs.filter(x => x.status === s).length; });
+    const list = inboxFilter === "all" ? subs : subs.filter(x => x.status === inboxFilter);
+    body.className = "";
+    body.innerHTML = '<div class="k-bar"><div class="k-tabs">' +
+      ["new", "reviewing", "accepted", "rejected", "all"].map(f => '<button type="button" class="k-tab' + (f === inboxFilter ? " on" : "") + '" data-f="' + f + '">' + f + "<span>" + counts[f] + "</span></button>").join("") + "</div></div>" +
+      (list.length ? '<div class="k-list">' + list.map(s =>
+        '<button type="button" class="k-item" data-id="' + esc(s.id) + '"><span class="k-ico">' + kindIcon(s.kind) + '</span><div class="k-main"><div class="k-title">' + esc(s.title) + '</div><div class="k-sub">' + esc(kindLabel(s.kind)) + " · " + esc(s.submitter_name || "Anonymous") + " · " + esc(fmtDate(s.created_at)) + '</div></div><span class="k-pill ' + esc(s.status) + '">' + esc(s.status) + "</span></button>").join("") + "</div>"
+        : '<div class="k-empty">Nothing in “' + esc(inboxFilter) + '”.</div>');
+    body.querySelectorAll(".k-tab").forEach(b => { b.onclick = () => { inboxFilter = b.dataset.f; draw(); }; });
+    body.querySelectorAll(".k-item").forEach(r => { r.onclick = () => openSubmission(subs.find(x => x.id === r.dataset.id), reload); });
+  }
+  try { await reload(); } catch (e) { fail(el, e); }
+}
+
+function openSubmission(s, done) {
+  if (!s) return;
+  const rows = Object.entries(s.payload || {}).filter(e => e[1] !== "" && e[1] != null).map(e => '<div class="k-kv"><div class="k-k">' + esc(e[0]) + '</div><div class="k-v">' + linkify(e[1]) + "</div></div>").join("");
+  const m = openModal(
+    '<div class="k-eyebrow">' + esc(kindLabel(s.kind)) + " · " + esc(fmtDate(s.created_at)) + "</div>" +
+    '<h3 class="k-h">' + esc(s.title) + "</h3>" +
+    '<div class="k-meta">From ' + esc(s.submitter_name || "Anonymous") + (s.submitter_email ? " · " + esc(s.submitter_email) : "") + "</div>" + rows +
+    '<label class="k-l" for="m-status">Status</label><select id="m-status" class="fi" style="width:100%">' + SUB_STATUS.map(x => '<option value="' + x + '"' + (x === s.status ? " selected" : "") + ">" + x + "</option>").join("") + "</select>" +
+    '<label class="k-l" for="m-notes">Private notes</label><textarea id="m-notes" class="fi fta" style="width:100%">' + esc(s.notes || "") + "</textarea>" +
+    '<label class="k-l" for="m-type">Add to queue as</label><select id="m-type" class="fi" style="width:100%">' + typeOptions(KIND_TO_TYPE[s.kind] || "editorial") + "</select>" +
+    '<div class="k-actions"><button class="k-btn" id="m-accept" type="button">Accept → add to queue</button><button class="k-btn ghost" id="m-save" type="button">Save</button><button class="k-btn danger" id="m-del" type="button">Delete</button></div>');
+  const busy = on => m.querySelectorAll(".k-btn").forEach(b => { b.disabled = on; });
+  m.querySelector("#m-save").onclick = async () => {
+    busy(true);
+    try { await db.update("submissions", s.id, { status: m.querySelector("#m-status").value, notes: m.querySelector("#m-notes").value }); toast("Saved"); closeModal(); done(); } catch (e) { toast(e.message || "Could not save", true); busy(false); }
+  };
+  m.querySelector("#m-accept").onclick = async () => {
+    busy(true);
+    try {
+      const notes = m.querySelector("#m-notes").value;
+      const data = Object.assign({}, s.payload || {}); if (s.submitter_name) data.from = s.submitter_name;
+      await db.insert("queue_items", { type: m.querySelector("#m-type").value, title: s.title, status: "prep", due_date: null, notes: notes, data: data, submission_id: s.id });
+      await db.update("submissions", s.id, { status: "accepted", notes: notes });
+      toast("Added to the queue"); closeModal(); done();
+    } catch (e) { toast(e.message || "Could not add to queue", true); busy(false); }
+  };
+  let armed = false;
+  m.querySelector("#m-del").onclick = async ev => {
+    if (!armed) { armed = true; ev.target.textContent = "Click again to delete"; return; }
+    busy(true);
+    try { await db.remove("submissions", s.id); toast("Deleted"); closeModal(); done(); } catch (e) { toast(e.message || "Could not delete", true); busy(false); }
+  };
+}
+
+/* ═════════ QUEUE ═════════ */
+const queueState = { filter: "all", openNew: false };
+async function viewQueue(el) {
+  el.innerHTML = head("One pipeline for the whole site", "Queue", "Directory listings, editorial pieces, calendar entries and library picks, from idea to live.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  const body = el.querySelector("#k-body");
+  let items = [];
+  async function reload() { items = await db.list("queue_items"); draw(); }
+  function draw() {
+    const list = queueState.filter === "all" ? items : items.filter(i => i.type === queueState.filter);
+    body.className = "";
+    body.innerHTML = '<div class="k-bar"><div class="k-tabs">' +
+      ["all"].concat(Object.keys(TYPES)).map(f => '<button type="button" class="k-tab' + (f === queueState.filter ? " on" : "") + '" data-f="' + f + '">' + (f === "all" ? "All" : TYPES[f].label) + "</button>").join("") +
+      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
+      '<div class="k-board">' + STAGES.map(st => {
+        const col = list.filter(i => i.status === st[0]).sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+        return '<div class="k-col"><h4>' + st[1] + "<span>" + col.length + "</span></h4>" + col.map(i =>
+          '<button type="button" class="k-qcard" data-id="' + esc(i.id) + '"><span class="k-tag">' + esc(kindLabel(i.type)) + '</span><span class="k-qt">' + esc(i.title) + "</span>" + (i.due_date ? '<span class="k-due">Due ' + esc(fmtDay(i.due_date)) + "</span>" : "") + "</button>").join("") + "</div>";
+      }).join("") + "</div>";
+    body.querySelectorAll(".k-tab").forEach(b => { b.onclick = () => { queueState.filter = b.dataset.f; draw(); }; });
+    body.querySelectorAll(".k-qcard").forEach(c => { c.onclick = () => openQueueItem(items.find(x => x.id === c.dataset.id), reload); });
+    $id("q-new").onclick = () => openQueueItem(null, reload);
+    $id("q-export").onclick = async () => {
+      const ready = list.filter(i => i.status === "ready").map(i => Object.assign({ type: i.type, name: i.title }, i.data || {}));
+      if (!ready.length) { toast("Nothing is marked Ready" + (queueState.filter === "all" ? "" : " in this filter") + " yet", true); return; }
+      try { await navigator.clipboard.writeText(JSON.stringify(ready, null, 2)); toast("Copied " + ready.length + " item" + (ready.length === 1 ? "" : "s")); } catch (e) { toast("Could not copy: " + (e.message || "clipboard blocked"), true); }
+    };
+    if (queueState.openNew) { queueState.openNew = false; openQueueItem(null, reload); }
+  }
+  try { await reload(); } catch (e) { fail(el, e); }
+}
+
+function openQueueItem(item, done) {
+  const isNew = !item;
+  const d = (item && item.data) || {};
+  const m = openModal(
+    '<div class="k-eyebrow">' + (isNew ? "New queue item" : esc(kindLabel(item.type))) + "</div>" +
+    '<h3 class="k-h">' + (isNew ? "Add to the queue" : esc(item.title)) + "</h3>" +
+    (d.from ? '<div class="k-meta">Suggested by ' + esc(d.from) + "</div>" : "") +
+    '<label class="k-l" for="q-title">Title</label><input id="q-title" class="fi" style="width:100%" value="' + esc(item ? item.title : "") + '">' +
+    '<div class="k-row2"><div><label class="k-l" for="q-type">Type</label><select id="q-type" class="fi" style="width:100%">' + typeOptions(item ? item.type : (queueState.filter !== "all" ? queueState.filter : "directory")) + "</select></div>" +
+    '<div><label class="k-l" for="q-status">Stage</label><select id="q-status" class="fi" style="width:100%">' + stageOptions(item ? item.status : "idea") + "</select></div></div>" +
+    '<div class="k-row2"><div><label class="k-l" for="q-due">Due date</label><input id="q-due" type="date" class="fi" style="width:100%" value="' + esc(item && item.due_date ? item.due_date : "") + '"></div>' +
+    '<div><label class="k-l" for="q-loc">Location</label><input id="q-loc" class="fi" style="width:100%" value="' + esc(d.location || "") + '"></div></div>' +
+    '<div id="q-lib" style="display:none"><div class="k-row2"><div><label class="k-l" for="q-author">Author</label><input id="q-author" class="fi" style="width:100%" value="' + esc(d.author || "") + '"></div>' +
+    '<div><label class="k-l" for="q-isbn">ISBN (13 digits)</label><input id="q-isbn" class="fi" style="width:100%" inputmode="numeric" placeholder="9781398834170" value="' + esc(d.isbn || "") + '"></div></div>' +
+    '<p class="k-help" id="q-aff" style="margin-top:.4rem;word-break:break-all"></p></div>' +
+    '<label class="k-l" for="q-link">Link</label><input id="q-link" class="fi" style="width:100%" placeholder="https://" value="' + esc(d.link || "") + '">' +
+    '<label class="k-l" for="q-desc">Description (one or two lines for the listing)</label><textarea id="q-desc" class="fi fta" style="width:100%">' + esc(d.description || "") + "</textarea>" +
+    '<label class="k-l" for="q-notes">Private notes</label><textarea id="q-notes" class="fi fta" style="width:100%">' + esc(item ? item.notes || "" : "") + "</textarea>" +
+    '<div class="k-actions"><button class="k-btn" id="q-save" type="button">' + (isNew ? "Add" : "Save") + "</button>" + (isNew ? "" : '<button class="k-btn danger" id="q-del" type="button">Delete</button>') + "</div>");
+  const busy = on => m.querySelectorAll(".k-btn").forEach(b => { b.disabled = on; });
+  const cleanIsbn = v => String(v || "").replace(/[\s-]/g, "");
+  const affLink = v => KIN_CONFIG.BOOKSHOP_AFFILIATE_ID && /^\d{13}$/.test(v) ? "https://uk.bookshop.org/a/" + KIN_CONFIG.BOOKSHOP_AFFILIATE_ID + "/" + v : "";
+  const syncLib = () => {
+    const isLib = m.querySelector("#q-type").value === "library";
+    m.querySelector("#q-lib").style.display = isLib ? "" : "none";
+    const a = affLink(cleanIsbn(m.querySelector("#q-isbn").value));
+    m.querySelector("#q-aff").textContent = a ? "Your affiliate link: " + a : (isLib ? "Add the 13-digit ISBN and your affiliate link is made for you." : "");
+  };
+  m.querySelector("#q-type").onchange = syncLib;
+  m.querySelector("#q-isbn").oninput = syncLib;
+  syncLib();
+  m.querySelector("#q-save").onclick = async () => {
+    const title = m.querySelector("#q-title").value.trim();
+    if (!title) { toast("Give it a title", true); return; }
+    const link = m.querySelector("#q-link").value.trim();
+    if (link && !isUrl(link)) { toast("The link should start with http:// or https://", true); return; }
+    const type = m.querySelector("#q-type").value;
+    const isbn = cleanIsbn(m.querySelector("#q-isbn").value);
+    if (type === "library" && isbn && !/^\d{13}$/.test(isbn)) { toast("The ISBN should be 13 digits", true); return; }
+    const row = {
+      type: type, title: title, status: m.querySelector("#q-status").value,
+      due_date: m.querySelector("#q-due").value || null, notes: m.querySelector("#q-notes").value,
+      data: Object.assign({}, d, { location: m.querySelector("#q-loc").value.trim(), link: link, description: m.querySelector("#q-desc").value.trim() },
+        type === "library" ? { author: m.querySelector("#q-author").value.trim(), isbn: isbn, affiliate: affLink(isbn) } : {})
+    };
+    busy(true);
+    try { if (isNew) await db.insert("queue_items", row); else await db.update("queue_items", item.id, row); toast("Saved"); closeModal(); done(); } catch (e) { toast(e.message || "Could not save", true); busy(false); }
+  };
+  if (!isNew) {
+    let armed = false;
+    m.querySelector("#q-del").onclick = async ev => {
+      if (!armed) { armed = true; ev.target.textContent = "Click again to delete"; return; }
+      busy(true);
+      try { await db.remove("queue_items", item.id); toast("Deleted"); closeModal(); done(); } catch (e) { toast(e.message || "Could not delete", true); busy(false); }
+    };
+  }
+}
+
+/* ═════════ EDITORIAL ═════════ */
+const editorState = { filter: "all", openNew: false };
+async function viewEditorial(el) {
+  el.innerHTML = head("Write it, schedule it", "Editorial", "Drafts and scheduled posts for editorial.html.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  const body = el.querySelector("#k-body");
+  let posts = [];
+  async function reload() { posts = await db.list("posts"); drawList(); }
+  function drawList() {
+    const sorted = posts.slice().sort((a, b) => new Date(b.publish_at || b.created_at) - new Date(a.publish_at || a.created_at));
+    const counts = { all: sorted.length, draft: 0, scheduled: 0, published: 0 };
+    sorted.forEach(p => { counts[effStatus(p)]++; });
+    const list = editorState.filter === "all" ? sorted : sorted.filter(p => effStatus(p) === editorState.filter);
+    body.className = "";
+    body.innerHTML = '<div class="k-bar"><div class="k-tabs">' + ["all", "draft", "scheduled", "published"].map(f => '<button type="button" class="k-tab' + (f === editorState.filter ? " on" : "") + '" data-f="' + f + '">' + f + "<span>" + counts[f] + "</span></button>").join("") +
+      '</div><button class="k-btn small" id="e-new" type="button">+ New post</button></div>' +
+      (list.length ? '<div class="k-list">' + list.map(p =>
+        '<button type="button" class="k-item" data-id="' + esc(p.id) + '"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(p.category || "No category") + (p.publish_at ? " · " + esc(fmtDT(p.publish_at)) : "") + '</div></div><span class="k-pill ' + esc(effStatus(p)) + '">' + esc(effStatus(p)) + "</span></button>").join("") + "</div>"
+        : '<div class="k-empty">No posts here yet.</div>');
+    body.querySelectorAll(".k-tab").forEach(b => { b.onclick = () => { editorState.filter = b.dataset.f; drawList(); }; });
+    body.querySelectorAll(".k-item").forEach(r => { r.onclick = () => drawEditor(posts.find(x => x.id === r.dataset.id)); });
+    $id("e-new").onclick = () => drawEditor(null);
+    if (editorState.openNew) { editorState.openNew = false; drawEditor(null); }
+  }
+  function drawEditor(p) {
+    const isNew = !p;
+    const cur = isNew ? { status: "draft", title: "", category: "", excerpt: "", body: "", publish_at: null } : p;
+    const st = effStatus(cur) === "published" && cur.status === "scheduled" ? "published" : cur.status;
+    const defaultWhen = (() => { const d = new Date(Date.now() + 86400000); d.setHours(9, 0, 0, 0); return toLocalInput(d.toISOString()); })();
+    body.innerHTML =
+      '<div class="k-bar"><button class="k-btn small ghost" id="e-back" type="button">← All posts</button>' + (isNew ? "" : '<span class="k-pill ' + esc(effStatus(cur)) + '">' + esc(effStatus(cur)) + "</span>") + "</div>" +
+      '<div class="k-form">' +
+      '<div><label class="k-l" for="e-title">Title</label><input id="e-title" class="fi" style="width:100%" value="' + esc(cur.title) + '"></div>' +
+      '<div class="k-row2"><div><label class="k-l" for="e-cat">Category</label><input id="e-cat" class="fi" style="width:100%" list="e-cats" value="' + esc(cur.category || "") + '"><datalist id="e-cats"><option>Wellness</option><option>Education</option><option>Spirituality</option><option>Community</option><option>Culture</option><option>Events</option></datalist></div>' +
+      '<div><label class="k-l" for="e-slug">Web address (slug)</label><input id="e-slug" class="fi" style="width:100%" value="' + esc(cur.slug || "") + '" placeholder="made from the title"></div></div>' +
+      '<div><label class="k-l" for="e-excerpt">Excerpt (shown in the feed)</label><textarea id="e-excerpt" class="fi fta" style="width:100%">' + esc(cur.excerpt || "") + "</textarea></div>" +
+      '<div><label class="k-l" for="e-body">Body</label><textarea id="e-body" class="fi fta" style="width:100%;min-height:260px">' + esc(cur.body || "") + "</textarea></div>" +
+      '<div><span class="k-l">Status</span><div class="k-radios" role="radiogroup">' + ["draft", "scheduled", "published"].map(x => '<label><input type="radio" name="e-status" value="' + x + '"' + (x === st ? " checked" : "") + ">" + x + "</label>").join("") + "</div></div>" +
+      '<div id="e-when-wrap"><label class="k-l" for="e-when">Go-live date and time (your local time)</label><input id="e-when" type="datetime-local" class="fi" value="' + esc(cur.publish_at ? toLocalInput(cur.publish_at) : defaultWhen) + '"><p class="k-help" style="margin-top:.5rem">Scheduled posts appear on the site by themselves at this time, once editorial.html reads from the database (the next step). Until then this is your schedule.</p></div>' +
+      '<div class="k-actions"><button class="k-btn" id="e-save" type="button">Save</button>' + (isNew ? "" : '<button class="k-btn danger" id="e-del" type="button">Delete</button>') + "</div></div>";
+    const radios = () => body.querySelector('input[name="e-status"]:checked').value;
+    const syncWhen = () => { $id("e-when-wrap").style.display = radios() === "draft" ? "none" : ""; };
+    body.querySelectorAll('input[name="e-status"]').forEach(r => { r.onchange = syncWhen; });
+    syncWhen();
+    $id("e-back").onclick = () => reload().catch(e => fail(el, e));
+    $id("e-save").onclick = async () => {
+      const title = $id("e-title").value.trim();
+      if (!title) { toast("Give the post a title", true); return; }
+      let status = radios();
+      let when = $id("e-when").value ? new Date($id("e-when").value).toISOString() : null;
+      if (status === "scheduled") {
+        if (!when) { toast("Pick a date and time to schedule it", true); return; }
+        if (new Date(when) <= new Date()) { toast("That time has passed. Pick a future time, or choose Published.", true); return; }
+      }
+      if (status === "published") {
+        if (!when) when = new Date().toISOString();
+        else if (new Date(when) > new Date()) { status = "scheduled"; toast("That date is in the future, so it is saved as Scheduled"); }
+      }
+      if (status === "draft") when = cur.publish_at && !isNew ? cur.publish_at : null;
+      const row = { title: title, slug: $id("e-slug").value.trim() || slugify(title), category: $id("e-cat").value.trim(), excerpt: $id("e-excerpt").value.trim(), body: $id("e-body").value, status: status, publish_at: status === "draft" ? null : when };
+      if (isNew && app.user && !String(app.user.id).startsWith("demo")) row.author_id = app.user.id;
+      $id("e-save").disabled = true;
+      try { if (isNew) await db.insert("posts", row); else await db.update("posts", p.id, row); toast("Saved"); await reload(); } catch (e) { toast(e.message || "Could not save", true); $id("e-save").disabled = false; }
+    };
+    if (!isNew) {
+      let armed = false;
+      $id("e-del").onclick = async ev => {
+        if (!armed) { armed = true; ev.target.textContent = "Click again to delete"; return; }
+        try { await db.remove("posts", p.id); toast("Deleted"); await reload(); } catch (e) { toast(e.message || "Could not delete", true); }
+      };
+    }
+    window.scrollTo(0, 0);
+  }
+  try { await reload(); } catch (e) { fail(el, e); }
+}
+
+/* ═════════ CALENDAR ═════════ */
+const calState = { month: (() => { const d = new Date(); d.setDate(1); d.setHours(0, 0, 0, 0); return d; })(), selected: null };
+async function viewCalendar(el) {
+  el.innerHTML = head("Everything with a date", "Calendar", "Post go-live dates and queue due dates in one place.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  const body = el.querySelector("#k-body");
+  let posts, queue;
+  try { [posts, queue] = await Promise.all([db.list("posts"), db.list("queue_items")]); } catch (e) { return fail(el, e); }
+  const events = {};
+  const add = (key, ev) => { (events[key] = events[key] || []).push(ev); };
+  posts.forEach(p => { if (p.publish_at && p.status !== "draft") add(ymd(new Date(p.publish_at)), { kind: "post", label: p.title, sub: effStatus(p) + " · " + fmtDT(p.publish_at), ref: p }); });
+  queue.forEach(i => { if (i.due_date && i.status !== "live") add(i.due_date, { kind: "q", label: i.title, sub: kindLabel(i.type) + " · " + i.status, ref: i }); });
+  function draw() {
+    const first = new Date(calState.month);
+    const offset = (first.getDay() + 6) % 7;
+    const start = new Date(first.getFullYear(), first.getMonth(), 1 - offset);
+    const todayKey = ymd(new Date());
+    let cells = "";
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = ymd(d), evs = events[key] || [];
+      cells += '<button type="button" class="k-day' + (d.getMonth() !== first.getMonth() ? " out" : "") + (key === todayKey ? " today" : "") + (key === calState.selected ? " sel" : "") + '" data-k="' + key + '"><span class="k-n">' + d.getDate() + "</span>" +
+        evs.slice(0, 2).map(e => '<span class="k-ev' + (e.kind === "q" ? " q" : "") + '">' + esc(e.label) + "</span>").join("") +
+        (evs.length > 2 ? '<span class="k-more">+' + (evs.length - 2) + " more</span>" : "") +
+        evs.map(e => '<span class="k-dot' + (e.kind === "q" ? " q" : "") + '"></span>').join("") + "</button>";
+    }
+    const sel = calState.selected, selEvs = sel ? (events[sel] || []) : [];
+    body.className = "";
+    body.innerHTML = '<div class="k-bar"><button class="k-btn small ghost" id="c-prev" type="button" aria-label="Previous month">←</button><strong style="font-weight:normal;font-size:1.15rem">' + esc(first.toLocaleDateString("en-GB", { month: "long", year: "numeric" })) + '</strong><button class="k-btn small ghost" id="c-next" type="button" aria-label="Next month">→</button></div>' +
+      '<div class="k-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => '<div class="k-dow">' + x + "</div>").join("") + cells + "</div>" +
+      '<p class="k-help" style="margin-top:.8rem"><span style="color:var(--ochre)">●</span> posts &nbsp; <span style="color:#8FAE7A">●</span> queue due dates</p>' +
+      (sel ? '<div class="k-sel-day"><div class="st" style="margin-bottom:.6rem">' + esc(fmtDay(sel)) + "</div>" + (selEvs.length ? '<div class="k-list">' + selEvs.map((e, i) => '<button type="button" class="k-item" data-i="' + i + '"><span class="k-ico">' + (e.kind === "q" ? kindIcon(e.ref.type) : "✍🏾") + '</span><div class="k-main"><div class="k-title">' + esc(e.label) + '</div><div class="k-sub">' + esc(e.sub) + "</div></div></button>").join("") + "</div>" : '<div class="k-empty">Nothing on this day.</div>') + "</div>" : "");
+    $id("c-prev").onclick = () => { calState.month = new Date(first.getFullYear(), first.getMonth() - 1, 1); draw(); };
+    $id("c-next").onclick = () => { calState.month = new Date(first.getFullYear(), first.getMonth() + 1, 1); draw(); };
+    body.querySelectorAll(".k-day").forEach(c => { c.onclick = () => { calState.selected = c.dataset.k; draw(); }; });
+    body.querySelectorAll(".k-sel-day .k-item").forEach(b => {
+      b.onclick = () => {
+        const e = selEvs[+b.dataset.i];
+        if (e.kind === "q") openQueueItem(e.ref, async () => { try { queue = await db.list("queue_items"); rebuild(); } catch (x) { fail(el, x); } });
+        else window.gotoPanel("s-editorial");
+      };
+    });
+  }
+  function rebuild() { Object.keys(events).forEach(k => delete events[k]); posts.forEach(p => { if (p.publish_at && p.status !== "draft") add(ymd(new Date(p.publish_at)), { kind: "post", label: p.title, sub: effStatus(p) + " · " + fmtDT(p.publish_at), ref: p }); }); queue.forEach(i => { if (i.due_date && i.status !== "live") add(i.due_date, { kind: "q", label: i.title, sub: kindLabel(i.type) + " · " + i.status, ref: i }); }); draw(); }
+  draw();
+}
+
+/* ═════════ TEAM & ROLES (admin) ═════════ */
+async function viewTeam(el) {
+  el.innerHTML = head("Who can do what", "Team & roles", "") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  const body = el.querySelector("#k-body");
+  let people;
+  try { people = await db.list("profiles"); } catch (e) { return fail(el, e); }
+  people.sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role));
+  body.className = "";
+  body.innerHTML =
+    '<div class="k-note">' +
+    "<strong style=\"color:var(--cream)\">Admin</strong>: everything, including roles. <strong style=\"color:var(--cream)\">Team</strong>: Studio (inbox, queue, editorial, calendar). <strong style=\"color:var(--cream)\">Founding partner</strong>: their own partner view (engagement and sales arrive in a later stage). <strong style=\"color:var(--cream)\">Member</strong>: a community portal." +
+    (LIVE ? " To add someone: Supabase → Authentication → Invite user, then set their role here." : "") + "</div>" +
+    '<div class="k-list">' + people.map(p =>
+      '<div class="k-item" style="cursor:default"><span class="k-ico">👤</span><div class="k-main"><div class="k-title">' + esc(p.name || p.email) + (app.user && p.id === app.user.id ? " (you)" : "") + '</div><div class="k-sub">' + esc(p.email || "") + '</div></div><select class="fi" data-id="' + esc(p.id) + '" aria-label="Role for ' + esc(p.name || p.email) + '"' + (app.user && p.id === app.user.id ? " disabled" : "") + ">" + ROLES.map(r => '<option value="' + r + '"' + (r === p.role ? " selected" : "") + ">" + r + "</option>").join("") + "</select></div>").join("") + "</div>";
+  body.querySelectorAll("select[data-id]").forEach(s => {
+    s.onchange = async () => {
+      try { await db.update("profiles", s.dataset.id, { role: s.value }); toast("Role updated"); } catch (e) { toast(e.message || "Could not update", true); }
+    };
+  });
+}
+
+/* ═════════ PARTNER (placeholder) ═════════ */
+function viewPartner(el) {
+  el.innerHTML = '<div class="ph"><span class="view-banner community">Founding partner</span><div class="pe">Your partnership</div><div class="pt">Overview</div><div class="ps">This is where partners will see how their listing is performing.</div></div>' + modeBanner() +
+    '<div class="k-note warn">Not connected yet. Nothing is tracked today, so there are no numbers to show. Engagement and sales will appear here once listing views, saves, enquiries and ticket or marketplace sales are recorded.</div>' +
+    '<div class="g3">' + [["Listing views", "How many people opened your listing"], ["Saves", "How many people bookmarked you"], ["Enquiries", "Messages and bookings sent your way"], ["Ticket sales", "Events sold through KIN-NECT"], ["Marketplace sales", "Orders and commission"], ["Payouts", "What has been paid to you"]].map(x => '<div class="card"><div class="ct">Planned</div><div class="cn">' + x[0] + '</div><div class="cd">' + x[1] + "</div></div>").join("") + "</div>";
+}
+
+/* register panels so loadPanel() can render them */
+window.dynamicPanels = window.dynamicPanels || {};
+Object.assign(window.dynamicPanels, {
+  "s-overview": viewOverview, "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": viewEditorial,
+  "s-calendar": viewCalendar, "s-team": viewTeam, "p-overview": viewPartner
+});
+
+/* ────────────── navigation by role ────────────── */
+function navFor(role) {
+  const studio = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }, { id: "s-queue", icon: "🗂", label: "Queue" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }];
+  if (role === "admin") return studio.concat([{ id: "s-team", icon: "👥", label: "Team & roles" }], founderNav);
+  if (role === "team") return studio.concat(communityNav);
+  if (role === "partner") return [{ sec: "Partner" }, { id: "p-overview", icon: "◈", label: "Your partnership" }].concat(communityNav);
+  return communityNav;
+}
+const landing = role => (role === "admin" || role === "team") ? "s-overview" : role === "partner" ? "p-overview" : "c-overview";
+
+function applyRole(role) {
+  app.view = role;
+  $id("sb-role").textContent = ROLE_LABEL[role] || role;
+  $id("sb-role").style.color = role === "member" ? "#8FAE7A" : "var(--ochre)";
+  document.querySelectorAll(".vt-btn").forEach(b => b.classList.toggle("active", b.dataset.role === role));
+  renderNav(navFor(role));
+  window.loadPanel(landing(role));
+  refreshBadge();
+}
+
+/* ────────────── login / session ────────────── */
+function showLogin(message) {
+  $id("k-login").classList.remove("hide");
+  const box = $id("k-login-body");
+  if (!LIVE) {
+    box.innerHTML = '<h2>Welcome</h2><p class="k-note warn">Demo mode. No database is connected yet, so this is not secure and everything is saved in this browser only. Choose a role to look around.</p>' +
+      '<div class="k-stack">' + [["admin", "Founder (admin)"], ["team", "Team member"], ["partner", "Founding partner"], ["member", "Community member"]].map(r => '<button class="k-btn' + (r[0] === "admin" ? "" : " ghost") + '" type="button" data-role="' + r[0] + '">' + r[1] + "</button>").join("") + "</div>" +
+      '<p class="k-msg" id="k-msg"></p>';
+    box.querySelectorAll("[data-role]").forEach(b => { b.onclick = () => { const r = b.dataset.role; try { sessionStorage.setItem("kin-demo-role", r); } catch (e) { /* ignore */ } enterDemo(r); }; });
+  } else {
+    box.innerHTML = '<h2>Sign in</h2><p class="k-note">Enter your email and we will send you a one-time sign-in link. No password to remember.</p>' +
+      '<form id="k-form" class="k-stack"><label class="k-l" for="k-email" style="margin:0">Email</label><input id="k-email" type="email" class="fi" autocomplete="email" required placeholder="you@example.com"><button class="k-btn" type="submit">Email me a link</button></form><p class="k-msg' + (message ? " err" : "") + '" id="k-msg">' + esc(message || "") + "</p>";
+    $id("k-form").onsubmit = async ev => {
+      ev.preventDefault();
+      const email = $id("k-email").value.trim(), msg = $id("k-msg");
+      msg.className = "k-msg"; msg.textContent = "Sending…";
+      const r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (r.error) { msg.className = "k-msg err"; msg.textContent = r.error.message; } else { msg.className = "k-msg ok"; msg.textContent = "Check your email for the link."; }
+    };
+  }
+}
+function hideLogin() { $id("k-login").classList.add("hide"); }
+
+function setShell(user) {
+  app.user = user;
+  $id("sb-name").textContent = user.name || "You";
+  document.querySelector(".av").textContent = (user.name || "?").charAt(0).toUpperCase();
+  $id("k-viewtoggle").style.display = user.role === "admin" ? "" : "none";
+  hideLogin();
+  applyRole(user.role);
+}
+function enterDemo(role) {
+  const names = { admin: "Jayde", team: "Team member", partner: "Founding partner", member: "Muna" };
+  setShell({ id: "demo-" + role, email: "", name: names[role], role: role });
+}
+async function enterLive(authUser) {
+  let prof = null;
+  try { const r = await sb.from("profiles").select("*").eq("id", authUser.id).maybeSingle(); prof = r.data; } catch (e) { console.error(e); }
+  setShell({ id: authUser.id, email: authUser.email, name: (prof && prof.name) || (authUser.email || "").split("@")[0], role: (prof && prof.role) || "member" });
+}
+function signOut() {
+  if (LIVE && sb) { sb.auth.signOut(); return; }
+  try { sessionStorage.removeItem("kin-demo-role"); } catch (e) { /* ignore */ }
+  app.user = null; showLogin();
+}
+
+async function boot() {
+  document.querySelectorAll(".vt-btn").forEach(b => { b.onclick = () => { if (app.user && app.user.role === "admin") applyRole(b.dataset.role); }; });
+  $id("k-signout").onclick = signOut;
+  if (LIVE) {
+    try {
+      await loadScript(SB_LIB);
+      sb = window.supabase.createClient(KIN_CONFIG.SUPABASE_URL, KIN_CONFIG.SUPABASE_ANON_KEY);
+    } catch (e) { showLogin("Could not load the sign-in service. Check your connection and refresh."); return; }
+    sb.auth.onAuthStateChange((evt, sess) => {
+      if (evt === "SIGNED_IN" && sess && !app.user) enterLive(sess.user);
+      if (evt === "SIGNED_OUT") { app.user = null; showLogin(); }
+    });
+    const r = await sb.auth.getSession();
+    if (r.data && r.data.session) enterLive(r.data.session.user); else showLogin();
+  } else {
+    let saved = null; try { saved = sessionStorage.getItem("kin-demo-role"); } catch (e) { /* ignore */ }
+    if (saved && ROLES.indexOf(saved) > -1) enterDemo(saved); else showLogin();
+  }
+}
+boot();
+})();
+
 </script>
 </body>
 </html>

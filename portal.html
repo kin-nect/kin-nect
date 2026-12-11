@@ -1600,7 +1600,7 @@ function navFor(role) {
          { icon: "🍵", label: "Tea Cupboard", js: "openTeaCupboard()" },
          { icon: "↗", label: "Full Apothecary page", js: "window.open('apothacary.html','_blank')" }] },
        { id: "k-world", icon: "🌐", label: "KIN-World", big: true },
-       { id: "k-calendar", icon: "🗓", label: "The Calendar", big: true },
+       { id: "k-calendar", icon: "🗓", label: "Events Calendar", big: true },
        { id: "k-store", icon: "🛍", label: "KIN-Store", big: true },
        { id: "f-divine", icon: "✨", label: "Divine Play", big: true },
        { sec: "Account" }, { id: "f-settings", icon: "⚙", label: "Settings" }]);
@@ -1736,7 +1736,7 @@ boot();
       '<iframe src="' + src + '?embed=1" title="' + title + '" style="width:100%;height:calc(100vh - 8rem);min-height:520px;border:1px solid rgba(232,184,75,.2);background:#0D0A06" loading="lazy"></iframe>';
   }
   window.dynamicPanels["k-world"] = function (el) { embed(el, "✦ In development", "The map", "KIN-World", "map.html"); };
-  window.dynamicPanels["k-calendar"] = function (el) { embed(el, "✦ In development", "Public page", "The Calendar", "the-calendar.html"); };
+  window.dynamicPanels["k-calendar"] = function (el) { embed(el, "✦ In development", "Events", "Events Calendar", "eventsmockup.html"); };
   window.dynamicPanels["k-store"] = function (el) { embed(el, "✦ In development · mockup", "Mockup", "KIN-Store", "store.html"); };
   window.dynamicPanels["f-divine"] = function (el) { embed(el, "✦ In development · 18+", "Future pillar", "Divine Play", "divine-play.html"); };
 })();

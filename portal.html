@@ -265,6 +265,71 @@
   }
   @media (min-width:821px){ .k-dot{display:none;} }
 
+
+/* ═══ SIDEBAR: resizable · collapsible · grouped · bigger text ═══ */
+html{font-size:var(--kfs,19px);}
+.wrap{grid-template-columns:var(--sbw,300px) 1fr;}
+body.sb-collapsed .wrap{grid-template-columns:1fr;}
+body.sb-collapsed .sidebar{display:none;}
+body.sb-collapsed main{padding-top:4.2rem;}
+.sb-resize{position:fixed;top:0;left:calc(var(--sbw,300px) - 5px);width:10px;height:100vh;cursor:col-resize;z-index:600;touch-action:none;}
+.sb-resize::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:2px;background:transparent;transition:background .15s;}
+.sb-resize:hover::after,.sb-resize.drag::after,.sb-resize:focus-visible::after{background:var(--ochre);}
+body.sb-collapsed .sb-resize{display:none;}
+.sb-tools{display:flex;gap:.45rem;align-items:center;margin-top:.8rem;flex-wrap:wrap;}
+.sb-tool{background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.06em;padding:.4rem .65rem;border-radius:2rem;cursor:pointer;min-height:34px;}
+.sb-tool:hover{color:var(--cream);border-color:var(--ochre);}
+.sb-tool:focus-visible,.k-menu-btn:focus-visible,.k-grp:focus-visible,.ni:focus-visible{outline:2px solid var(--ochre);outline-offset:2px;}
+.k-menu-btn{position:fixed;top:.8rem;left:.8rem;z-index:900;display:none;background:var(--card);border:1px solid var(--border2);color:var(--ochre);font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.6rem 1rem;border-radius:2rem;cursor:pointer;min-height:40px;}
+body.sb-collapsed .k-menu-btn{display:block;}
+
+.k-grp-wrap{border-top:1px solid var(--border);}
+.k-grp-wrap:first-child{border-top:none;}
+.k-grp{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;color:var(--ochre);font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;font-weight:400;letter-spacing:.05em;padding:.95rem 1.25rem .6rem;text-align:left;}
+.k-grp:hover{color:var(--cream);}
+.k-chev,.k-chev2{font-size:.75rem;color:var(--muted);transition:transform .15s;display:inline-block;}
+.k-grp[aria-expanded="false"] .k-chev{transform:rotate(-90deg);}
+.k-grp-body[hidden],.k-sub-items[hidden]{display:none;}
+nav{padding:.25rem 0;}
+.ni{font-size:.74rem;padding:.7rem 1.25rem .7rem 1.5rem;}
+.ni.k-big{font-family:Georgia,serif;font-size:1.02rem;letter-spacing:.02em;text-transform:none;padding:.75rem 1.25rem .75rem 1.5rem;}
+.ni.k-parent{justify-content:space-between;}
+.k-chev2{padding:.3rem .5rem;margin:-.3rem -.5rem -.3rem 0;cursor:pointer;}
+.k-chev2.open{transform:rotate(180deg);}
+.ni.k-child{padding-left:3rem;font-size:.7rem;}
+.nb{font-size:.58rem;padding:.12rem .45rem;}
+
+/* small text raised: the mockup used 6 to 8px labels */
+.sb-sub,.vt-label{font-size:.6rem;}
+.vt-btn{font-size:.6rem;min-height:36px;}
+.pb{font-size:.62rem;}.pn{font-size:1rem;}
+.sb-back a{font-size:.62rem;}
+.pe{font-size:.66rem;}.ps{font-size:1rem;}
+.sl,.ct,.ca,.sl2,.be-tag,.be-badge,.em2,.etag,.hc-tap,.view-banner,.ewhere{font-size:.62rem;}
+.fl{font-size:.66rem;}.cd,.be-desc{font-size:.92rem;}.cn{font-size:1.05rem;}
+.ename{font-size:1rem;}.hc-list li{font-size:.82rem;}.hc-tag{font-size:.82rem;}
+[style*="font-size:0.3"],[style*="font-size:0.4"],[style*="font-size:0.5"]{font-size:.66rem!important;}
+
+.k-tab,.k-chip{font-size:.72rem;}
+.k-btn{font-size:.76rem;}.k-btn.small{font-size:.7rem;}
+.k-l{font-size:.72rem;}.k-sub{font-size:.72rem;}.k-pill{font-size:.68rem;}
+.k-col h4{font-size:.74rem;}.k-qcard .k-tag{font-size:.66rem;}.k-qcard .k-due{font-size:.68rem;}.k-qcard .k-qt{font-size:1rem;}
+.k-mode{font-size:.68rem;}.k-dow{font-size:.66rem;}.k-day .k-ev{font-size:.7rem;}.k-day .k-n{font-size:.9rem;}
+.k-kv .k-k{font-size:.68rem;}.k-eyebrow{font-size:.68rem;}.k-help{font-size:.92rem;}.k-note{font-size:1rem;}
+.k-signout{font-size:.68rem;}.k-title{font-size:1.05rem;}
+
+@media (max-width:820px){
+  .wrap{grid-template-columns:1fr!important;}
+  .sb-resize{display:none!important;}
+  .k-grp{display:none;}
+  .k-grp-wrap,.k-grp-wrap .k-grp-body,.k-grp-wrap .k-grp-body[hidden]{display:contents;}
+  .k-grp-wrap{border-top:none;}
+  .k-sub-items,.k-chev2{display:none!important;}
+  .ni.k-big{font-size:.8rem;font-family:'Space Mono',monospace;text-transform:uppercase;}
+  .ni,.ni.k-big{border-left:none;border-bottom:2px solid transparent;white-space:nowrap;padding:.7rem .8rem;}
+  .ni.active{border-bottom-color:var(--ochre);}
+  body.sb-collapsed main{padding-top:4.2rem;}
+}
 </style>
 </head>
 <body>
@@ -277,6 +342,8 @@
   </div>
 </div>
 <div class="k-toast" id="k-toast" role="status" aria-live="polite"></div>
+<button type="button" class="k-menu-btn" id="sb-show" aria-label="Show the menu">☰ Menu</button>
+<div class="sb-resize" id="sb-resize" role="separator" aria-orientation="vertical" aria-label="Drag to resize the menu" tabindex="0"></div>
 
 <div class="wrap">
 
@@ -285,6 +352,7 @@
     <div class="sb-top">
       <div class="sb-logo">KIN-NECT</div>
       <div class="sb-sub">My Portal ✦</div>
+      <div class="sb-tools"><button type="button" class="sb-tool" id="sb-hide" aria-label="Hide the menu">‹ Hide</button><button type="button" class="sb-tool" id="fs-down" aria-label="Smaller text">A−</button><button type="button" class="sb-tool" id="fs-up" aria-label="Bigger text">A+</button></div>
     </div>
 
     <!-- VIEW TOGGLE -->
@@ -726,13 +794,48 @@ const panels = {
 let currentView = 'founder';
 let currentPanel = 'f-overview';
 
+const KNAV = 'kin-nav-state-v1';
+function navState() { try { return JSON.parse(localStorage.getItem(KNAV) || '{}'); } catch (e) { return {}; } }
+function saveNavState(st) { try { localStorage.setItem(KNAV, JSON.stringify(st)); } catch (e) { /* ignore */ } }
+
 function renderNav(navConfig) {
   const nav = document.getElementById('sidebar-nav');
-  nav.innerHTML = navConfig.map(item => {
-    if (item.sec) return `<div class="nsec">${item.sec}</div>`;
-    return `<div class="ni" id="nav-${item.id}" onclick="loadPanel('${item.id}');setActiveNav('${item.id}')">${item.icon} ${item.label}${item.badge ? `<span class="nb">${item.badge}</span>` : ''}</div>`;
-  }).join('');
-  // Set first item active
+  const st = navState(), grp = st.g || {}, subs = st.s || {};
+  let html = '', inGrp = false;
+  navConfig.forEach(item => {
+    if (item.sec) {
+      if (inGrp) html += '</div></div>';
+      const open = grp[item.sec] !== false;
+      html += '<div class="k-grp-wrap"><button type="button" class="k-grp" data-g="' + item.sec + '" aria-expanded="' + open + '"><span>' + item.sec + '</span><span class="k-chev">▾</span></button><div class="k-grp-body"' + (open ? '' : ' hidden') + '>';
+      inGrp = true; return;
+    }
+    const go = "loadPanel('" + item.id + "');setActiveNav('" + item.id + "')";
+    const badge = item.badge ? '<span class="nb">' + item.badge + '</span>' : '';
+    if (item.children) {
+      const open = !!subs[item.id];
+      html += '<div class="ni k-parent' + (item.big ? ' k-big' : '') + '" id="nav-' + item.id + '" onclick="' + go + '"><span>' + item.icon + ' ' + item.label + '</span><span class="k-chev2' + (open ? ' open' : '') + '" data-s="' + item.id + '" role="button" aria-label="Show or hide ' + item.label + ' options">▾</span></div>' +
+        '<div class="k-sub-items" data-for="' + item.id + '"' + (open ? '' : ' hidden') + '>' + item.children.map(c => '<div class="ni k-child" onclick="' + c.js + '">' + c.icon + ' ' + c.label + '</div>').join('') + '</div>';
+      return;
+    }
+    html += '<div class="ni' + (item.big ? ' k-big' : '') + '" id="nav-' + item.id + '" onclick="' + go + '">' + item.icon + ' ' + item.label + badge + '</div>';
+  });
+  if (inGrp) html += '</div></div>';
+  nav.innerHTML = html;
+  nav.querySelectorAll('.k-grp').forEach(btn => {
+    btn.onclick = () => {
+      const body = btn.nextElementSibling, open = body.hidden;
+      body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      const s2 = navState(); s2.g = s2.g || {}; s2.g[btn.dataset.g] = open; saveNavState(s2);
+    };
+  });
+  nav.querySelectorAll('.k-chev2').forEach(ch => {
+    ch.onclick = e => {
+      e.stopPropagation();
+      const box = nav.querySelector('.k-sub-items[data-for="' + ch.dataset.s + '"]'), open = box.hidden;
+      box.hidden = !open; ch.classList.toggle('open', open);
+      const s2 = navState(); s2.s = s2.s || {}; s2.s[ch.dataset.s] = open; saveNavState(s2);
+    };
+  });
   const firstItem = navConfig.find(i => i.id);
   if (firstItem) setActiveNav(firstItem.id);
 }
@@ -740,7 +843,11 @@ function renderNav(navConfig) {
 function setActiveNav(id) {
   document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
   const el = document.getElementById('nav-' + id);
-  if (el) el.classList.add('active');
+  if (el) {
+    el.classList.add('active');
+    const body = el.closest('.k-grp-body');
+    if (body && body.hidden) { body.hidden = false; const btn = body.previousElementSibling; if (btn) btn.setAttribute('aria-expanded', 'true'); }
+  }
 }
 
 function loadPanel(id) {
@@ -847,8 +954,11 @@ function openTeaCupboard() {
   document.getElementById('tc-overlay').classList.add('open');
 }
 function closeTeaCupboard() {
-  document.getElementById('tc-overlay').classList.remove('open');
+  const o = document.getElementById('tc-overlay');
+  o.classList.remove('open');
+  o.style.display = 'none';
 }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = document.getElementById('tc-overlay'); if (o && o.style.display === 'block') closeTeaCupboard(); } });
 
 const teaCupboardTeas = [
   {name:"Soursop Leaf",emoji:"🌿",cat:"healing",color:"#2d5a27",tagline:"The Cancer Fighter",benefits:["Potent anti-cancer properties — acetogenins inhibit abnormal cell growth","Antioxidant-rich, combating oxidative stress and inflammation","Calms the nervous system — aids sleep and anxiety","Antimicrobial and antifungal properties","Supports healthy blood pressure"],usage:"Steep 3–5 dried leaves in boiling water for 10–15 minutes. Drink 1–2 cups daily. Best in the evening for its calming properties.",ital:"Sacred in Ital healing — seen as one of the most powerful leaves the Most High placed on Earth for bodily restoration.",caution:"Avoid in pregnancy. Do not combine with blood pressure medication without guidance."},
@@ -1443,7 +1553,7 @@ async function viewCalendar(el) {
 
 /* ═════════ TEAM & ROLES (admin) ═════════ */
 async function viewTeam(el) {
-  el.innerHTML = head("Who can do what", "Team & roles", "") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  el.innerHTML = head("Who can do what", "The Tribe", "") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
   const body = el.querySelector("#k-body");
   let people;
   try { people = await db.list("profiles"); } catch (e) { return fail(el, e); }
@@ -1479,9 +1589,22 @@ Object.assign(window.dynamicPanels, {
 /* ────────────── navigation by role ────────────── */
 function navFor(role) {
   const studio = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }, { id: "s-queue", icon: "🗂", label: "Queue" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }];
-  if (role === "admin") return studio.concat([{ id: "s-team", icon: "👥", label: "Team & roles" }], founderNav);
-  if (role === "team") return studio.concat(communityNav);
-  if (role === "partner") return [{ sec: "Partner" }, { id: "p-overview", icon: "◈", label: "Your partnership" }].concat(communityNav);
+  const mySpace = communityNav.filter(i => i.id !== "c-overview");
+  if (role === "admin") {
+    return studio.concat(
+      [{ id: "s-team", icon: "👥", label: "The Tribe" }],
+      [{ sec: "In Development" },
+       { id: "f-backend", icon: "🔮", label: "Vision & Previews", big: true },
+       { id: "f-newearth", icon: "🌍", label: "New Earth Blueprint", big: true },
+       { id: "f-apothecary", icon: "🌿", label: "The Apothecary", big: true, children: [
+         { icon: "🍵", label: "Tea Cupboard", js: "openTeaCupboard()" },
+         { icon: "↗", label: "Full Apothecary page", js: "window.open('apothacary.html','_blank')" }] },
+       { id: "k-world", icon: "🌐", label: "KIN-World", big: true },
+       { id: "f-divine", icon: "✨", label: "Divine Play", big: true },
+       { sec: "Account" }, { id: "f-settings", icon: "⚙", label: "Settings" }]);
+  }
+  if (role === "team") return studio.concat(mySpace);
+  if (role === "partner") return [{ sec: "Partner" }, { id: "p-overview", icon: "◈", label: "Your partnership" }].concat(mySpace);
   return communityNav;
 }
 const landing = role => (role === "admin" || role === "team") ? "s-overview" : role === "partner" ? "p-overview" : "c-overview";
@@ -1564,6 +1687,55 @@ async function boot() {
 boot();
 })();
 
+</script>
+<script>
+/* Sidebar preferences (width, hidden, text size) and the two extra in-development pages */
+(function () {
+  "use strict";
+  var KEY = "kin-sb-v1", SIZES = [16, 18, 19, 20, 22, 24], DEF_W = 300, MIN_W = 220, MAX_W = 460;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } }
+  var pref = load();
+  var root = document.documentElement, body = document.body;
+  function setW(w, persist) { w = Math.max(MIN_W, Math.min(MAX_W, Math.round(w))); root.style.setProperty("--sbw", w + "px"); pref.w = w; if (persist) save(pref); }
+  function setFs(px) { root.style.setProperty("--kfs", px + "px"); pref.fs = px; save(pref); }
+  function setCollapsed(c) { body.classList.toggle("sb-collapsed", c); pref.c = c; save(pref); }
+  setW(pref.w || DEF_W, false);
+  if (pref.fs) root.style.setProperty("--kfs", pref.fs + "px");
+  if (pref.c) body.classList.add("sb-collapsed");
+
+  document.getElementById("sb-hide").onclick = function () { setCollapsed(true); };
+  document.getElementById("sb-show").onclick = function () { setCollapsed(false); };
+  function step(d) {
+    var cur = pref.fs || 19, i = SIZES.indexOf(cur); if (i < 0) i = 2;
+    i = Math.max(0, Math.min(SIZES.length - 1, i + d)); setFs(SIZES[i]);
+  }
+  document.getElementById("fs-down").onclick = function () { step(-1); };
+  document.getElementById("fs-up").onclick = function () { step(1); };
+
+  var h = document.getElementById("sb-resize"), dragging = false;
+  function move(x) { if (dragging) setW(x, false); }
+  h.addEventListener("pointerdown", function (e) { dragging = true; h.classList.add("drag"); try { h.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } e.preventDefault(); });
+  h.addEventListener("pointermove", function (e) { move(e.clientX); });
+  function end() { if (!dragging) return; dragging = false; h.classList.remove("drag"); save(pref); }
+  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+  h.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { setW((pref.w || DEF_W) - 16, true); e.preventDefault(); }
+    if (e.key === "ArrowRight") { setW((pref.w || DEF_W) + 16, true); e.preventDefault(); }
+  });
+  h.addEventListener("dblclick", function () { setW(DEF_W, true); });
+
+  function banner(label) { return '<span class="view-banner founder">' + label + '</span>'; }
+  window.dynamicPanels = window.dynamicPanels || {};
+  window.dynamicPanels["k-world"] = function (el) {
+    el.innerHTML = '<div class="ph">' + banner("✦ In development") + '<div class="pe">The map</div><div class="pt">KIN-World</div><div class="ps">A world map of conscious spaces that zooms into London, Amsterdam, New York and Jamaica.</div></div>' +
+      '<a class="sbtn" href="destinations.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open the map ✦</a>';
+  };
+  window.dynamicPanels["f-divine"] = function (el) {
+    el.innerHTML = '<div class="ph">' + banner("✦ In development") + '<div class="pe">18+ · Future pillar</div><div class="pt">Divine Play</div><div class="ps">Conscious sexuality, intimacy and education. Not live yet, concept only.</div></div>' +
+      '<a class="sbtn" href="divine-play.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open Divine Play ✦</a>';
+  };
+})();
 </script>
 </body>
 </html>

@@ -136,6 +136,7 @@
   }
   .pin:hover .core, .pin:focus-visible .core { fill: var(--cream); }
   .spot { cursor: pointer; }
+  .pin.pot .core { fill: transparent; stroke: var(--ochre); stroke-dasharray: 3 2; }
   .spot.pot circle { fill: transparent; stroke-dasharray: 3 2; }
   .spot-card.pot { border-left-style: dashed; }
   .spot-card.pot .spot-tag::before { content: "Potential · "; }
@@ -433,7 +434,7 @@ function drawMap() {
   pinLayer = zoomLayer.append("g");
 
   const pins = pinLayer.selectAll("g.pin").data(PLACES).join("g")
-    .attr("class", "pin").attr("tabindex", 0).attr("role", "button")
+    .attr("class", d => "pin" + (d.potential ? " pot" : "")).attr("tabindex", 0).attr("role", "button")
     .attr("aria-label", d => "Zoom to " + d.name)
     .attr("transform", d => "translate(" + projection(d.ll) + ")")
     .on("click", (e, d) => go(d.id))
@@ -540,8 +541,12 @@ function previewExtras() {
 window.addEventListener("message", e => {
   if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.kin !== "potential") return;
   hasPot = true; unplaced = [];
-  PLACES.forEach(p => { p.spots = p.spots.filter(s => !s.potential); });
+  for (let i = PLACES.length - 1; i >= 0; i--) { if (PLACES[i].potential) PLACES.splice(i, 1); else PLACES[i].spots = PLACES[i].spots.filter(s => !s.potential); }
+  const regs = e.data.regions || {};
+  const sync = () => { Object.keys(byId).forEach(k => delete byId[k]); PLACES.forEach(p => { byId[p.id] = p; }); };
+  sync();
   (e.data.spots || []).forEach(x => {
+    if (x.region && !byId[x.region] && regs[x.region]) { const r = regs[x.region]; PLACES.push({ id: x.region, name: r.name, country: r.country, ll: r.ll, span: r.span, iso: r.iso, spots: [], potential: true }); sync(); }
     const place = x.region && byId[x.region];
     if (!place) { unplaced.push(x); return; }
     const keys = [norm(x.name), norm(x.match)].filter(Boolean);
@@ -550,7 +555,7 @@ window.addEventListener("message", e => {
     place.spots.push({ name: x.name, type: x.live ? x.type : x.type + (x.stage ? " · " + x.stage : ""), desc: x.desc, address: x.place || "", ll: x.ll || null, links: [], potential: !x.live });
   });
   renderPanel(); buildChips();
-  if (svg) { drawSpots(); }
+  if (world) drawMap(); else if (svg) drawSpots();
 });
 
 /* ── boot ── */

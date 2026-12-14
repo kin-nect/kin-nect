@@ -136,6 +136,11 @@
   }
   .pin:hover .core, .pin:focus-visible .core { fill: var(--cream); }
   .spot { cursor: pointer; }
+  .spot.pot circle { fill: transparent; stroke-dasharray: 3 2; }
+  .spot-card.pot { border-left-style: dashed; }
+  .spot-card.pot .spot-tag::before { content: "Potential · "; }
+  .pot-note { border: 1px dashed var(--ochre); border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0 0 1.4rem; font-size: 0.9rem; opacity: 0.85; }
+  .unplaced { margin-top: 1.6rem; } .unplaced h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; } .unplaced li { list-style: none; }
   .spot circle { fill: var(--cream); stroke: var(--ochre); stroke-width: 2; }
   .spot text {
     font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600;
@@ -373,16 +378,16 @@ function renderPanel() {
         '<span class="hot-name">' + p.name + "</span>" +
         '<span class="hot-count mono">' + (p.spots.length ? plural(p.spots.length) : "Coming soon") + "</span>" +
         "</button></li>").join("") +
-      "</ul>";
+      "</ul>" + previewExtras();
   } else {
     const p = byId[current];
     panel.innerHTML =
       '<button class="back mono" type="button" data-go="world">← All hotspots</button>' +
       '<span class="meta mono">' + p.country + "</span>" +
-      "<h2>" + p.name + "</h2>" +
+      "<h2>" + p.name + "</h2>" + (hasPot ? '<div class="pot-note">Preview for you only. Dashed dots and "Potential" cards are not on the public map.</div>' : "") +
       (p.spots.length ? "" : '<div class="empty">No spots here yet. This one is coming soon.</div>') +
       p.spots.map(s =>
-        '<div class="spot-card">' +
+        '<div class="spot-card' + (s.potential ? " pot" : "") + '">' +
         '<span class="spot-tag mono">' + s.type + "</span>" +
         '<div class="spot-name">' + s.name + "</div>" +
         (s.desc ? '<p class="spot-desc">' + s.desc + "</p>" : "") +
@@ -470,7 +475,7 @@ function drawSpots() {
   if (current === "world") return;
   const spots = byId[current].spots.filter(s => s.ll);
   const g = spotLayer.selectAll("g.spot").data(spots).join("g")
-    .attr("class", "spot").attr("transform", d => "translate(" + projection(d.ll) + ")");
+    .attr("class", d => "spot" + (d.potential ? " pot" : "")).attr("transform", d => "translate(" + projection(d.ll) + ")");
   const inner = g.append("g").attr("class", "scaler").attr("transform", "scale(" + 1 / K + ")");
   inner.append("circle").attr("r", 5);
   inner.append("text").attr("x", 11).attr("y", 5).text(d => d.name);
@@ -522,6 +527,31 @@ function bindControls() {
     try { localStorage.setItem("kin-theme", light() ? "light" : "dark"); } catch (e) {}
   });
 }
+
+/* ── private preview (only fills when the portal sends it) ── */
+let hasPot = false, unplaced = [];
+const norm = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function previewExtras() {
+  if (!hasPot) return "";
+  return '<div class="pot-note" style="margin-top:1.4rem">Preview for you only. Dashed dots and "Potential" cards are not on the public map.</div>' +
+    (unplaced.length ? '<div class="unplaced"><h3>Needs a location (' + unplaced.length + ')</h3><ul>' +
+      unplaced.map(u => "<li>" + u.name + (u.place ? ' <span class="mono" style="opacity:.6;font-size:.6rem">· ' + u.place + "</span>" : "") + "</li>").join("") + "</ul></div>" : "");
+}
+window.addEventListener("message", e => {
+  if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.kin !== "potential") return;
+  hasPot = true; unplaced = [];
+  PLACES.forEach(p => { p.spots = p.spots.filter(s => !s.potential); });
+  (e.data.spots || []).forEach(x => {
+    const place = x.region && byId[x.region];
+    if (!place) { unplaced.push(x); return; }
+    const keys = [norm(x.name), norm(x.match)].filter(Boolean);
+    const hit = place.spots.find(s => keys.indexOf(norm(s.name)) > -1);
+    if (hit) { if (!hit.ll && x.ll) hit.ll = x.ll; return; }
+    place.spots.push({ name: x.name, type: x.live ? x.type : x.type + (x.stage ? " · " + x.stage : ""), desc: x.desc, address: x.place || "", ll: x.ll || null, links: [], potential: !x.live });
+  });
+  renderPanel(); buildChips();
+  if (svg) { drawSpots(); }
+});
 
 /* ── boot ── */
 buildChips();

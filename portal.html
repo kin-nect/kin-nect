@@ -1980,13 +1980,13 @@ boot();
     const ALIAS = { "stoke newington music school": "SNMS", "iso-1": "Isofi", "orii jam sessions": "Orrii", "bud 2 bloom — gloria": "Bud2Bloom", "nuff yoga — nathan lobban": "Nuff Yoga", "yes gurl magazine": "Yes Gurl", "r3 impact cic — laura": "R3 Impact", "terra zen — amsterdam": "TerraZen Centre", "trap haus": "Traphaus" };
     const region = loc => { const t = String(loc || "").toLowerCase(); if (!t) return null;
       if (/bangkok|thailand/.test(t)) return "bangkok"; if (/amsterdam/.test(t)) return "amsterdam"; if (/new york|nyc|brooklyn|harlem/.test(t)) return "new-york"; if (/jamaica|kingston/.test(t)) return "jamaica";
-      if (/london|north london|south london|east london|west london/.test(t) || Object.keys(AREAS).some(a => t.indexOf(a) > -1)) return "london"; return null; };
+      if (/london|\buk\b|united kingdom|england/.test(t) || Object.keys(AREAS).some(a => t.indexOf(a) > -1)) return "london"; return null; };
     const send = async () => {
       try {
         const q = await db.list("queue_items");
         const spots = q.filter(i => i.type === "directory").map(i => { const d = i.data || {}, t = String(d.location || "").toLowerCase();
           const area = Object.keys(AREAS).find(a => t.indexOf(a) > -1);
-          return { name: i.title, match: ALIAS[i.title.toLowerCase()] || "", type: d.category || "Listing", desc: d.description || "", region: region(d.location), ll: area ? AREAS[area] : null, place: d.location || "", live: i.status === "live", stage: i.status }; });
+          return { name: i.title, match: ALIAS[i.title.toLowerCase()] || "", type: d.category || "Listing", desc: d.description || "", region: d.location ? region(d.location) : "london", ll: area ? AREAS[area] : null, place: d.location || "", live: i.status === "live", stage: i.status }; });
         fr.contentWindow.postMessage({ kin: "potential", spots: spots, regions: { bangkok: { name: "Bangkok", country: "Thailand", ll: [100.5018, 13.7563], span: 2.6, iso: "764" } } }, location.origin);
       } catch (e) { /* preview only */ }
     };

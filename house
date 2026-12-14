@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIN-house — a blueprint for a home that holds a community</title>
+<meta name="description" content="KIN-house: a 3D blueprint of the ten systems every thriving community has. Click a floor to step inside.">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#0D0A06; --ochre:#C8732A; --cream:#F5EDD8; --sage:#7FA37A; --card:#15100A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--night); color: var(--cream); }
+  body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; line-height: 1.6; min-height: 100vh; }
+  .mono { font-family: 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+  html.embed nav, html.embed footer { display: none !important; }
+  html.embed .lede { display: none; }
+  html.embed .wrap { padding-top: .8rem; }
+  html.embed h1, html.embed .eyebrow { display: none; }
+  html.embed .scene-box { height: clamp(520px, calc(100vh - 170px), 800px); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.6rem; border-bottom: 1px solid rgba(200,115,42,.2); }
+  nav a { color: var(--cream); text-decoration: none; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+  nav a:hover { color: var(--ochre); opacity: 1; }
+  nav .brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: .2em; color: var(--ochre); opacity: 1; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
+  .eyebrow { color: var(--ochre); font-size: .62rem; margin-bottom: .5rem; display: block; }
+  h1 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.1; }
+  .lede { max-width: 38rem; opacity: .82; margin: .7rem 0 0; font-size: 1.2rem; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.4rem; margin-top: 1.4rem; align-items: start; }
+  @media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+
+  /* ── 3D scene ── */
+  .scene-box { position: relative; border: 1px solid rgba(200,115,42,.22); border-radius: 14px; overflow: hidden; height: clamp(560px, calc(100vh - 300px), 760px);
+    background: radial-gradient(ellipse at 50% 85%, rgba(200,115,42,.10), transparent 60%), repeating-linear-gradient(0deg, rgba(200,115,42,.05) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(200,115,42,.05) 0 1px, transparent 1px 28px), #0A0805; }
+  .scene { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 40%; cursor: grab; touch-action: pan-y; }
+  .scene.drag { cursor: grabbing; }
+  #house { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+  .part { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.6,.05,.25,1), opacity .6s; }
+  .face { position: absolute; left: 0; top: 0; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background-color: rgba(var(--c), .14); border: 1px solid rgba(var(--c), .75); transition: background-color .25s, border-color .25s, box-shadow .25s; }
+  .face.win { background-image: linear-gradient(90deg, transparent 0 9px, rgba(245,237,216,.2) 9px 27px, transparent 27px 40px); background-size: 40px 13px; background-repeat: repeat-x; background-position: 4px 5px; }
+  .face .lab { position: relative; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); background: rgba(13,10,6,.72); padding: 2px 8px; border-radius: 3px; white-space: nowrap; pointer-events: none; }
+  .face.top { background-color: rgba(var(--c), .22); }
+  .floor { cursor: pointer; }
+  .floor:hover .face, .floor.hot .face { background-color: rgba(var(--c), .42); border-color: rgb(var(--c)); box-shadow: 0 0 22px rgba(var(--c), .45) inset; }
+  .roof .face { background-color: rgba(var(--c), .2); }
+  .roof .gable { background: rgba(var(--c), .2); border: 0; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .plinth .face { background-color: rgba(245,237,216,.07); border-color: rgba(245,237,216,.35); }
+  .hint { position: absolute; left: 1rem; bottom: .8rem; font-size: .56rem; opacity: .6; pointer-events: none; }
+  .scene-box.diving .hint { opacity: 0; }
+
+  /* ── floor list ── */
+  .list { display: flex; flex-direction: column; gap: .35rem; }
+  .list h2 { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); margin-bottom: .4rem; }
+  .fbtn { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: rgba(245,237,216,.03); border: 1px solid rgba(200,115,42,.18); border-left: 4px solid rgb(var(--c)); color: var(--cream); padding: .5rem .8rem; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 1.02rem; transition: background .2s, border-color .2s; }
+  .fbtn:hover, .fbtn.hot, .fbtn:focus-visible { background: rgba(var(--c), .16); border-color: rgb(var(--c)); outline: none; }
+  .fbtn .n { font-family: 'Space Mono', monospace; font-size: .58rem; opacity: .6; width: 1.4rem; }
+  .fbtn .e { font-size: 1.1rem; }
+  .note { font-size: .9rem; opacity: .7; margin-top: .8rem; line-height: 1.5; }
+
+  /* ── plan sheet ── */
+  .sheet { position: absolute; inset: 0; background: rgba(10,8,5,.94); display: none; opacity: 0; transform: scale(.96); transition: opacity .45s, transform .45s; overflow-y: auto; padding: 1.1rem 1.2rem 1.4rem; }
+  .sheet.on { display: block; }
+  .sheet.show { opacity: 1; transform: none; }
+  .sheet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .9rem; }
+  .btn { background: transparent; border: 1px solid rgba(200,115,42,.5); color: var(--cream); padding: .4rem .85rem; border-radius: 999px; font-family: 'Space Mono', monospace; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+  .btn:hover:not(:disabled) { background: var(--ochre); color: var(--night); }
+  .btn:disabled { opacity: .3; cursor: default; }
+  .btn-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .sheet-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  @media (max-width: 1000px) { .sheet-grid { grid-template-columns: 1fr; } }
+  .plan { width: 100%; height: auto; display: block; border: 1px solid rgba(var(--c), .5); border-radius: 8px; background: #0B0805; }
+  .sheet h3 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: .2rem 0 .3rem; }
+  .sheet .tag { font-style: italic; color: rgb(var(--c)); font-size: 1.15rem; margin-bottom: .7rem; }
+  .sheet p { opacity: .88; margin-bottom: .8rem; }
+  .sheet h4 { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); margin: 1rem 0 .4rem; }
+  .rooms { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .rooms li { border: 1px solid rgba(var(--c), .55); background: rgba(var(--c), .1); border-radius: 999px; padding: .15rem .75rem; font-size: .98rem; }
+  .today { border-left: 3px solid rgb(var(--c)); padding: .2rem 0 .2rem .9rem; }
+  footer { text-align: center; padding: 1.4rem; font-size: .95rem; opacity: .65; border-top: 1px solid rgba(200,115,42,.15); }
+  @media (prefers-reduced-motion: reduce) { .part, .sheet { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">KIN-NECT</a>
+  <div style="display:flex;gap:1.4rem"><a href="map.html">The map</a><a href="portal.html">← Portal</a></div>
+</nav>
+
+<div class="wrap">
+  <span class="eyebrow mono">✦ A vision · not built yet</span>
+  <h1>KIN-house</h1>
+  <p class="lede">A blueprint for a home that holds a community. Ten systems, ten floors, stepped like a Kemet temple. Drag to turn the house. Click a floor to step inside.</p>
+
+  <div class="stage">
+    <div class="scene-box" id="box">
+      <div class="scene" id="scene" aria-label="3D model of KIN-house. Use the list of floors to choose one."><div id="house"></div></div>
+      <div class="hint mono">Drag to turn · click a floor</div>
+      <div class="sheet" id="sheet" role="dialog" aria-label="Floor plan"></div>
+    </div>
+    <aside class="list" id="list" aria-label="The ten floors"></aside>
+  </div>
+</div>
+<footer>Rooms are sketches drawn from the New Earth Blueprint. They are ideas to build on, not a finished design.</footer>
+
+<script>
+"use strict";
+/* Floors run from the ground up. Words and precedents come from the New Earth Blueprint. */
+const FLOORS = [
+  { ico: "🙏", name: "Spiritual foundation", c: "200,115,42", tag: "Spirit as operating system.",
+    body: "Not religion. Not performance. The operating system beneath everything. It answers: why do we build this, what holds us together when it gets hard, what do we owe each other, and what do we owe those who come after? In Kemet, Ma'at was the air. It governed the stars, the floods, the courts, the medicine, the buildings and the harvest.",
+    rooms: ["Morning gathering", "Seasonal ceremony", "Ancestral altar", "Conflict resolution circle", "Rites of passage"],
+    prec: "Ma'at · Sankore scholarship · Greenwood churches · Maroon Obeah", today: "The Calendar, and the Spring Equinox gathering on 20 March 2027." },
+  { ico: "🌊", name: "Water sovereignty", c: "79,143,163", tag: "Every one controlled their water.",
+    body: "Kemet had the Nile's canals, Seneca Village had Tanner's Spring, and the Maroons had their mountain streams. A community that does not control its water does not control much else. This floor holds how water is caught, cleaned, stored and shared.",
+    rooms: ["Rainwater catchment", "Spring or well", "Filtration room", "Storage cistern", "Reed bed for used water"],
+    prec: "Nile canals · Tanner's Spring · Maroon mountain streams", today: "Not started. A future floor." },
+  { ico: "🌾", name: "Food production", c: "94,139,90", tag: "Always growing their own.",
+    body: "Food sovereignty is not optional. A community that cannot feed itself is dependent, and dependency is control. Permaculture design means every element supports every other, so the land, seeds, compost and water work as one system.",
+    rooms: ["Permaculture forest garden", "Heirloom seed bank", "Composting systems", "Orchard and fruit trees", "Medicinal herb garden", "No-dig vegetable beds"],
+    prec: "Kemet grain stores · Seneca Village gardens · Maroon forest clearings · Freedom Colony farms", today: "The Apothecary and The Pantry." },
+  { ico: "🏠", name: "Natural shelter", c: "181,131,90", tag: "Built from the land.",
+    body: "Kemet's mudbrick, Mali's earthen mosques and Seneca Village's stone homes were all built from what the land gave them. This floor holds natural building and the extended family model, with a place for children at its centre.",
+    rooms: ["Strawbale and cob build", "Extended-family dwellings", "Children's zone", "Shared kitchen", "Workshop"],
+    prec: "Kemet mudbrick · Mali's earthen mosques · Seneca Village stone homes", today: "A future floor. The Builder role is still open." },
+  { ico: "🏥", name: "Healing system", c: "127,163,122", tag: "Health inside the community.",
+    body: "Care that lives inside the community, not outside it. Plant medicine, clean water, somatic therapy and rest are all held under one roof, led by the practitioners the community trusts.",
+    rooms: ["Plant medicine room", "Water filtration", "Somatic therapy", "Sauna", "Practitioners' rooms"],
+    prec: "Ebers Papyrus · Greenwood hospitals · Maroon plant medicine", today: "Practitioners in the Directory and apothecary partners." },
+  { ico: "💰", name: "Internal economy", c: "212,169,60", tag: "Wealth stayed inside.",
+    body: "An internal economy means value circulates among a community's members several times before it leaves. The ways of doing it are older than banks: trusted trade networks, shared credit, rotating savings circles such as esusu, susu and sou-sou, guilds and skill exchange, and mutual aid.",
+    rooms: ["Marketplace", "Credit union", "Savings circle room", "Skill exchange", "New Earth land account"],
+    prec: "Kemet grain wages · Mali trade routes · The Greenwood dollar", today: "The Directory, events and the marketplace." },
+  { ico: "⚖️", name: "Governance system", c: "154,123,184", tag: "Law from within, not above.",
+    body: "Governance without a single leader. The community's own constitution, councils instead of kings, and roles that are held, not owned. Decisions are written down so nothing depends on one person's memory.",
+    rooms: ["Charter", "Council circle", "Elders' room", "Conflict resolution", "Records"],
+    prec: "Ma'at constitution · Mali's structure · Maroon councils", today: "Community guidelines. The Elder role is still open." },
+  { ico: "📚", name: "Children's education", c: "217,138,138", tag: "Every community educated its own.",
+    body: "Kemet had temple schools, and Greenwood and Seneca Village had their own. Children are educated inside the community's values, so what they learn and who they grow into stay connected to the people around them.",
+    rooms: ["Learning circle", "Garden classroom", "Storytelling room", "Library corner", "Rites of passage"],
+    prec: "Kemet temple schools · Greenwood schools · Seneca schools", today: "A future floor." },
+  { ico: "🏛", name: "Knowledge centre", c: "110,134,176", tag: "Knowledge housed in community.",
+    body: "Timbuktu built its civilisation on the idea that knowledge is the most valuable thing a community can produce and protect. Books were worth more than gold. Everything is documented, and nothing is allowed to be lost.",
+    rooms: ["Library", "Study circle", "Archive and oral histories", "Griot room", "Digital platform room"],
+    prec: "Kemet temples · Timbuktu universities · Greenwood newspapers", today: "The Library, Editorial and Book Klub." },
+  { ico: "🛡", name: "Legal protection", c: "194,91,74", tag: "Growth is sometimes painful.",
+    body: "Every one of these civilisations was destroyed through law or force. This time the structure has to be armoured: a legal body that gives the community standing, land held so it can never be taken, and a network of houses so that losing one never ends the whole. One house is a single location. The upgrade the ancestors did not have is the network.",
+    rooms: ["Charter and legal body", "Community Land Trust", "Deeds and records", "Insurance", "Network of houses"],
+    prec: "Every one was destroyed through law or force", today: "Still to decide: a CIC or a cooperative." }
+];
+const N = FLOORS.length;
+const $ = id => document.getElementById(id);
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FH = 40, W0 = 330, D0 = 230, ROOF = 78, PLINTH = 14;
+const totalH = N * FH + ROOF + PLINTH;
+const yMid = i => totalH / 2 - PLINTH - (i * FH + FH / 2);   // centre of floor i, up is negative in screen space
+const dims = i => ({ w: W0 - i * 8, d: D0 - i * 5 });
+
+/* ── build the 3D house ── */
+const house = $("house");
+function face(parent, cls, w, h, tf, c, label) {
+  const f = document.createElement("div");
+  f.className = "face " + cls;
+  f.style.cssText = "width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;transform:" + tf + ";--c:" + c;
+  if (label) { const s = document.createElement("span"); s.className = "lab"; s.textContent = label; f.appendChild(s); }
+  parent.appendChild(f); return f;
+}
+function box(parent, w, h, d, c, label, windows) {
+  const win = windows ? " win" : "";
+  face(parent, "front" + win, w, h, "translateZ(" + d / 2 + "px)", c, label);
+  face(parent, "back" + win, w, h, "rotateY(180deg) translateZ(" + d / 2 + "px)", c, label);
+  face(parent, "side" + win, d, h, "rotateY(90deg) translateZ(" + w / 2 + "px)", c, label);
+  face(parent, "side" + win, d, h, "rotateY(-90deg) translateZ(" + w / 2 + "px)", c, label);
+  face(parent, "top", w, d, "rotateX(90deg) translateZ(" + h / 2 + "px)", c);
+  face(parent, "bottom", w, d, "rotateX(-90deg) translateZ(" + h / 2 + "px)", c);
+}
+const parts = [];
+{ // plinth
+  const p = document.createElement("div"); p.className = "part plinth";
+  p.style.transform = "translate3d(0," + (totalH / 2 - PLINTH / 2) + "px,0)";
+  box(p, W0 + 40, PLINTH, D0 + 40, "245,237,216", "", false); house.appendChild(p);
+}
+FLOORS.forEach((f, i) => {
+  const { w, d } = dims(i);
+  const p = document.createElement("div"); p.className = "part floor"; p.dataset.i = i;
+  p.style.transform = "translate3d(0," + yMid(i) + "px,0)";
+  box(p, w, FH - 2, d, f.c, f.ico + " " + f.name, true);
+  house.appendChild(p); parts.push(p);
+});
+{ // roof: two slopes and two gables, tinted with the legal-protection colour
+  const { w, d } = dims(N - 1), c = FLOORS[N - 1].c;
+  const p = document.createElement("div"); p.className = "part roof floor"; p.dataset.i = N - 1;
+  const base = yMid(N - 1) - FH / 2;
+  p.style.transform = "translate3d(0," + (base - ROOF / 2) + "px,0)";
+  const half = w / 2 + 10, slope = Math.sqrt(half * half + ROOF * ROOF), th = Math.atan2(ROOF, half) * 180 / Math.PI;
+  const dd = d + 16;
+  face(p, "slope", slope, dd, "translate3d(" + (-half / 2) + "px,0,0) rotateZ(" + (-th) + "deg) rotateX(90deg)", c);
+  face(p, "slope", slope, dd, "translate3d(" + (half / 2) + "px,0,0) rotateZ(" + th + "deg) rotateX(90deg)", c);
+  face(p, "gable", 2 * half, ROOF, "translateZ(" + dd / 2 + "px)", c);
+  face(p, "gable", 2 * half, ROOF, "rotateY(180deg) translateZ(" + dd / 2 + "px)", c);
+  house.appendChild(p); parts.push(p);
+}
+
+/* ── rotation, drag and sizing ── */
+let ang = -32, tilt = -22, scale = 1, selected = -1, dragging = false, lastX = 0, lastY = 0, moved = 0;
+function applyBase() { house.style.transform = "scale(" + scale + ") rotateX(" + tilt + "deg) rotateY(" + ang + "deg)"; }
+function resize() { scale = Math.min(1.05, $("box").clientHeight / (totalH + 190), $("box").clientWidth / (W0 + 140)); if (selected < 0) applyBase(); }
+window.addEventListener("resize", resize); resize();
+const scene = $("scene");
+scene.addEventListener("pointerdown", e => { if (selected >= 0) return; dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; scene.classList.add("drag"); });
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY; moved += Math.abs(dx) + Math.abs(dy); lastX = e.clientX; lastY = e.clientY;
+  ang += dx * 0.5; tilt = Math.max(-55, Math.min(-6, tilt + dy * 0.3)); applyBase();
+});
+window.addEventListener("pointerup", () => { dragging = false; scene.classList.remove("drag"); });
+let t0 = performance.now();
+(function spin(t) {
+  if (!reduce && selected < 0 && !dragging) { ang += (t - t0) * 0.006; applyBase(); }
+  t0 = t; requestAnimationFrame(spin);
+})(t0);
+parts.forEach(p => p.addEventListener("click", () => { if (moved < 6) select(+p.dataset.i); }));
+parts.forEach(p => {
+  p.addEventListener("mouseenter", () => hot(+p.dataset.i, true));
+  p.addEventListener("mouseleave", () => hot(+p.dataset.i, false));
+});
+function hot(i, on) {
+  parts.forEach(p => { if (+p.dataset.i === i) p.classList.toggle("hot", on); });
+  const b = $("list").querySelector('[data-i="' + i + '"]'); if (b) b.classList.toggle("hot", on);
+}
+
+/* ── list of floors ── */
+const list = $("list");
+list.innerHTML = '<h2>The ten floors</h2>';
+for (let i = N - 1; i >= 0; i--) {
+  const f = FLOORS[i], b = document.createElement("button");
+  b.type = "button"; b.className = "fbtn"; b.dataset.i = i; b.style.setProperty("--c", f.c);
+  b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + '</span><span class="e">' + f.ico + "</span><span>" + f.name + "</span>";
+  b.addEventListener("click", () => select(i));
+  b.addEventListener("mouseenter", () => hot(i, true)); b.addEventListener("mouseleave", () => hot(i, false));
+  list.appendChild(b);
+}
+list.insertAdjacentHTML("beforeend", '<p class="note">Floors run from the ground up. The first floor is the foundation, and the legal floor sits under the roof as armour.</p>');
+
+/* ── floor plan (a simple blueprint sketch) ── */
+function rnd(seed) { let s = seed * 9301 + 49297; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+function split(items, x, y, w, h, r, out) {
+  if (items.length === 1) { out.push({ n: items[0], x: x, y: y, w: w, h: h }); return; }
+  const k = Math.ceil(items.length / 2), ratio = Math.max(.32, Math.min(.68, k / items.length + (r() - .5) * .14));
+  if (w >= h) { const w1 = w * ratio; split(items.slice(0, k), x, y, w1, h, r, out); split(items.slice(k), x + w1, y, w - w1, h, r, out); }
+  else { const h1 = h * ratio; split(items.slice(0, k), x, y, w, h1, r, out); split(items.slice(k), x, y + h1, w, h - h1, r, out); }
+}
+function wrap(t, max) { const w = t.split(" "), L = []; let cur = ""; w.forEach(x => { if ((cur + " " + x).trim().length > max && cur) { L.push(cur); cur = x; } else cur = (cur + " " + x).trim(); }); if (cur) L.push(cur); return L; }
+function planSVG(i) {
+  const f = FLOORS[i], r = rnd(i + 3), X = 40, Y = 52, PW = 560, PH = 330, cell = [];
+  split(f.rooms, X, Y, PW, PH, r, cell);
+  let s = '<svg class="plan" viewBox="0 0 640 470" role="img" aria-label="Sketch floor plan of the ' + f.name + ' floor" style="--c:' + f.c + '">' +
+    '<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(' + f.c + ',.14)" stroke-width="1"/></pattern>' +
+    '<pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="rgba(' + f.c + ',.28)" stroke-width="1"/></pattern></defs>' +
+    '<rect width="640" height="470" fill="url(#g)"/><rect width="640" height="470" fill="url(#G)"/>';
+  cell.forEach(c => {
+    s += '<rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '" fill="rgba(' + f.c + ',.08)" stroke="#F5EDD8" stroke-width="2"/>';
+    const dx = c.x + 10, dy = c.y + c.h; // door swing in the bottom-left corner
+    s += '<path d="M' + (dx) + ' ' + dy + ' v-22 a22 22 0 0 1 22 22" fill="none" stroke="rgba(' + f.c + ',.9)" stroke-width="1.4"/><line x1="' + dx + '" y1="' + dy + '" x2="' + (dx + 22) + '" y2="' + dy + '" stroke="#0B0805" stroke-width="3"/>';
+    const lines = wrap(c.n, Math.max(8, Math.floor(c.w / 8.2))), fs = 11, ty = c.y + c.h / 2 - (lines.length - 1) * fs * .65 - 2;
+    lines.forEach((ln, k) => { s += '<text x="' + (c.x + c.w / 2) + '" y="' + (ty + k * fs * 1.3) + '" text-anchor="middle" font-family="Space Mono, monospace" font-size="' + fs + '" letter-spacing=".8" fill="#F5EDD8">' + ln.toUpperCase() + '</text>'; });
+  });
+  s += '<rect x="' + X + '" y="' + Y + '" width="' + PW + '" height="' + PH + '" fill="none" stroke="#F5EDD8" stroke-width="5"/>';
+  s += '<rect x="' + (X + PW / 2 - 22) + '" y="' + (Y + PH - 3) + '" width="44" height="6" fill="#0B0805"/><path d="M' + (X + PW / 2) + ' ' + (Y + PH + 22) + ' l-7 -12 h14 z" fill="rgb(' + f.c + ')"/><text x="' + (X + PW / 2) + '" y="' + (Y + PH + 36) + '" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" letter-spacing="1.4" fill="rgb(' + f.c + ')">ENTRANCE</text>';
+  s += '<g stroke="rgba(' + f.c + ',.9)" stroke-width="1"><line x1="' + X + '" y1="32" x2="' + (X + PW) + '" y2="32"/><line x1="' + X + '" y1="26" x2="' + X + '" y2="38"/><line x1="' + (X + PW) + '" y1="26" x2="' + (X + PW) + '" y2="38"/></g>' +
+    '<text x="' + (X + PW / 2) + '" y="24" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" letter-spacing="1.6" fill="rgb(' + f.c + ')">SKETCH · NOT TO SCALE</text>';
+  s += '<g transform="translate(606 30)"><circle r="14" fill="none" stroke="rgba(' + f.c + ',.8)"/><path d="M0 -12 L4 4 L0 1 L-4 4 Z" fill="rgb(' + f.c + ')"/><text y="-17" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#F5EDD8">N</text></g>';
+  s += '<text x="40" y="452" font-family="Space Mono, monospace" font-size="10" letter-spacing="1.6" fill="rgb(' + f.c + ')">KIN-HOUSE · FLOOR ' + String(i + 1).padStart(2, "0") + ' OF ' + N + '</text>' +
+    '<text x="600" y="452" text-anchor="end" font-family="Space Mono, monospace" font-size="10" letter-spacing="1.6" fill="#F5EDD8">' + f.name.toUpperCase() + '</text></svg>';
+  return s;
+}
+
+/* ── select a floor: the roof lifts off, the camera drops in, then the plan appears ── */
+function select(i) {
+  if (i < 0 || i >= N) return;
+  const first = selected < 0; selected = i;
+  const box_ = $("box"); box_.classList.add("diving");
+  const ty = yMid(i);
+  parts.forEach(p => {
+    const k = +p.dataset.i, above = k > i, isRoof = p.classList.contains("roof");
+    p.style.opacity = k === i && !isRoof ? 1 : (above || isRoof ? 0 : .22);
+    p.style.pointerEvents = "none";
+    p.dataset.lift = above || isRoof ? "1" : "";
+    p.style.transform = "translate3d(0," + ((isRoof ? yMid(N - 1) - FH / 2 - ROOF / 2 : yMid(k)) - (above || isRoof ? 360 : 0)) + "px,0)";
+  });
+  house.style.transition = reduce ? "none" : "transform .9s cubic-bezier(.6,.05,.25,1)";
+  house.style.transform = "scale(" + (scale * 1.7) + ") rotateX(-62deg) rotateY(-14deg) translateY(" + (-ty) + "px)";
+  const delay = reduce ? 0 : (first ? 850 : 350);
+  setTimeout(() => { if (selected === i) showSheet(i); }, delay);
+  list.querySelectorAll(".fbtn").forEach(b => b.style.background = (+b.dataset.i === i) ? "rgba(" + FLOORS[i].c + ",.28)" : "");
+}
+function showSheet(i) {
+  const f = FLOORS[i], sh = $("sheet");
+  sh.style.setProperty("--c", f.c);
+  sh.innerHTML =
+    '<div class="sheet-top"><div class="btn-row"><button class="btn" id="b-back">← Back to the house</button></div>' +
+    '<div class="btn-row"><button class="btn" id="b-down"' + (i === 0 ? " disabled" : "") + '>↓ Floor below</button><button class="btn" id="b-up"' + (i === N - 1 ? " disabled" : "") + '>↑ Floor above</button></div></div>' +
+    '<div class="sheet-grid"><div>' + planSVG(i) + '</div><div>' +
+    '<span class="mono" style="font-size:.6rem;color:rgb(' + f.c + ')">Floor ' + (i + 1) + ' of ' + N + '</span>' +
+    '<h3>' + f.ico + " " + f.name + '</h3><div class="tag">' + f.tag + '</div><p>' + f.body + '</p>' +
+    '<h4>Rooms on this floor</h4><ul class="rooms">' + f.rooms.map(r => "<li>" + r + "</li>").join("") + '</ul>' +
+    '<h4>Ancestral precedent</h4><p>' + f.prec + '</p>' +
+    '<h4>KIN-NECT today</h4><div class="today"><p>' + f.today + '</p></div></div></div>';
+  sh.classList.add("on"); sh.scrollTop = 0; requestAnimationFrame(() => sh.classList.add("show"));
+  $("b-back").onclick = back; $("b-down").onclick = () => select(i - 1); $("b-up").onclick = () => select(i + 1);
+}
+function back() {
+  const sh = $("sheet"); sh.classList.remove("show");
+  selected = -1;
+  setTimeout(() => sh.classList.remove("on"), reduce ? 0 : 300);
+  $("box").classList.remove("diving");
+  parts.forEach(p => { p.style.opacity = 1; p.style.pointerEvents = ""; p.style.transform = "translate3d(0," + (p.classList.contains("roof") ? yMid(N - 1) - FH / 2 - ROOF / 2 : yMid(+p.dataset.i)) + "px,0)"; });
+  house.style.transition = reduce ? "none" : "transform .8s cubic-bezier(.6,.05,.25,1)";
+  applyBase();
+  setTimeout(() => { house.style.transition = "none"; }, 850);
+  list.querySelectorAll(".fbtn").forEach(b => b.style.background = "");
+}
+document.addEventListener("keydown", e => {
+  if (selected < 0) return;
+  if (e.key === "Escape") back();
+  else if (e.key === "ArrowUp") { e.preventDefault(); select(Math.min(N - 1, selected + 1)); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); select(Math.max(0, selected - 1)); }
+});
+house.style.transition = "none";
+</script>
+</body>
+</html>

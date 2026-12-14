@@ -879,9 +879,9 @@ function renderNav(navConfig) {
     const go = "loadPanel('" + item.id + "');setActiveNav('" + item.id + "')";
     const badge = item.badge ? '<span class="nb">' + item.badge + '</span>' : '';
     if (item.children) {
-      const open = !!subs[item.id];
+      const open = subs[item.id] !== undefined ? !!subs[item.id] : !!item.open;
       html += '<div class="ni k-parent' + (item.big ? ' k-big' : '') + '" id="nav-' + item.id + '" onclick="' + go + '"><span>' + item.icon + ' ' + item.label + '</span><span class="k-chev2' + (open ? ' open' : '') + '" data-s="' + item.id + '" role="button" aria-label="Show or hide ' + item.label + ' options">▾</span></div>' +
-        '<div class="k-sub-items" data-for="' + item.id + '"' + (open ? '' : ' hidden') + '>' + item.children.map(c => '<div class="ni k-child" onclick="' + c.js + '">' + c.icon + ' ' + c.label + '</div>').join('') + '</div>';
+        '<div class="k-sub-items" data-for="' + item.id + '"' + (open ? '' : ' hidden') + '>' + item.children.map(c => '<div class="ni k-child"' + (c.id ? ' id="nav-' + c.id + '"' : '') + ' onclick="' + (c.js || ("loadPanel('" + c.id + "');setActiveNav('" + c.id + "')")) + '">' + c.icon + ' ' + c.label + '</div>').join('') + '</div>';
       return;
     }
     html += '<div class="ni' + (item.big ? ' k-big' : '') + '" id="nav-' + item.id + '" onclick="' + go + '">' + item.icon + ' ' + item.label + badge + '</div>';
@@ -1352,23 +1352,8 @@ function pillarCards(queue) {
 function wirePillars(root) {
   const PANEL = { editorial: "s-editorial", calendar: "s-calendar", library: "s-library", directory: "s-directory" };
   root.querySelectorAll(".pl-go").forEach(b => { b.onclick = () => { window.gotoPanel(PANEL[b.dataset.t]); }; });
-  root.querySelectorAll(".pl-add").forEach(b => { b.onclick = () => {
-    if (b.dataset.t === "library" || b.dataset.t === "directory") { queueState.openNew = true; window.gotoPanel(PANEL[b.dataset.t]); }
-    else { queueState.filter = b.dataset.t; queueState.locked = false; queueState.openNew = true; window.gotoPanel("s-queue"); }
-  }; });
+  root.querySelectorAll(".pl-add").forEach(b => { b.onclick = () => { queueState.openNew = true; window.gotoPanel(PANEL[b.dataset.t]); }; });
 }
-function pillarStrip(el, type) {
-  const pl = PILLARS.find(x => x.type === type);
-  const banner = el.querySelector(".k-mode"); if (!pl || !banner || el.querySelector(".pl-strip")) return;
-  db.list("queue_items").then(q => {
-    const mine = q.filter(i => i.type === type), c = st => mine.filter(i => i.status === st).length;
-    const d = document.createElement("div"); d.className = "pl-strip";
-    d.innerHTML = '<span>In the queue · ' + c("live") + ' live · ' + c("idea") + ' idea · ' + c("prep") + ' prep · ' + c("review") + ' review · ' + c("ready") + ' ready</span><button type="button" class="k-btn small ghost">Open ' + esc(pl.name) + ' queue</button>';
-    d.querySelector("button").onclick = () => { queueState.filter = type; queueState.locked = false; window.gotoPanel("s-queue"); };
-    banner.insertAdjacentElement("afterend", d);
-  }).catch(() => {});
-}
-
 async function viewOverview(el) {
   el.innerHTML = head("Your workspace", "Studio", "What needs you today.") + modeBanner() + '<div class="k-loading">Loading…</div>';
   let subs, posts, queue;
@@ -1391,10 +1376,10 @@ async function viewOverview(el) {
     '<div class="sec"><div class="sh"><div class="st">Newest in the inbox</div><div class="sl2" id="o-ib">Inbox →</div></div>' +
     (recent.length ? '<div class="k-list">' + recent.map(s => '<div class="k-item" style="cursor:default"><span class="k-ico">' + kindIcon(s.kind) + '</span><div class="k-main"><div class="k-title">' + esc(s.title) + '</div><div class="k-sub">' + esc(kindLabel(s.kind)) + " · " + esc(fmtDate(s.created_at)) + '</div></div><span class="k-pill ' + esc(s.status) + '">' + esc(s.status) + "</span></div>").join("") + "</div>" : '<div class="k-empty">Nothing yet.</div>') + "</div>";
   const go = id => () => { window.gotoPanel(id); };
-  $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-editorial"); };
+  $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-posts"); };
   wirePillars(el);
   $id("o-queue").onclick = () => { queueState.openNew = true; window.gotoPanel("s-queue"); };
-  $id("o-ed").onclick = go("s-editorial");
+  $id("o-ed").onclick = go("s-posts");
   $id("o-ib").onclick = go("s-inbox");
 }
 
@@ -1507,7 +1492,7 @@ async function viewQueue(el, lock) {
     body.className = "";
     body.innerHTML = '<div class="k-bar"><div class="k-tabs">' +
       (lock ? [] : ["all"].concat(Object.keys(TYPES))).map(f => '<button type="button" class="k-tab' + (f === queueState.filter ? " on" : "") + '" data-f="' + f + '">' + (f === "all" ? "All" : TYPES[f].label) + "</button>").join("") +
-      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button>' + (PL ? '<a class="k-btn small ghost" href="' + PL.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a>' : "") + '<button class="k-btn small ghost" id="q-import" type="button">Import existing</button><button class="k-btn small ghost" id="q-bulk" type="button">Paste a list</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
+      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button>' + (lock === "editorial" ? '<button class="k-btn small ghost" id="q-posts" type="button">Write a post</button>' : "") + (lock === "calendar" ? '<button class="k-btn small ghost" id="q-sched" type="button">Scheduling calendar</button>' : "") + (PL ? '<a class="k-btn small ghost" href="' + PL.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a>' : "") + '<button class="k-btn small ghost" id="q-import" type="button">Import existing</button><button class="k-btn small ghost" id="q-bulk" type="button">Paste a list</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
       '<div class="k-board">' + STAGES.map(st => {
         const col = list.filter(i => i.status === st[0]).sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
         return '<div class="k-col"><h4>' + st[1] + "<span>" + col.length + "</span></h4>" + col.map(i =>
@@ -1530,6 +1515,8 @@ async function viewQueue(el, lock) {
     $id("q-new").onclick = () => openQueueItem(null, reload);
     $id("q-bulk").onclick = () => openBulkAdd(reload);
     $id("q-import").onclick = () => openImport(items, reload);
+    if ($id("q-posts")) $id("q-posts").onclick = () => window.gotoPanel("s-posts");
+    if ($id("q-sched")) $id("q-sched").onclick = () => window.gotoPanel("s-schedule");
     $id("q-export").onclick = async () => {
       const ready = list.filter(i => i.status === "ready").map(i => Object.assign({ type: i.type, name: i.title }, i.data || {}));
       if (!ready.length) { toast("Nothing is marked Ready" + (queueState.filter === "all" ? "" : " in this filter") + " yet", true); return; }
@@ -1777,7 +1764,7 @@ async function viewCalendar(el) {
       b.onclick = () => {
         const e = selEvs[+b.dataset.i];
         if (e.kind === "q") openQueueItem(e.ref, async () => { try { queue = await db.list("queue_items"); rebuild(); } catch (x) { fail(el, x); } });
-        else window.gotoPanel("s-editorial");
+        else window.gotoPanel("s-posts");
       };
     });
   }
@@ -1816,17 +1803,19 @@ function viewPartner(el) {
 /* register panels so loadPanel() can render them */
 window.dynamicPanels = window.dynamicPanels || {};
 Object.assign(window.dynamicPanels, {
-  "s-overview": viewOverview, "s-library": el => viewQueue(el, "library"), "s-directory": el => viewQueue(el, "directory"), "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": async el => { await viewEditorial(el); pillarStrip(el, "editorial"); },
-  "s-calendar": async el => { await viewCalendar(el); pillarStrip(el, "calendar"); }, "s-team": viewTeam, "p-overview": viewPartner
+  "s-overview": viewOverview, "s-library": el => viewQueue(el, "library"), "s-directory": el => viewQueue(el, "directory"), "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": el => viewQueue(el, "editorial"), "s-calendar": el => viewQueue(el, "calendar"), "s-posts": viewEditorial, "s-schedule": viewCalendar,
+  "s-team": viewTeam, "p-overview": viewPartner
 });
 
 /* ────────────── navigation by role ────────────── */
 function navFor(role) {
-  const studio = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }, { id: "s-queue", icon: "🗂", label: "Queue" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }, { id: "s-library", icon: "📚", label: "Library" }, { id: "s-directory", icon: "🌿", label: "Directory" }];
+  const studioHead = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }];
+  const queueNav = { id: "s-queue", icon: "🗂", label: "Queue", open: true, children: [{ id: "s-directory", icon: "🌿", label: "Directory" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-library", icon: "📚", label: "Library" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }] };
+  const studio = studioHead.concat([queueNav]);
   const mySpace = communityNav.filter(i => i.id !== "c-overview");
   if (role === "admin") {
-    return studio.concat(
-      [{ id: "s-team", icon: "👥", label: "The Tribe" }],
+    return studioHead.concat(
+      [{ id: "s-team", icon: "👥", label: "The Tribe" }, queueNav],
       [{ sec: "In Development" },
        { id: "f-backend", icon: "🔮", label: "Vision & Previews", big: true },
        { id: "f-newearth", icon: "🌍", label: "New Earth Blueprint", big: true },

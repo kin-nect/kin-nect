@@ -137,6 +137,7 @@
   .pin:hover .core, .pin:focus-visible .core { fill: var(--cream); }
   .spot { cursor: pointer; }
   .pin.pot .core { fill: transparent; stroke: var(--ochre); stroke-dasharray: 3 2; }
+  .spot.prov circle { opacity: 0.55; }
   .spot.pot circle { fill: transparent; stroke-dasharray: 3 2; }
   .spot-card.pot { border-left-style: dashed; }
   .spot-card.pot .spot-tag::before { content: "Potential · "; }
@@ -392,7 +393,7 @@ function renderPanel() {
         '<span class="spot-tag mono">' + s.type + "</span>" +
         '<div class="spot-name">' + s.name + "</div>" +
         (s.desc ? '<p class="spot-desc">' + s.desc + "</p>" : "") +
-        (s.address ? '<p class="spot-addr">' + s.address + "</p>" : "") +
+        (s.address ? '<p class="spot-addr">' + s.address + "</p>" : "") + (s.prov ? '<p class="spot-addr">Location to confirm. The dot is only a placeholder.</p>' : "") +
         (s.links && s.links.length
           ? '<div class="spot-links mono">' +
             s.links.map(l => '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + "</a>").join("") +
@@ -444,7 +445,7 @@ function drawMap() {
   inner.append("circle").attr("class", "core").attr("r", 5.5);
   inner.append("circle").attr("r", 18).attr("fill", "transparent");
   inner.append("text").attr("x", d => d.labelLeft ? -12 : 12).attr("y", 4)
-    .attr("text-anchor", d => d.labelLeft ? "end" : "start").text(d => d.name);
+    .attr("text-anchor", d => d.labelLeft ? "end" : "start").text(d => d.name + (d.spots.some(s => s.potential) ? " · " + d.spots.length : ""));
 
   zoomBehaviour = d3.zoom()
     .scaleExtent([1, 150])
@@ -476,7 +477,7 @@ function drawSpots() {
   if (current === "world") return;
   const spots = byId[current].spots.filter(s => s.ll);
   const g = spotLayer.selectAll("g.spot").data(spots).join("g")
-    .attr("class", d => "spot" + (d.potential ? " pot" : "")).attr("transform", d => "translate(" + projection(d.ll) + ")");
+    .attr("class", d => "spot" + (d.potential ? " pot" : "") + (d.prov ? " prov" : "")).attr("transform", d => "translate(" + projection(d.ll) + ")");
   const inner = g.append("g").attr("class", "scaler").attr("transform", "scale(" + 1 / K + ")");
   inner.append("circle").attr("r", 5);
   inner.append("text").attr("x", 11).attr("y", 5).text(d => d.name);
@@ -554,6 +555,7 @@ window.addEventListener("message", e => {
     if (hit) { if (!hit.ll && x.ll) hit.ll = x.ll; return; }
     place.spots.push({ name: x.name, type: x.live ? x.type : x.type + (x.stage ? " · " + x.stage : ""), desc: x.desc, address: x.place || "", ll: x.ll || null, links: [], potential: !x.live });
   });
+  PLACES.forEach(p => { let n = 0; p.spots.forEach(s => { if (s.potential && !s.ll) { n++; const a = n * 2.399, r = 0.02 * Math.sqrt(n); s.ll = [p.ll[0] + r * Math.cos(a) * 1.6, p.ll[1] + r * Math.sin(a)]; s.prov = true; } }); });
   renderPanel(); buildChips();
   if (world) drawMap(); else if (svg) drawSpots();
 });

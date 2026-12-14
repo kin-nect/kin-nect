@@ -192,7 +192,7 @@
   .k-pill.accepted,.k-pill.published,.k-pill.live,.k-pill.ready{background:rgba(107,124,94,.16);color:#8FAE7A;}
   .k-pill.rejected{background:rgba(192,112,96,.12);color:#c07060;}
 
-  .k-board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:.8rem;overflow-x:auto;padding-bottom:.5rem;align-items:start;}
+  .k-board{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:.8rem;overflow-x:auto;padding-bottom:.5rem;align-items:start;}
   .k-col{background:rgba(255,255,255,.015);border:1px solid var(--border);border-radius:4px;padding:.7rem;min-height:140px;}
   .k-col h4{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-weight:normal;margin-bottom:.7rem;display:flex;justify-content:space-between;}
   .k-col h4 span{color:var(--dim);}
@@ -256,7 +256,7 @@
     .stats{grid-template-columns:repeat(2,1fr);}
     .g3,.g2{grid-template-columns:1fr;}
     .k-row2{grid-template-columns:1fr;}
-    .k-board{grid-template-columns:repeat(5,230px);}
+    .k-board{grid-template-columns:repeat(4,230px);}
     .k-day{min-height:58px;padding:.25rem;}
     .k-day .k-ev{display:none;}
     .k-day .k-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ochre);margin-right:2px;}
@@ -330,6 +330,57 @@ nav{padding:.25rem 0;}
   .ni.active{border-bottom-color:var(--ochre);}
   body.sb-collapsed main{padding-top:4.2rem;}
 }
+
+/* SITE PREVIEWS */
+.pv{background:#0D0A06;border:1px solid rgba(232,184,75,.2);padding:1.2rem;color:#F5EDD8;font-family:'Cormorant Garamond',Georgia,serif;--pv-o:#C8732A;--pv-b:#E8C9A0;--pv-s:#6B7C5E}
+.pv *{box-sizing:border-box}
+.pv-cap{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ochre,#C8732A);margin:1.2rem 0 .5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.pv-mono{font-family:'Space Mono',monospace;text-transform:uppercase}
+/* library */
+.pv-book{display:grid;grid-template-columns:150px 1fr;gap:1.6rem;align-items:start}
+.pv-cover{aspect-ratio:2/3;border-radius:3px 6px 6px 3px;box-shadow:8px 8px 30px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:1rem 1rem 1rem 1.4rem;position:relative;text-align:center}
+.pv-cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(0,0,0,.25);border-radius:3px 0 0 3px}
+.pv-cover b{display:block;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;line-height:1.2;margin-bottom:.5rem}
+.pv-cover i{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:.6rem;opacity:.75}
+.pv-get{display:block;margin-top:.8rem;background:#C8732A;color:#0d0a06;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:.7rem .6rem;border-radius:4px;text-align:center;font-weight:700}
+.pv-tiny{font-family:'Space Mono',monospace;font-size:.58rem;color:#E8C9A0;opacity:.5;text-align:center;margin-top:.5rem;line-height:1.5}
+.pv-bt{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin:.2rem 0 .3rem;line-height:1.2}
+.pv-by{font-family:'Space Mono',monospace;font-size:.7rem;color:#E8C9A0;opacity:.6;margin-bottom:1.2rem}
+.pv-rev{border-left:2px solid #C8732A;padding-left:1.1rem;font-size:1.15rem;line-height:1.7;color:#E8C9A0;opacity:.9}
+/* directory */
+.pv-dir{background:rgba(44,26,14,.5);border:1px solid rgba(232,184,75,.1);padding:1.6rem;max-width:420px}
+.pv-dtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem;gap:1rem}
+.pv-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;background:linear-gradient(135deg,#4a7c59,#1a3a2a)}
+.pv-dmeta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+.pv-tag{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#C8732A;border:1px solid rgba(200,115,42,.3);padding:.2rem .5rem}
+.pv-loc{font-family:'Space Mono',monospace;font-size:.62rem;color:#6B7C5E;letter-spacing:.08em}
+.pv-dname{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.pv-ddesc{font-size:1.05rem;color:#E8C9A0;opacity:.75;line-height:1.6;margin-bottom:1.1rem}
+.pv-dfoot{border-top:1px solid rgba(232,184,75,.08);padding-top:.9rem;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:#C8732A}
+/* editorial */
+.pv-feed{border:1px solid rgba(232,184,75,.12);border-radius:12px;background:rgba(20,12,6,.6);padding:1.6rem 1.8rem}
+.pv-fmeta{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;flex-wrap:wrap}
+.pv-ftag{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6B7C5E;background:rgba(107,124,94,.14);padding:.25rem .7rem;border-radius:20px}
+.pv-fdate{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:#E8C9A0;opacity:.5}
+.pv-ftitle{font-size:1.5rem;font-weight:400;line-height:1.4;margin-bottom:.7rem}
+.pv-fex{font-size:1.1rem;color:#E8C9A0;opacity:.7;line-height:1.7;font-style:italic;margin-bottom:1rem}
+.pv-ffoot{display:flex;gap:1.4rem;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.pv-ffoot span:first-child{color:#6B7C5E}.pv-ffoot span:last-child{color:#E8C9A0;opacity:.45}
+/* calendar */
+.pv-ev{display:grid;grid-template-columns:60px 1fr;gap:1rem;align-items:start;padding:.4rem 0}
+.pv-eday{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;line-height:1;display:block;text-align:center}
+.pv-emon{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:#E8C9A0;opacity:.55;display:block;text-align:center;margin-top:.2rem}
+.pv-etype{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#C8732A;opacity:.8;display:block;margin-bottom:.3rem}
+.pv-ename{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;line-height:1.3;margin-bottom:.3rem}
+.pv-edet{font-size:1.05rem;color:#E8C9A0;opacity:.7;line-height:1.6}
+.pv-eloc{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:#E8C9A0;opacity:.5;margin-top:.3rem;display:block}
+.pv-empty{opacity:.55;font-style:italic;font-size:1.05rem}
+.k-ready{margin-top:2.2rem}
+.k-ready h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.3rem}
+.k-ready .k-rsub{color:var(--muted,#A99);font-size:.95rem;margin-bottom:1rem}
+.k-ready-item{margin-bottom:1.6rem}
+.k-ready-item .k-ropen{margin-top:.4rem}
+@media(max-width:600px){.pv-book{grid-template-columns:1fr}.pv-cover{max-width:150px}}
 </style>
 </head>
 <body>
@@ -1123,7 +1174,7 @@ const TYPES = {
   library: { label: "Library", icon: "📚" }
 };
 const KIND_TO_TYPE = { directory: "directory", editorial: "editorial", calendar: "calendar", library: "library", other: "editorial" };
-const STAGES = [["idea", "Idea"], ["prep", "Prep"], ["review", "Review"], ["ready", "Ready"], ["live", "Live"]];
+const STAGES = [["idea", "Idea"], ["prep", "Prep"], ["review", "Review"], ["ready", "Ready"]];
 const SUB_STATUS = ["new", "reviewing", "accepted", "rejected"];
 const ROLES = ["admin", "team", "partner", "member"];
 const ROLE_LABEL = { admin: "✦ Admin", team: "Team", partner: "Founding partner", member: "🌿 Community Member" };
@@ -1261,14 +1312,14 @@ async function viewOverview(el) {
   const nNew = subs.filter(s => s.status === "new").length;
   const nDraft = posts.filter(p => effStatus(p) === "draft").length;
   const upcoming = posts.filter(p => p.status === "scheduled" && new Date(p.publish_at) > new Date()).sort((a, b) => new Date(a.publish_at) - new Date(b.publish_at));
-  const nInPrep = queue.filter(i => i.status !== "live").length;
+  const nInPrep = queue.filter(i => true).length;
   const recent = subs.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 4);
   el.querySelector(".k-loading").outerHTML =
     '<div class="stats">' +
     '<div class="stat"><div class="sn">' + nNew + '</div><div class="sl">New in inbox</div></div>' +
     '<div class="stat"><div class="sn">' + upcoming.length + '</div><div class="sl">Scheduled posts</div></div>' +
     '<div class="stat"><div class="sn">' + nDraft + '</div><div class="sl">Drafts</div></div>' +
-    '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">Queue, not live</div></div></div>' +
+    '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">In the queue</div></div></div>' +
     '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button></div>' +
     '<div class="sec"><div class="sh"><div class="st">Going out next</div><div class="sl2" id="o-ed">Editorial →</div></div>' +
     (upcoming.length ? '<div class="k-list">' + upcoming.slice(0, 4).map(p => '<div class="k-item" style="cursor:default"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(fmtDT(p.publish_at)) + " · " + esc(p.category || "No category") + '</div></div><span class="k-pill scheduled">Scheduled</span></div>').join("") + "</div>" : '<div class="k-empty">Nothing scheduled. Write a post and pick a date.</div>') + "</div>" +
@@ -1341,27 +1392,68 @@ function openSubmission(s, done) {
   };
 }
 
+/* ═════════ SITE PREVIEWS ═════════ */
+function pvHue(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+function pvDate(d) { if (!d) return { day: "TBC", mon: "" }; const p = d.split("-"); const dt = new Date(+p[0], +p[1] - 1, +p[2]); return { day: String(dt.getDate()), mon: dt.toLocaleDateString("en-GB", { month: "short" }) }; }
+function sitePreview(type, title, due, d) {
+  d = d || {};
+  const t = title || "Untitled";
+  const desc = d.description || "";
+  const cat = d.category || "";
+  if (type === "library") {
+    const h = pvHue(t);
+    const bg = "linear-gradient(160deg,hsl(" + h + ",55%,62%),hsl(" + ((h + 30) % 360) + ",50%,38%))";
+    return '<div class="pv"><div class="pv-book"><div><div class="pv-cover" style="background:' + bg + ';color:#0d0a06"><div><b>' + esc(t.toUpperCase()) + '</b><i>' + esc((d.author || "Author").toUpperCase()) + '</i></div></div>' +
+      '<span class="pv-get">Get this book →</span><div class="pv-tiny">Via Bookshop.org — supports independent bookshops</div></div>' +
+      '<div><div class="pv-mono" style="font-size:.62rem;letter-spacing:.2em;color:#C8732A;opacity:.7;margin-bottom:.4rem">' + esc(cat || "Category") + '</div><div class="pv-bt">' + esc(t) + '</div><div class="pv-by">' + esc(d.author || "Author") + '</div>' +
+      '<div class="pv-rev">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description and it appears here as the review.</span>') + '</div>' +
+      '<div class="pv-mono" style="font-size:.6rem;letter-spacing:.1em;color:#C8732A;opacity:.6;margin-top:1.2rem">✦ Reviewed by KIN-NECT</div></div></div></div>';
+  }
+  if (type === "directory") {
+    return '<div class="pv"><div class="pv-dir"><div class="pv-dtop"><div class="pv-av">🌿</div><div class="pv-dmeta"><span class="pv-tag">' + esc(cat || "Category") + '</span>' + (d.location ? '<span class="pv-loc">📍 ' + esc(d.location) + '</span>' : "") + '</div></div>' +
+      '<h3 class="pv-dname">' + esc(t) + '</h3><p class="pv-ddesc">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description for the listing.</span>') + '</p>' +
+      '<div class="pv-dfoot">' + (d.link ? "Visit " + esc(t) + " →" : "No link yet") + '</div></div></div>';
+  }
+  if (type === "calendar") {
+    const dt = pvDate(due);
+    return '<div class="pv"><div class="pv-ev"><div><span class="pv-eday">' + esc(dt.day) + '</span><span class="pv-emon">' + esc(dt.mon) + '</span></div><div><span class="pv-etype">' + esc(cat || "Event") + '</span>' +
+      '<div class="pv-ename">' + esc(t) + '</div><div class="pv-edet">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description.</span>') + '</div>' + (d.location ? '<span class="pv-eloc">📍 ' + esc(d.location) + '</span>' : "") + '</div></div></div>';
+  }
+  // editorial
+  const dateTxt = due ? fmtDay(due) : "Date to be set";
+  return '<div class="pv"><div class="pv-feed"><div class="pv-fmeta"><span class="pv-ftag">' + esc(cat || "Words from the KIN") + '</span><span class="pv-fdate">' + esc(dateTxt) + '</span></div>' +
+    '<h3 class="pv-ftitle">' + esc(t) + '</h3><p class="pv-fex">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description and it becomes the excerpt.</span>') + '</p>' +
+    '<div class="pv-ffoot"><span>By ' + esc(d.from || "KIN-NECT") + '</span><span>' + esc(cat || "Editorial") + '</span></div></div></div>';
+}
+
 /* ═════════ QUEUE ═════════ */
 const queueState = { filter: "all", openNew: false };
 async function viewQueue(el) {
-  el.innerHTML = head("One pipeline for the whole site", "Queue", "Directory listings, editorial pieces, calendar entries and library picks, from idea to live.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  el.innerHTML = head("One pipeline for the whole site", "Queue", "Directory listings, editorial pieces, calendar entries and library picks, from first idea to ready to publish.") + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
   const body = el.querySelector("#k-body");
   let items = [];
   async function reload() { items = await db.list("queue_items"); draw(); }
   function draw() {
-    const list = queueState.filter === "all" ? items : items.filter(i => i.type === queueState.filter);
+    const list = (queueState.filter === "all" ? items : items.filter(i => i.type === queueState.filter)).map(i => i.status === "live" ? Object.assign({}, i, { status: "ready" }) : i);
     body.className = "";
     body.innerHTML = '<div class="k-bar"><div class="k-tabs">' +
       ["all"].concat(Object.keys(TYPES)).map(f => '<button type="button" class="k-tab' + (f === queueState.filter ? " on" : "") + '" data-f="' + f + '">' + (f === "all" ? "All" : TYPES[f].label) + "</button>").join("") +
-      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
+      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button><button class="k-btn small ghost" id="q-bulk" type="button">Paste a list</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
       '<div class="k-board">' + STAGES.map(st => {
         const col = list.filter(i => i.status === st[0]).sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
         return '<div class="k-col"><h4>' + st[1] + "<span>" + col.length + "</span></h4>" + col.map(i =>
           '<button type="button" class="k-qcard" data-id="' + esc(i.id) + '"><span class="k-tag">' + esc(kindLabel(i.type)) + '</span><span class="k-qt">' + esc(i.title) + "</span>" + (i.due_date ? '<span class="k-due">Due ' + esc(fmtDay(i.due_date)) + "</span>" : "") + "</button>").join("") + "</div>";
-      }).join("") + "</div>";
+      }).join("") + "</div>" +
+      (function () {
+        const rd = list.filter(i => i.status === "ready").sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+        return '<div class="k-ready"><h3>Ready to publish</h3><div class="k-rsub">This is how each item will look on the site.</div>' +
+          (rd.length ? rd.map(i => '<div class="k-ready-item"><div class="pv-cap"><span>' + esc(kindLabel(i.type)) + '</span><button type="button" class="k-btn small ghost k-ropen" data-id="' + esc(i.id) + '">Edit</button></div>' + sitePreview(i.type, i.title, i.due_date, i.data) + "</div>").join("") : '<div class="k-empty">Nothing is ready yet. Move an item to Ready and its preview shows up here.</div>') + "</div>";
+      })();
+    body.querySelectorAll(".k-ropen").forEach(c => { c.onclick = () => openQueueItem(items.find(x => x.id === c.dataset.id), reload); });
     body.querySelectorAll(".k-tab").forEach(b => { b.onclick = () => { queueState.filter = b.dataset.f; draw(); }; });
     body.querySelectorAll(".k-qcard").forEach(c => { c.onclick = () => openQueueItem(items.find(x => x.id === c.dataset.id), reload); });
     $id("q-new").onclick = () => openQueueItem(null, reload);
+    $id("q-bulk").onclick = () => openBulkAdd(reload);
     $id("q-export").onclick = async () => {
       const ready = list.filter(i => i.status === "ready").map(i => Object.assign({ type: i.type, name: i.title }, i.data || {}));
       if (!ready.length) { toast("Nothing is marked Ready" + (queueState.filter === "all" ? "" : " in this filter") + " yet", true); return; }
@@ -1370,6 +1462,40 @@ async function viewQueue(el) {
     if (queueState.openNew) { queueState.openNew = false; openQueueItem(null, reload); }
   }
   try { await reload(); } catch (e) { fail(el, e); }
+}
+
+function openBulkAdd(done) {
+  const m = openModal(
+    '<div class="k-eyebrow">Queue</div><h3 class="k-h">Paste a list</h3>' +
+    '<p class="k-help">One item per line. Separate parts with | (or paste straight from a Notion table). First part is the title. Add a category (or author for books), a description and a link in any order. Everything lands in the stage you pick, ready for you to fill in later.</p>' +
+    '<div class="k-row2"><div><label class="k-l" for="b-type">Type</label><select id="b-type" class="fi" style="width:100%">' + typeOptions(queueState.filter !== "all" ? queueState.filter : "directory") + '</select></div>' +
+    '<div><label class="k-l" for="b-status">Stage</label><select id="b-status" class="fi" style="width:100%">' + stageOptions("idea") + '</select></div></div>' +
+    '<label class="k-l" for="b-text">Your list</label><textarea id="b-text" class="fi fta" style="width:100%;min-height:11rem" placeholder="Shai Space | Venue · London | https://...&#10;Chef Adoniz | Food · Creators&#10;Atomic Habits | James Clear"></textarea>' +
+    '<p class="k-help" id="b-count">0 items</p>' +
+    '<div class="k-actions"><button class="k-btn" id="b-save" type="button">Add to queue</button></div>');
+  const parse = () => m.querySelector("#b-text").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const parts = (l.indexOf("|") > -1 ? l.split("|") : l.split("\t")).map(x => x.trim()).filter(Boolean);
+    const link = parts.slice(1).find(x => /^https?:\/\//i.test(x)) || "";
+    const rest = parts.slice(1).filter(x => x !== link);
+    return { title: parts[0], first: rest[0] || "", desc: rest[1] || "", link: link };
+  }).filter(r => r.title);
+  const upd = () => { const n = parse().length; m.querySelector("#b-count").textContent = n + " item" + (n === 1 ? "" : "s"); };
+  m.querySelector("#b-text").addEventListener("input", upd);
+  m.querySelector("#b-save").onclick = async () => {
+    const rows = parse(); if (!rows.length) { toast("Paste at least one line", true); return; }
+    const type = m.querySelector("#b-type").value, status = m.querySelector("#b-status").value;
+    const btn = m.querySelector("#b-save"); btn.disabled = true;
+    let ok = 0;
+    try {
+      for (const r of rows) {
+        const data = { link: r.link, description: r.desc };
+        if (type === "library") data.author = r.first; else data.category = r.first;
+        await db.insert("queue_items", { type: type, title: r.title, status: status, due_date: null, notes: "", data: data });
+        ok++;
+      }
+      toast("Added " + ok + " item" + (ok === 1 ? "" : "s")); closeModal(); done();
+    } catch (e) { toast((ok ? "Added " + ok + ", then stopped: " : "") + (e.message || "Could not save"), true); btn.disabled = false; if (ok) done(); }
+  };
 }
 
 function openQueueItem(item, done) {
@@ -1381,15 +1507,17 @@ function openQueueItem(item, done) {
     (d.from ? '<div class="k-meta">Suggested by ' + esc(d.from) + "</div>" : "") +
     '<label class="k-l" for="q-title">Title</label><input id="q-title" class="fi" style="width:100%" value="' + esc(item ? item.title : "") + '">' +
     '<div class="k-row2"><div><label class="k-l" for="q-type">Type</label><select id="q-type" class="fi" style="width:100%">' + typeOptions(item ? item.type : (queueState.filter !== "all" ? queueState.filter : "directory")) + "</select></div>" +
-    '<div><label class="k-l" for="q-status">Stage</label><select id="q-status" class="fi" style="width:100%">' + stageOptions(item ? item.status : "idea") + "</select></div></div>" +
+    '<div><label class="k-l" for="q-status">Stage</label><select id="q-status" class="fi" style="width:100%">' + stageOptions(item ? (item.status === "live" ? "ready" : item.status) : "idea") + "</select></div></div>" +
     '<div class="k-row2"><div><label class="k-l" for="q-due">Due date</label><input id="q-due" type="date" class="fi" style="width:100%" value="' + esc(item && item.due_date ? item.due_date : "") + '"></div>' +
     '<div><label class="k-l" for="q-loc">Location</label><input id="q-loc" class="fi" style="width:100%" value="' + esc(d.location || "") + '"></div></div>' +
     '<div id="q-lib" style="display:none"><div class="k-row2"><div><label class="k-l" for="q-author">Author</label><input id="q-author" class="fi" style="width:100%" value="' + esc(d.author || "") + '"></div>' +
     '<div><label class="k-l" for="q-isbn">ISBN (13 digits)</label><input id="q-isbn" class="fi" style="width:100%" inputmode="numeric" placeholder="9781398834170" value="' + esc(d.isbn || "") + '"></div></div>' +
     '<p class="k-help" id="q-aff" style="margin-top:.4rem;word-break:break-all"></p></div>' +
+    '<label class="k-l" for="q-cat">Category or tag (shown on the card)</label><input id="q-cat" class="fi" style="width:100%" placeholder="e.g. Body · Creators" value="' + esc(d.category || "") + '">' +
     '<label class="k-l" for="q-link">Link</label><input id="q-link" class="fi" style="width:100%" placeholder="https://" value="' + esc(d.link || "") + '">' +
     '<label class="k-l" for="q-desc">Description (one or two lines for the listing)</label><textarea id="q-desc" class="fi fta" style="width:100%">' + esc(d.description || "") + "</textarea>" +
     '<label class="k-l" for="q-notes">Private notes</label><textarea id="q-notes" class="fi fta" style="width:100%">' + esc(item ? item.notes || "" : "") + "</textarea>" +
+    '<div class="pv-cap"><span>How it will look on the site</span></div><div id="q-pv"></div>' +
     '<div class="k-actions"><button class="k-btn" id="q-save" type="button">' + (isNew ? "Add" : "Save") + "</button>" + (isNew ? "" : '<button class="k-btn danger" id="q-del" type="button">Delete</button>') + "</div>");
   const busy = on => m.querySelectorAll(".k-btn").forEach(b => { b.disabled = on; });
   const cleanIsbn = v => String(v || "").replace(/[\s-]/g, "");
@@ -1400,9 +1528,14 @@ function openQueueItem(item, done) {
     const a = affLink(cleanIsbn(m.querySelector("#q-isbn").value));
     m.querySelector("#q-aff").textContent = a ? "Your affiliate link: " + a : (isLib ? "Add the 13-digit ISBN and your affiliate link is made for you." : "");
   };
-  m.querySelector("#q-type").onchange = syncLib;
+  const drawPv = () => {
+    const g = id => m.querySelector(id).value.trim();
+    m.querySelector("#q-pv").innerHTML = sitePreview(g("#q-type"), g("#q-title"), g("#q-due"), Object.assign({}, d, { location: g("#q-loc"), link: g("#q-link"), description: g("#q-desc"), category: g("#q-cat"), author: g("#q-author") }));
+  };
+  m.querySelector("#q-type").onchange = () => { syncLib(); drawPv(); };
   m.querySelector("#q-isbn").oninput = syncLib;
-  syncLib();
+  ["#q-title", "#q-due", "#q-loc", "#q-link", "#q-desc", "#q-cat", "#q-author"].forEach(s => { m.querySelector(s).addEventListener("input", drawPv); });
+  syncLib(); drawPv();
   m.querySelector("#q-save").onclick = async () => {
     const title = m.querySelector("#q-title").value.trim();
     if (!title) { toast("Give it a title", true); return; }
@@ -1414,7 +1547,7 @@ function openQueueItem(item, done) {
     const row = {
       type: type, title: title, status: m.querySelector("#q-status").value,
       due_date: m.querySelector("#q-due").value || null, notes: m.querySelector("#q-notes").value,
-      data: Object.assign({}, d, { location: m.querySelector("#q-loc").value.trim(), link: link, description: m.querySelector("#q-desc").value.trim() },
+      data: Object.assign({}, d, { location: m.querySelector("#q-loc").value.trim(), category: m.querySelector("#q-cat").value.trim(), link: link, description: m.querySelector("#q-desc").value.trim() },
         type === "library" ? { author: m.querySelector("#q-author").value.trim(), isbn: isbn, affiliate: affLink(isbn) } : {})
     };
     busy(true);

@@ -334,6 +334,19 @@ nav{padding:.25rem 0;}
 /* SITE PREVIEWS */
 .pv{background:#0D0A06;border:1px solid rgba(232,184,75,.2);padding:1.2rem;color:#F5EDD8;font-family:'Cormorant Garamond',Georgia,serif;--pv-o:#C8732A;--pv-b:#E8C9A0;--pv-s:#6B7C5E}
 .pv *{box-sizing:border-box}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:1rem;margin:0 0 2rem}
+.pl-card{border:1px solid rgba(200,115,42,.22);border-radius:14px;padding:1.3rem 1.3rem 1.1rem;background:rgba(200,115,42,.04);display:flex;flex-direction:column;gap:.55rem}
+.pl-top{display:flex;justify-content:space-between;align-items:center;font-family:"Space Mono",monospace;font-size:.62rem;letter-spacing:.18em;color:#C8732A;opacity:.85}
+.pl-ico{font-size:1.7rem;line-height:1}
+.pl-name{font-family:"Playfair Display",serif;font-size:1.35rem;color:#F5EDD8;margin:0}
+.pl-tag{font-size:.9rem;opacity:.7;line-height:1.5;margin:0}
+.pl-nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem;margin:.4rem 0}
+.pl-nums button{background:rgba(13,10,6,.5);border:1px solid rgba(200,115,42,.15);border-radius:8px;padding:.45rem .2rem;cursor:pointer;color:#F5EDD8;font-family:inherit}
+.pl-nums button:hover{border-color:#C8732A}
+.pl-nums b{display:block;font-size:1.15rem;font-weight:normal}
+.pl-nums span{display:block;font-family:"Space Mono",monospace;font-size:.44rem;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.pl-next{font-size:.82rem;opacity:.7;min-height:1.2em}
+.pl-act{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
 .k-board .k-col{max-height:75vh;overflow-y:auto}
 .k-live{border:1px solid rgba(200,115,42,.18);border-radius:10px;margin:.6rem 0;padding:.2rem .9rem}.k-live summary{cursor:pointer;padding:.6rem 0;font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#C8732A}.k-live summary span{opacity:.6;margin-left:.4rem}.k-livelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.5rem;padding:.2rem 0 .8rem}.k-lcard{margin:0}
 .pv-cap{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ochre,#C8732A);margin:1.2rem 0 .5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
@@ -1314,6 +1327,39 @@ async function refreshBadge() {
 }
 
 /* ═════════ STUDIO OVERVIEW ═════════ */
+const PILLARS = [
+  { type: "editorial", n: "01", ico: "✍🏿", name: "The Editorial", tag: "Articles, stacks and cultural commentary. Watch · Read · Learn.", page: "editorial.html" },
+  { type: "calendar", n: "02", ico: "🌙", name: "The Calendar", tag: "Equinoxes, cultural moments and gatherings. Gather · Celebrate · Mark.", page: "the-calendar.html" },
+  { type: "library", n: "03", ico: "📚", name: "The Library", tag: "Books, research and curated reading. Read · Gather · Grow.", page: "library.html" },
+  { type: "directory", n: "04", ico: "🌿", name: "The Directory", tag: "Food, healers, spaces, makers and art. Find · Discover · KIN-NECT.", page: "directory.html" }
+];
+function pillarCards(queue) {
+  return '<div class="pl-grid">' + PILLARS.map(pl => {
+    const mine = queue.filter(i => i.type === pl.type);
+    const c = st => mine.filter(i => i.status === st).length;
+    const nxt = mine.filter(i => i.status !== "live" && i.due_date).sort((a, b) => a.due_date.localeCompare(b.due_date))[0];
+    return '<div class="pl-card"><div class="pl-top"><span>' + pl.n + '</span><span class="pl-ico">' + pl.ico + '</span></div>' +
+      '<h3 class="pl-name">' + esc(pl.name) + '</h3><p class="pl-tag">' + esc(pl.tag) + '</p>' +
+      '<div class="pl-nums">' + [["live", "Live"], ["idea", "Idea"], ["prep", "Prep"], ["review", "Review"], ["ready", "Ready"]].map(x =>
+        '<button type="button" class="pl-go" data-t="' + pl.type + '" title="Open these in the Queue"><b>' + c(x[0]) + '</b><span>' + x[1] + "</span></button>").join("") + "</div>" +
+      '<div class="pl-next">' + (nxt ? "Next due: " + esc(nxt.title) + " · " + esc(fmtDay(nxt.due_date)) : "Nothing scheduled yet.") + "</div>" +
+      '<div class="pl-act"><button type="button" class="k-btn small pl-go" data-t="' + pl.type + '">Open in Queue</button>' +
+      '<button type="button" class="k-btn small ghost pl-add" data-t="' + pl.type + '">+ Add</button>' +
+      '<a class="k-btn small ghost" href="' + pl.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a></div></div>';
+  }).join("") + "</div>";
+}
+function wirePillars(root) {
+  root.querySelectorAll(".pl-go").forEach(b => { b.onclick = () => { queueState.filter = b.dataset.t; window.gotoPanel("s-queue"); }; });
+  root.querySelectorAll(".pl-add").forEach(b => { b.onclick = () => { queueState.filter = b.dataset.t; queueState.openNew = true; window.gotoPanel("s-queue"); }; });
+}
+async function viewPillars(el) {
+  el.innerHTML = head("What we hold", "The Four Pillars", "Everything on the site sits in one of these. Every number opens the Queue for that pillar.") + modeBanner() + '<div class="k-loading">Loading…</div>';
+  let queue;
+  try { queue = await db.list("queue_items"); } catch (e) { return fail(el, e); }
+  el.querySelector(".k-loading").outerHTML = '<div id="pl-wrap">' + pillarCards(queue) + "</div>";
+  wirePillars(el);
+}
+
 async function viewOverview(el) {
   el.innerHTML = head("Your workspace", "Studio", "What needs you today.") + modeBanner() + '<div class="k-loading">Loading…</div>';
   let subs, posts, queue;
@@ -1329,6 +1375,7 @@ async function viewOverview(el) {
     '<div class="stat"><div class="sn">' + upcoming.length + '</div><div class="sl">Scheduled posts</div></div>' +
     '<div class="stat"><div class="sn">' + nDraft + '</div><div class="sl">Drafts</div></div>' +
     '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">In the queue</div></div></div>' +
+    pillarCards(queue) +
     '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button></div>' +
     '<div class="sec"><div class="sh"><div class="st">Going out next</div><div class="sl2" id="o-ed">Editorial →</div></div>' +
     (upcoming.length ? '<div class="k-list">' + upcoming.slice(0, 4).map(p => '<div class="k-item" style="cursor:default"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(fmtDT(p.publish_at)) + " · " + esc(p.category || "No category") + '</div></div><span class="k-pill scheduled">Scheduled</span></div>').join("") + "</div>" : '<div class="k-empty">Nothing scheduled. Write a post and pick a date.</div>') + "</div>" +
@@ -1336,6 +1383,7 @@ async function viewOverview(el) {
     (recent.length ? '<div class="k-list">' + recent.map(s => '<div class="k-item" style="cursor:default"><span class="k-ico">' + kindIcon(s.kind) + '</span><div class="k-main"><div class="k-title">' + esc(s.title) + '</div><div class="k-sub">' + esc(kindLabel(s.kind)) + " · " + esc(fmtDate(s.created_at)) + '</div></div><span class="k-pill ' + esc(s.status) + '">' + esc(s.status) + "</span></div>").join("") + "</div>" : '<div class="k-empty">Nothing yet.</div>') + "</div>";
   const go = id => () => { window.gotoPanel(id); };
   $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-editorial"); };
+  wirePillars(el);
   $id("o-queue").onclick = () => { queueState.openNew = true; window.gotoPanel("s-queue"); };
   $id("o-ed").onclick = go("s-editorial");
   $id("o-ib").onclick = go("s-inbox");
@@ -1757,13 +1805,13 @@ function viewPartner(el) {
 /* register panels so loadPanel() can render them */
 window.dynamicPanels = window.dynamicPanels || {};
 Object.assign(window.dynamicPanels, {
-  "s-overview": viewOverview, "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": viewEditorial,
+  "s-overview": viewOverview, "s-pillars": viewPillars, "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": viewEditorial,
   "s-calendar": viewCalendar, "s-team": viewTeam, "p-overview": viewPartner
 });
 
 /* ────────────── navigation by role ────────────── */
 function navFor(role) {
-  const studio = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }, { id: "s-queue", icon: "🗂", label: "Queue" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }];
+  const studio = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-pillars", icon: "🏛", label: "Four Pillars" }, { id: "s-inbox", icon: "📬", label: "Inbox" }, { id: "s-queue", icon: "🗂", label: "Queue" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }];
   const mySpace = communityNav.filter(i => i.id !== "c-overview");
   if (role === "admin") {
     return studio.concat(

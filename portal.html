@@ -1370,7 +1370,7 @@ async function viewOverview(el) {
     '<div class="stat"><div class="sn">' + nDraft + '</div><div class="sl">Drafts</div></div>' +
     '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">In the queue</div></div></div>' +
     pillarCards(queue) +
-    '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button></div>' +
+    '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button><button class="k-btn ghost" id="o-house" type="button">🏡 KIN-house</button></div>' +
     '<div class="sec"><div class="sh"><div class="st">Going out next</div><div class="sl2" id="o-ed">Editorial →</div></div>' +
     (upcoming.length ? '<div class="k-list">' + upcoming.slice(0, 4).map(p => '<div class="k-item" style="cursor:default"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(fmtDT(p.publish_at)) + " · " + esc(p.category || "No category") + '</div></div><span class="k-pill scheduled">Scheduled</span></div>').join("") + "</div>" : '<div class="k-empty">Nothing scheduled. Write a post and pick a date.</div>') + "</div>" +
     '<div class="sec"><div class="sh"><div class="st">Newest in the inbox</div><div class="sl2" id="o-ib">Inbox →</div></div>' +
@@ -1379,6 +1379,7 @@ async function viewOverview(el) {
   $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-posts"); };
   wirePillars(el);
   $id("o-queue").onclick = () => { queueState.openNew = true; window.gotoPanel("s-queue"); };
+  $id("o-house").onclick = () => { window.gotoPanel("k-house"); setActiveNav("k-house"); };
   $id("o-ed").onclick = go("s-posts");
   $id("o-ib").onclick = go("s-inbox");
 }

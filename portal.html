@@ -1926,6 +1926,7 @@ async function boot() {
   }
 }
 boot();
+window.kinDb = db;
 })();
 
 </script>
@@ -1979,14 +1980,14 @@ boot();
     embed(el, "✦ In development", "The map", "KIN-World", "map.html");
     const fr = el.querySelector("iframe"); if (!fr) return;
     const stat = document.createElement("div"); stat.className = "k-note"; stat.style.margin = "0 0 .8rem"; stat.textContent = "Checking your queue for directory items…"; fr.parentNode.insertBefore(stat, fr);
-    const AREAS = { "brixton": [-0.1146, 51.4613], "stoke newington": [-0.0727, 51.5632], "peckham": [-0.0702, 51.4745], "finsbury park": [-0.1065, 51.5642], "southwark": [-0.0996, 51.5038], "tooting": [-0.1679, 51.4275], "hackney": [-0.0553, 51.545], "dalston": [-0.0753, 51.5461], "camden": [-0.1426, 51.539], "shoreditch": [-0.0786, 51.5266], "tottenham": [-0.0689, 51.5882], "lewisham": [-0.0117, 51.4572], "croydon": [-0.0982, 51.3762], "clapham": [-0.138, 51.4618], "ari": [100.5444, 13.7794], "rozengracht": [4.8842, 52.3738], "harlem": [-73.9465, 40.8116], "brooklyn": [-73.9442, 40.6782] };
+    const AREAS = { "brixton": [-0.1146, 51.4613], "stoke newington": [-0.0727, 51.5632], "peckham": [-0.0702, 51.4745], "finsbury park": [-0.1065, 51.5642], "southwark": [-0.0996, 51.5038], "tooting": [-0.1679, 51.4275], "hackney": [-0.0553, 51.545], "dalston": [-0.0753, 51.5461], "camden": [-0.1426, 51.539], "shoreditch": [-0.0786, 51.5266], "tottenham": [-0.0689, 51.5882], "lewisham": [-0.0117, 51.4572], "croydon": [-0.0982, 51.3762], "clapham": [-0.138, 51.4618], "ari": [100.5444, 13.7794], "windrush square": [-0.1146, 51.4613], "albert dock": [-2.9917, 53.4008], "national mall": [-77.0326, 38.8911], "crown heights": [-73.9296, 40.6714], "hope road": [-76.7822, 18.0086], "treptow": [13.459, 52.489], "petites-écuries": [2.3534, 48.8731], "rozengracht": [4.8842, 52.3738], "harlem": [-73.9465, 40.8116], "brooklyn": [-73.9442, 40.6782] };
     const ALIAS = { "stoke newington music school": "SNMS", "iso-1": "Isofi", "orii jam sessions": "Orrii", "bud 2 bloom — gloria": "Bud2Bloom", "nuff yoga — nathan lobban": "Nuff Yoga", "yes gurl magazine": "Yes Gurl", "r3 impact cic — laura": "R3 Impact", "terra zen — amsterdam": "TerraZen Centre", "trap haus": "Traphaus" };
     const region = loc => { const t = String(loc || "").toLowerCase(); if (!t) return null;
-      if (/bangkok|thailand/.test(t)) return "bangkok"; if (/amsterdam/.test(t)) return "amsterdam"; if (/new york|nyc|brooklyn|harlem/.test(t)) return "new-york"; if (/jamaica|kingston/.test(t)) return "jamaica";
+      if (/bangkok|thailand/.test(t)) return "bangkok"; if (/amsterdam/.test(t)) return "amsterdam"; if (/new york|nyc|brooklyn|harlem/.test(t)) return "new-york"; if (/jamaica|kingston/.test(t)) return "jamaica"; if (/liverpool/.test(t)) return "liverpool"; if (/berlin|germany/.test(t)) return "berlin"; if (/paris|france/.test(t)) return "paris"; if (/washington|\bdc\b/.test(t)) return "washington-dc";
       if (/london|\buk\b|united kingdom|england/.test(t) || Object.keys(AREAS).some(a => t.indexOf(a) > -1)) return "london"; return null; };
     const send = async () => {
       try {
-        const q = await db.list("queue_items");
+        const q = await window.kinDb.list("queue_items");
         const spots = q.filter(i => i.type === "directory").map(i => { const d = i.data || {}, t = String(d.location || "").toLowerCase();
           const area = Object.keys(AREAS).find(a => t.indexOf(a) > -1);
           return { name: i.title, match: ALIAS[i.title.toLowerCase()] || "", type: d.category || "Listing", desc: d.description || "", region: d.location ? region(d.location) : "london", ll: area ? AREAS[area] : null, place: d.location || "", live: i.status === "live", stage: i.status }; });
@@ -1994,7 +1995,7 @@ boot();
         stat.innerHTML = spots.length
           ? "Preview for you only. <strong style=\"color:var(--cream)\">" + spots.length + "</strong> directory items from your Queue are sent to this map (" + nLive + " already on the site, " + nPot + " planned" + (nUn ? ", " + nUn + " with no place yet, listed under the map" : "") + "). Dashed dots are planned. Nothing here goes on the public map."
           : "Your Queue has no directory items yet, so there is nothing to show. Open Queue → Directory → Import existing and choose <strong>kin-seed.json</strong>, then come back here.";
-        fr.contentWindow.postMessage({ kin: "potential", spots: spots, regions: { bangkok: { name: "Bangkok", country: "Thailand", ll: [100.5018, 13.7563], span: 2.6, iso: "764" } } }, location.origin);
+        fr.contentWindow.postMessage({ kin: "potential", spots: spots, regions: { bangkok: { name: "Bangkok", country: "Thailand", ll: [100.5018, 13.7563], span: 2.6, iso: "764" }, liverpool: { name: "Liverpool", country: "United Kingdom", ll: [-2.9916, 53.4084], span: 1.2, iso: "826" }, berlin: { name: "Berlin", country: "Germany", ll: [13.405, 52.52], span: 2.6, iso: "276" }, paris: { name: "Paris", country: "France", ll: [2.3522, 48.8566], span: 2.6, iso: "250" }, "washington-dc": { name: "Washington DC", country: "United States", ll: [-77.0369, 38.9072], span: 2.6, iso: "840" } } }, location.origin);
       } catch (e) { stat.textContent = "Could not read your Queue for the map preview: " + (e && e.message || e); }
     };
     fr.addEventListener("load", function () { send(); setTimeout(send, 1500); });

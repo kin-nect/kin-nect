@@ -82,6 +82,21 @@
   .rooms { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
   .rooms li { border: 1px solid rgba(var(--c), .55); background: rgba(var(--c), .1); border-radius: 999px; padding: .15rem .75rem; font-size: .98rem; }
   .today { border-left: 3px solid rgb(var(--c)); padding: .2rem 0 .2rem .9rem; }
+  .rbtn { font: inherit; color: inherit; cursor: pointer; border: 1px solid rgba(var(--c), .55); background: rgba(var(--c), .1); border-radius: 999px; padding: .15rem .75rem; font-size: .98rem; transition: background .2s; }
+  .rbtn:hover, .rbtn:focus-visible { background: rgba(var(--c), .32); outline: none; }
+  .rcell { cursor: pointer; } .rcell:hover rect:first-child, .rcell:focus-visible rect:first-child { fill: rgba(var(--c), .28); } .rcell:focus-visible { outline: none; }
+  .tip { font-size: .85rem; opacity: .6; margin: .5rem 0 0; }
+  .sheet.roomopen { overflow: hidden; }
+  .sheet.roomopen > :not(.room) { visibility: hidden; }
+  .room { position: absolute; inset: 0; z-index: 3; background: #0A0805; overflow-y: auto; padding: 1.1rem 1.2rem 1.6rem; }
+  .room .inner { max-width: 46rem; }
+  .room h3 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: .3rem 0 .7rem; }
+  .room p { opacity: .9; margin-bottom: .8rem; }
+  .room h4 { font-family: 'Space Mono', monospace; font-weight: 400; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); margin: 1.2rem 0 .5rem; }
+  .room ul.refs { list-style: none; } .room ul.refs li { border-left: 3px solid rgb(var(--c)); padding: .15rem 0 .15rem .8rem; margin-bottom: .5rem; }
+  .room .bplinks { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .room .bplinks a { color: var(--cream); text-decoration: none; border: 1px solid rgb(var(--c)); border-radius: 999px; padding: .2rem .85rem; font-size: .98rem; }
+  .room .bplinks a:hover { background: rgba(var(--c), .3); }
   footer { text-align: center; padding: 1.4rem; font-size: .95rem; opacity: .65; border-top: 1px solid rgba(200,115,42,.15); }
   @media (prefers-reduced-motion: reduce) { .part, .sheet { transition: none !important; } }
 </style>
@@ -152,6 +167,81 @@ const FLOORS = [
     body: "Every one of these civilisations was destroyed through law or force. This time the structure has to be armoured: a legal body that gives the community standing, land held so it can never be taken, and a network of houses so that losing one never ends the whole. One house is a single location. The upgrade the ancestors did not have is the network.",
     rooms: ["Charter and legal body", "Community Land Trust", "Deeds and records", "Insurance", "Network of houses"],
     prec: "Every one was destroyed through law or force", today: "Still to decide: a CIC or a cooperative." }
+];
+/* Room details. "d" is a sketch of what the room is for. "bp" points to the New Earth Blueprint section. "read" is suggested reading: check editions and page numbers before you quote anything. */
+const BP = { kemet: "Kemet", mali: "Mali & Timbuktu", bws: "Black Wall Street", seneca: "Seneca Village", maroon: "Maroon communities", dna: "What we build now", root: "Spiritual foundation: the root", "maat-s": "Ma'at: seven principles", "ubuntu-s": "Ubuntu", "inner-s": "Inner work", "collective-s": "Collective practice", "rhythm-s": "Daily and weekly rhythm" };
+const ROOMS = [
+  { /* 1 Spiritual foundation */
+    "Morning gathering": { d: "A short daily gathering, about 15 minutes, with no agenda. People greet the day together, set an intention and recognise each other as one body. The blueprint calls it the daily anchor.", bp: ["collective-s", "rhythm-s"], read: ["Malidoma Patrice Somé, Ritual: Power, Healing and Community (1993)", "Desmond Tutu, No Future Without Forgiveness (1999), on Ubuntu"] },
+    "Seasonal ceremony": { d: "A room for marking the solstices, equinoxes, new moons and harvests. The land is treated as a partner and not a resource. Kemet organised its whole farming calendar around ceremony.", bp: ["collective-s", "kemet"], read: ["Robin Wall Kimmerer, Braiding Sweetgrass (2013)", "Malidoma Patrice Somé, The Healing Wisdom of Africa (1998)"] },
+    "Ancestral altar": { d: "A place to light a candle, speak the names, pour libation and tell the stories. It supports the monthly honouring and the ancestral healing work.", bp: ["inner-s", "collective-s"], read: ["Joy DeGruy, Post Traumatic Slave Syndrome (2005)", "Resmaa Menakem, My Grandmother's Hands (2017)", "Malidoma Patrice Somé, The Healing Wisdom of Africa (1998)"] },
+    "Conflict resolution circle": { d: "A designed-in-advance space for repair. It asks what harm was done, what the harmed person needs and how the community heals. It is a circle, never a table, and it is held as ceremony.", bp: ["collective-s", "ubuntu-s"], read: ["Howard Zehr, The Little Book of Restorative Justice (2002)", "Kay Pranis, The Little Book of Circle Processes (2005)", "Mariame Kaba, We Do This 'Til We Free Us (2021)"] },
+    "Rites of passage": { d: "Marking births, deaths, coming of age and seasonal transitions so that no change in a life goes unwitnessed.", bp: ["collective-s"], read: ["Malidoma Patrice Somé, Of Water and the Spirit (1994)", "Arnold van Gennep, The Rites of Passage (1909)"] }
+  },
+  { /* 2 Water */
+    "Rainwater catchment": { d: "Roofs and surfaces that collect rain into storage. It is the first step in controlling your own water.", bp: ["dna"], read: ["Brad Lancaster, Rainwater Harvesting for Drylands and Beyond, Vol. 1 (2006)"] },
+    "Spring or well": { d: "A source on the land itself. Seneca Village had Tanner's Spring, and its founders treated a natural spring as part of the minimum community.", bp: ["seneca", "dna"], read: ["Diana diZerega Wall, Nan Rothschild and Cynthia Copeland, Seneca Village and Little Africa: Two African American Communities in Antebellum New York City, Historical Archaeology 42(1) (2008)"] },
+    "Filtration room": { d: "Where drinking water is cleaned before it is shared. The standard to aim for is the WHO drinking-water guidance.", bp: ["dna"], read: ["World Health Organization, Guidelines for Drinking-water Quality (4th ed., 2011)"] },
+    "Storage cistern": { d: "Stored water that carries the community through dry weeks. Kemet's canals and storehouses did the same job at the scale of a nation.", bp: ["kemet", "dna"], read: ["Brad Lancaster, Rainwater Harvesting for Drylands and Beyond, Vol. 1 (2006)", "Karl W. Butzer, Early Hydraulic Civilization in Egypt (1976)"] },
+    "Reed bed for used water": { d: "A planted bed that cleans used water naturally, so water leaves the house cleaner than it arrived.", bp: ["dna"], read: ["Robert H. Kadlec and Scott D. Wallace, Treatment Wetlands, 2nd ed. (2009)", "Vandana Shiva, Water Wars (2002), on water as a commons"] }
+  },
+  { /* 3 Food */
+    "Permaculture forest garden": { d: "A garden designed so that every element supports the others: trees, shrubs, ground cover, water and compost working as one system.", bp: ["dna", "maroon"], read: ["Bill Mollison, Permaculture: A Designers' Manual (1988)", "Martin Crawford, Creating a Forest Garden (2010)"] },
+    "Heirloom seed bank": { d: "Seeds saved, shared and passed on, so the community never depends on someone else for what it plants. Sharing seeds is Ubuntu in practice.", bp: ["ubuntu-s", "dna"], read: ["Leah Penniman, Farming While Black (2018)", "Michael W. Twitty, The Cooking Gene (2017)", "Suzanne Ashworth, Seed to Seed (1991)"] },
+    "Composting systems": { d: "Turning kitchen and garden waste back into soil, so the land feeds itself.", bp: ["dna"], read: ["Jeff Lowenfels and Wayne Lewis, Teaming with Microbes (2006)", "Leah Penniman, Farming While Black (2018)"] },
+    "Orchard and fruit trees": { d: "Long-lived trees planted for the seventh generation. Fruit is food now and a gift to those who come after.", bp: ["root", "dna"], read: ["Martin Crawford, Creating a Forest Garden (2010)"] },
+    "Medicinal herb garden": { d: "Plants grown for healing, close to the healing floor. The Maroons treated knowledge of local plants as a critical survival skill.", bp: ["maroon", "kemet"], read: ["Rosemary Gladstar, Medicinal Herbs: A Beginner's Guide (2012)", "Judith A. Carney, Black Rice (2001)", "Londa Schiebinger, Plants and Empire (2004)"] },
+    "No-dig vegetable beds": { d: "Vegetable beds fed from the top with compost, without turning the soil. It keeps the soil alive and the work light.", bp: ["dna"], read: ["Charles Dowding, Organic Gardening: The Natural No-Dig Way (2007)"] }
+  },
+  { /* 4 Shelter */
+    "Strawbale and cob build": { d: "Walls made of straw, clay and sand. They are warm, local and made by hand. Mali's mud mosques show that natural building is not primitive.", bp: ["mali", "kemet"], read: ["Ianto Evans, Linda Smiley and Michael G. Smith, The Hand-Sculpted House (2002)", "Athena and Bill Steen, The Straw Bale House (1994)", "Hassan Fathy, Architecture for the Poor (1973)"] },
+    "Extended-family dwellings": { d: "Homes that make room for grandparents, children and cousins under one roof or around one courtyard.", bp: ["dna", "ubuntu-s"], read: ["Christopher Alexander et al., A Pattern Language (1977)"] },
+    "Children's zone": { d: "A place for children at the centre of the house, where they can be seen by many adults at once. Parenting is a collective act in Ubuntu.", bp: ["ubuntu-s"], read: ["Christopher Alexander et al., A Pattern Language (1977)"] },
+    "Shared kitchen": { d: "A kitchen big enough to cook for everyone. In Ubuntu, food is shared before any one person eats.", bp: ["ubuntu-s"], read: ["Michael W. Twitty, The Cooking Gene (2017)"] },
+    "Workshop": { d: "Space to build, repair and make. Mali's cities replastered their buildings together each year as a shared ritual.", bp: ["mali"], read: ["Labelle Prussin, Hatumere: Islamic Design in West Africa (1986)"] }
+  },
+  { /* 5 Healing */
+    "Plant medicine room": { d: "A room for preparing and giving plant medicine. The Ebers Papyrus recorded 700+ herbal remedies, and the blueprint treats the morning herbal protocol as a spiritual act.", bp: ["kemet", "rhythm-s", "maroon"], read: ["Judith A. Carney, Black Rice (2001)", "Londa Schiebinger, Plants and Empire (2004)", "Rosemary Gladstar, Medicinal Herbs: A Beginner's Guide (2012)"] },
+    "Water filtration": { d: "Clean water for drinking and for medicine, linked to the water floor.", bp: ["dna"], read: ["World Health Organization, Guidelines for Drinking-water Quality (4th ed., 2011)"] },
+    "Somatic therapy": { d: "Body-based therapy and breathwork. The blueprint puts emotional sovereignty first, because you cannot govern a community if you cannot govern yourself.", bp: ["inner-s", "rhythm-s"], read: ["Resmaa Menakem, My Grandmother's Hands (2017)", "Bessel van der Kolk, The Body Keeps the Score (2014)"] },
+    "Sauna": { d: "A heat room for rest, release and recovery. It is an idea in this sketch and has no direct source in the blueprint yet.", bp: ["rhythm-s"], read: [] },
+    "Practitioners' rooms": { d: "Rooms for the healers the community trusts. Greenwood had its own hospitals and professionals inside the community, and the history of medicine shows why care held close matters.", bp: ["bws", "dna"], read: ["Harriet A. Washington, Medical Apartheid (2006)", "Tim Madigan, The Burning (2001)"] }
+  },
+  { /* 6 Economy */
+    "Marketplace": { d: "A place where members buy from and sell to each other first. Every time money is spent inside the community it multiplies.", bp: ["bws", "dna"], read: ["Jessica Gordon Nembhard, Collective Courage (2014)", "Hannibal B. Johnson, Black Wall Street (1998)"] },
+    "Credit union": { d: "Credit held inside the community, so there is no reliance on outside financial institutions.", bp: ["bws"], read: ["Jessica Gordon Nembhard, Collective Courage (2014)"] },
+    "Savings circle room": { d: "A room for rotating savings circles such as esusu, susu and sou-sou, where members pool money and take turns receiving it.", bp: ["ubuntu-s", "bws"], read: ["Jessica Gordon Nembhard, Collective Courage (2014)", "Ivan H. Light, Ethnic Enterprise in America (1972)"] },
+    "Skill exchange": { d: "A board and a room for trading skills and time, so what people know counts as wealth.", bp: ["ubuntu-s", "dna"], read: ["Edgar S. Cahn, No More Throw-Away People (2000)"] },
+    "New Earth land account": { d: "A fund and a record for land held for the community. It connects the economy floor to the land trust on the legal floor.", bp: ["seneca", "bws"], read: ["John Emmeus Davis (ed.), The Community Land Trust Reader (2010)"] }
+  },
+  { /* 7 Governance */
+    "Charter": { d: "The community's constitution, written in Ma'at's language: not \"our rules\" but \"what we align with\". Rules can be broken, while principles can only be violated.", bp: ["maat-s"], read: ["Maulana Karenga, Maat, The Moral Ideal in Ancient Egypt (2004)", "Jan Assmann, The Mind of Egypt (2002)"] },
+    "Council circle": { d: "A weekly circle of truth-telling. Each person speaks without interruption, and no one responds until all have spoken.", bp: ["collective-s", "maroon"], read: ["Kay Pranis, The Little Book of Circle Processes (2005)", "Richard Price (ed.), Maroon Societies (1973)"] },
+    "Elders' room": { d: "A room for the people who carry the community's memory. In Ubuntu, elders are not optional extras. The Elder role is still open.", bp: ["ubuntu-s", "maroon"], read: ["Malidoma Patrice Somé, The Healing Wisdom of Africa (1998)"] },
+    "Conflict resolution": { d: "A process designed in advance, in peace, for when harm happens. The question is how balance is restored, not how someone is punished.", bp: ["maat-s", "collective-s"], read: ["Howard Zehr, The Little Book of Restorative Justice (2002)", "Mariame Kaba, We Do This 'Til We Free Us (2021)"] },
+    "Records": { d: "Decisions written down so that nothing depends on one person's memory. Timbuktu's manuscript tradition kept knowledge alive through disruption.", bp: ["mali"], read: ["Elinor Ostrom, Governing the Commons (1990)", "Charlie English, The Book Smugglers of Timbuktu (2017)"] }
+  },
+  { /* 8 Children's education */
+    "Learning circle": { d: "Children learn together in a circle. The blueprint's education model is holistic: spiritual, scientific, practical and communal taught as one.", bp: ["kemet", "collective-s"], read: ["bell hooks, Teaching to Transgress (1994)", "Paulo Freire, Pedagogy of the Oppressed (1968)", "Carter G. Woodson, The Mis-Education of the Negro (1933)"] },
+    "Garden classroom": { d: "Lessons in the garden: farming as spiritual practice, with maths, science and care learned from the land.", bp: ["rhythm-s", "dna"], read: ["Leah Penniman, Farming While Black (2018)"] },
+    "Storytelling room": { d: "A room for griot-style telling of history and legend, so children know who came before them.", bp: ["mali", "collective-s"], read: ["D. T. Niane, Sundiata: An Epic of Old Mali (1960)", "Thomas A. Hale, Griots and Griottes (2007)"] },
+    "Library corner": { d: "A reading corner with books by and about our people. Timbuktu treated libraries as the most valued buildings in the city.", bp: ["mali"], read: ["Jarvis R. Givens, Fugitive Pedagogy (2021)", "Joshua Hammer, The Bad-Ass Librarians of Timbuktu (2016)"] },
+    "Rites of passage": { d: "Marking the passage from child to youth to adult, in step with the spiritual floor.", bp: ["collective-s"], read: ["Malidoma Patrice Somé, Of Water and the Spirit (1994)", "Arnold van Gennep, The Rites of Passage (1909)"] }
+  },
+  { /* 9 Knowledge */
+    "Library": { d: "The community's books. The blueprint counts 25,000 students at Sankore and 700,000+ manuscripts in Timbuktu.", bp: ["mali"], read: ["Joshua Hammer, The Bad-Ass Librarians of Timbuktu (2016)", "Shamil Jeppie and Souleymane Bachir Diagne (eds.), The Meanings of Timbuktu (2008)"] },
+    "Study circle": { d: "A weekly circle to read primary texts together and rotate who leads. Study was a spiritual act in Timbuktu.", bp: ["collective-s", "mali"], read: ["Paulo Freire, Pedagogy of the Oppressed (1968)", "bell hooks, Teaching to Transgress (1994)"] },
+    "Archive and oral histories": { d: "A room to record the stories of elders and keep documents safe. The aim is that nothing is allowed to be lost.", bp: ["mali"], read: ["Jan Vansina, Oral Tradition as History (1985)", "Arturo Schomburg, The Negro Digs Up His Past (1925)"] },
+    "Griot room": { d: "A room for the people who hold and tell the community's memory aloud.", bp: ["mali"], read: ["D. T. Niane, Sundiata: An Epic of Old Mali (1960)", "Thomas A. Hale, Griots and Griottes (2007)"] },
+    "Digital platform room": { d: "Where the community's digital tools live. KIN-NECT is the beginning of this room. Who owns the platform matters as much as what is on it.", bp: ["dna"], read: ["Safiya Umoja Noble, Algorithms of Oppression (2018)", "Ruha Benjamin, Race After Technology (2019)"] }
+  },
+  { /* 10 Legal */
+    "Charter and legal body": { d: "A legal body that gives the community standing. The choice between a CIC and a cooperative is still open.", bp: ["dna"], read: ["Jessica Gordon Nembhard, Collective Courage (2014)", "Cooperatives UK, Simply Legal (guide for co-ops, check the current edition)", "UK Regulator of Community Interest Companies, guidance on gov.uk"] },
+    "Community Land Trust": { d: "Land held collectively so no one person can be bought out and no single act can dispossess everyone.", bp: ["seneca", "dna"], read: ["John Emmeus Davis (ed.), The Community Land Trust Reader (2010)", "Community Land Trust Network (UK), communitylandtrusts.org.uk"] },
+    "Deeds and records": { d: "Safe, copied records of ownership. Seneca Village lost land, and with it the vote, when it was taken.", bp: ["seneca", "bws"], read: ["Alfred L. Brophy, Reconstructing the Dreamland (2002)", "Diana diZerega Wall, Nan Rothschild and Cynthia Copeland, Historical Archaeology 42(1) (2008)"] },
+    "Insurance": { d: "Cover against loss, so one bad event does not end the whole. An idea in this sketch. Find a source before you rely on it.", bp: ["dna"], read: [] },
+    "Network of houses": { d: "The upgrade the ancestors did not have: many houses, legally protected and linked, so that losing one never ends the whole.", bp: ["dna", "bws"], read: ["adrienne maree brown, Emergent Strategy (2017)", "Elinor Ostrom, Governing the Commons (1990)", "Tim Madigan, The Burning (2001), on Greenwood"] }
+  }
 ];
 const N = FLOORS.length;
 const $ = id => document.getElementById(id);
@@ -269,11 +359,13 @@ function planSVG(i) {
     '<pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="rgba(' + f.c + ',.28)" stroke-width="1"/></pattern></defs>' +
     '<rect width="640" height="470" fill="url(#g)"/><rect width="640" height="470" fill="url(#G)"/>';
   cell.forEach(c => {
+    s += '<g class="rcell" data-k="' + f.rooms.indexOf(c.n) + '" tabindex="0" role="button" aria-label="Room: ' + c.n.replace(/"/g, "") + '">';
     s += '<rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="' + c.h + '" fill="rgba(' + f.c + ',.08)" stroke="#F5EDD8" stroke-width="2"/>';
     const dx = c.x + 10, dy = c.y + c.h; // door swing in the bottom-left corner
     s += '<path d="M' + (dx) + ' ' + dy + ' v-22 a22 22 0 0 1 22 22" fill="none" stroke="rgba(' + f.c + ',.9)" stroke-width="1.4"/><line x1="' + dx + '" y1="' + dy + '" x2="' + (dx + 22) + '" y2="' + dy + '" stroke="#0B0805" stroke-width="3"/>';
     const lines = wrap(c.n, Math.max(8, Math.floor(c.w / 8.2))), fs = 11, ty = c.y + c.h / 2 - (lines.length - 1) * fs * .65 - 2;
-    lines.forEach((ln, k) => { s += '<text x="' + (c.x + c.w / 2) + '" y="' + (ty + k * fs * 1.3) + '" text-anchor="middle" font-family="Space Mono, monospace" font-size="' + fs + '" letter-spacing=".8" fill="#F5EDD8">' + ln.toUpperCase() + '</text>'; });
+    lines.forEach((ln, k) => { s += '<text x="' + (c.x + c.w / 2) + '" y="' + (ty + k * fs * 1.3) + '" pointer-events="none" text-anchor="middle" font-family="Space Mono, monospace" font-size="' + fs + '" letter-spacing=".8" fill="#F5EDD8">' + ln.toUpperCase() + '</text>'; });
+    s += '</g>';
   });
   s += '<rect x="' + X + '" y="' + Y + '" width="' + PW + '" height="' + PH + '" fill="none" stroke="#F5EDD8" stroke-width="5"/>';
   s += '<rect x="' + (X + PW / 2 - 22) + '" y="' + (Y + PH - 3) + '" width="44" height="6" fill="#0B0805"/><path d="M' + (X + PW / 2) + ' ' + (Y + PH + 22) + ' l-7 -12 h14 z" fill="rgb(' + f.c + ')"/><text x="' + (X + PW / 2) + '" y="' + (Y + PH + 36) + '" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" letter-spacing="1.4" fill="rgb(' + f.c + ')">ENTRANCE</text>';
@@ -306,6 +398,7 @@ function select(i) {
 }
 function showSheet(i) {
   const f = FLOORS[i], sh = $("sheet");
+  sh.classList.remove("roomopen");
   sh.style.setProperty("--c", f.c);
   sh.innerHTML =
     '<div class="sheet-top"><div class="btn-row"><button class="btn" id="b-back">← Back to the house</button></div>' +
@@ -313,13 +406,36 @@ function showSheet(i) {
     '<div class="sheet-grid"><div>' + planSVG(i) + '</div><div>' +
     '<span class="mono" style="font-size:.6rem;color:rgb(' + f.c + ')">Floor ' + (i + 1) + ' of ' + N + '</span>' +
     '<h3>' + f.ico + " " + f.name + '</h3><div class="tag">' + f.tag + '</div><p>' + f.body + '</p>' +
-    '<h4>Rooms on this floor</h4><ul class="rooms">' + f.rooms.map(r => "<li>" + r + "</li>").join("") + '</ul>' +
+    '<h4>Rooms on this floor</h4><ul class="rooms">' + f.rooms.map((r, k) => '<li><button type="button" class="rbtn" data-k="' + k + '">' + r + "</button></li>").join("") + '</ul><p class="tip">Click a room, here or on the plan, for details and reading.</p>' +
     '<h4>Ancestral precedent</h4><p>' + f.prec + '</p>' +
     '<h4>KIN-NECT today</h4><div class="today"><p>' + f.today + '</p></div></div></div>';
   sh.classList.add("on"); sh.scrollTop = 0; requestAnimationFrame(() => sh.classList.add("show"));
   $("b-back").onclick = back; $("b-down").onclick = () => select(i - 1); $("b-up").onclick = () => select(i + 1);
+  sh.querySelectorAll(".rbtn, .rcell").forEach(el => {
+    el.addEventListener("click", () => openRoom(i, +el.dataset.k));
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRoom(i, +el.dataset.k); } });
+  });
 }
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function openRoom(i, k) {
+  const f = FLOORS[i], name = f.rooms[k], r = (ROOMS[i] && ROOMS[i][name]) || { d: "", bp: [], read: [] }, sh = $("sheet");
+  const old = $("room"); if (old) old.remove();
+  const el = document.createElement("div"); el.className = "room"; el.id = "room"; el.style.setProperty("--c", f.c);
+  el.innerHTML = '<div class="sheet-top"><div class="btn-row"><button class="btn" id="r-back">← Back to the floor</button></div>' +
+    '<div class="btn-row"><button class="btn" id="r-prev"' + (k === 0 ? " disabled" : "") + '>‹ Previous room</button><button class="btn" id="r-next"' + (k === f.rooms.length - 1 ? " disabled" : "") + '>Next room ›</button></div></div>' +
+    '<div class="inner"><span class="mono" style="font-size:.6rem;color:rgb(' + f.c + ')">Floor ' + (i + 1) + " · " + esc(f.name) + " · Room " + (k + 1) + " of " + f.rooms.length + "</span>" +
+    "<h3>" + esc(name) + "</h3>" + (r.d ? "<p>" + esc(r.d) + "</p>" : "<p>No details written for this room yet.</p>") +
+    "<h4>In the New Earth Blueprint</h4>" + (r.bp.length ? '<div class="bplinks">' + r.bp.map(id => '<a href="new-earth.html#' + id + '" target="_blank" rel="noopener">' + esc(BP[id] || id) + " ↗</a>").join("") + "</div>" : "<p>Not covered in the blueprint yet.</p>") +
+    "<h4>Books, citations and references</h4>" + (r.read.length ? '<ul class="refs">' + r.read.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" : "<p>No source added yet. This room is an idea in the sketch.</p>") +
+    '<p class="tip">Suggested reading. Check the edition and page numbers before you quote anything.</p>' +
+    "<h4>Ancestral precedent for this floor</h4><p>" + esc(f.prec) + "</p></div>";
+  sh.appendChild(el); sh.classList.add("roomopen");
+  $("r-back").onclick = closeRoom; $("r-prev").onclick = () => openRoom(i, k - 1); $("r-next").onclick = () => openRoom(i, k + 1);
+  el.scrollTop = 0;
+}
+function closeRoom() { const el = $("room"); if (el) el.remove(); $("sheet").classList.remove("roomopen"); }
 function back() {
+  closeRoom();
   const sh = $("sheet"); sh.classList.remove("show");
   selected = -1;
   setTimeout(() => sh.classList.remove("on"), reduce ? 0 : 300);
@@ -332,7 +448,7 @@ function back() {
 }
 document.addEventListener("keydown", e => {
   if (selected < 0) return;
-  if (e.key === "Escape") back();
+  if (e.key === "Escape") { if ($("room")) closeRoom(); else back(); }
   else if (e.key === "ArrowUp") { e.preventDefault(); select(Math.min(N - 1, selected + 1)); }
   else if (e.key === "ArrowDown") { e.preventDefault(); select(Math.max(0, selected - 1)); }
 });

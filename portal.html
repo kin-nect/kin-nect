@@ -1832,16 +1832,16 @@ function navFor(role) {
     return studioHead.concat(
       [{ id: "s-team", icon: "👥", label: "The Tribe" }, queueNav],
       [{ sec: "In Development" },
-       { id: "f-backend", icon: "🔮", label: "Vision & Previews", big: true },
-       { id: "f-newearth", icon: "🌍", label: "New Earth Blueprint", big: true },
+       { id: "k-world", icon: "🌐", label: "KIN-World", big: true },
        { id: "k-house", icon: "🏡", label: "KIN-house", big: true },
+       { id: "f-divine", icon: "✨", label: "Divine Play", big: true },
        { id: "f-apothecary", icon: "🌿", label: "The Apothecary", big: true, children: [
          { icon: "🍵", label: "Tea Cupboard", js: "openTeaCupboard()" },
          { icon: "↗", label: "Full Apothecary page", js: "window.open('apothacary.html','_blank')" }] },
-       { id: "k-world", icon: "🌐", label: "KIN-World", big: true },
-       { id: "k-calendar", icon: "🗓", label: "Events Calendar", big: true },
        { id: "k-store", icon: "🛍", label: "KIN-Store", big: true },
-       { id: "f-divine", icon: "✨", label: "Divine Play", big: true },
+       { id: "f-newearth", icon: "🌍", label: "New Earth Blueprint", big: true },
+       { id: "k-calendar", icon: "🗓", label: "Events Calendar", big: true },
+       { id: "f-backend", icon: "🔮", label: "Vision & Previews", big: true },
        { sec: "Account" }, { id: "f-settings", icon: "⚙", label: "Settings" }]);
   }
   if (role === "team") return studio.concat(mySpace);
@@ -2000,6 +2000,7 @@ window.kinDb = db;
     };
     fr.addEventListener("load", function () { send(); setTimeout(send, 1500); });
   };
+  window.dynamicPanels["f-newearth"] = function (el) { embed(el, "✦ In development · living document", "Full blueprint", "New Earth Blueprint", "new-earth.html"); };
   window.dynamicPanels["k-calendar"] = function (el) { embed(el, "✦ In development", "Events", "Events Calendar", "eventsmockup.html"); };
   window.dynamicPanels["k-store"] = function (el) { embed(el, "✦ In development · mockup", "Mockup", "KIN-Store", "store.html"); };
   window.dynamicPanels["f-divine"] = function (el) { embed(el, "✦ In development · 18+", "Future pillar", "Divine Play", "divine-play.html"); };

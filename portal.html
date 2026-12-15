@@ -1370,7 +1370,7 @@ async function viewOverview(el) {
     '<div class="stat"><div class="sn">' + nDraft + '</div><div class="sl">Drafts</div></div>' +
     '<div class="stat"><div class="sn">' + nInPrep + '</div><div class="sl">In the queue</div></div></div>' +
     pillarCards(queue) +
-    '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button><button class="k-btn ghost" id="o-house" type="button">🏡 KIN-house</button></div>' +
+    '<div class="k-actions" style="margin:0 0 2rem"><button class="k-btn" id="o-post" type="button">+ New post</button><button class="k-btn ghost" id="o-queue" type="button">+ Queue item</button></div>' +
     '<div class="sec"><div class="sh"><div class="st">Going out next</div><div class="sl2" id="o-ed">Editorial →</div></div>' +
     (upcoming.length ? '<div class="k-list">' + upcoming.slice(0, 4).map(p => '<div class="k-item" style="cursor:default"><span class="k-ico">✍🏾</span><div class="k-main"><div class="k-title">' + esc(p.title) + '</div><div class="k-sub">' + esc(fmtDT(p.publish_at)) + " · " + esc(p.category || "No category") + '</div></div><span class="k-pill scheduled">Scheduled</span></div>').join("") + "</div>" : '<div class="k-empty">Nothing scheduled. Write a post and pick a date.</div>') + "</div>" +
     '<div class="sec"><div class="sh"><div class="st">Newest in the inbox</div><div class="sl2" id="o-ib">Inbox →</div></div>' +
@@ -1379,7 +1379,6 @@ async function viewOverview(el) {
   $id("o-post").onclick = () => { editorState.openNew = true; window.gotoPanel("s-posts"); };
   wirePillars(el);
   $id("o-queue").onclick = () => { queueState.openNew = true; window.gotoPanel("s-queue"); };
-  $id("o-house").onclick = () => { window.gotoPanel("k-house"); setActiveNav("k-house"); };
   $id("o-ed").onclick = go("s-posts");
   $id("o-ib").onclick = go("s-inbox");
 }
@@ -1979,6 +1978,7 @@ boot();
   window.dynamicPanels["k-world"] = function (el) {
     embed(el, "✦ In development", "The map", "KIN-World", "map.html");
     const fr = el.querySelector("iframe"); if (!fr) return;
+    const stat = document.createElement("div"); stat.className = "k-note"; stat.style.margin = "0 0 .8rem"; stat.textContent = "Checking your queue for directory items…"; fr.parentNode.insertBefore(stat, fr);
     const AREAS = { "brixton": [-0.1146, 51.4613], "stoke newington": [-0.0727, 51.5632], "peckham": [-0.0702, 51.4745], "finsbury park": [-0.1065, 51.5642], "southwark": [-0.0996, 51.5038], "tooting": [-0.1679, 51.4275], "hackney": [-0.0553, 51.545], "dalston": [-0.0753, 51.5461], "camden": [-0.1426, 51.539], "shoreditch": [-0.0786, 51.5266], "tottenham": [-0.0689, 51.5882], "lewisham": [-0.0117, 51.4572], "croydon": [-0.0982, 51.3762], "clapham": [-0.138, 51.4618], "ari": [100.5444, 13.7794], "rozengracht": [4.8842, 52.3738], "harlem": [-73.9465, 40.8116], "brooklyn": [-73.9442, 40.6782] };
     const ALIAS = { "stoke newington music school": "SNMS", "iso-1": "Isofi", "orii jam sessions": "Orrii", "bud 2 bloom — gloria": "Bud2Bloom", "nuff yoga — nathan lobban": "Nuff Yoga", "yes gurl magazine": "Yes Gurl", "r3 impact cic — laura": "R3 Impact", "terra zen — amsterdam": "TerraZen Centre", "trap haus": "Traphaus" };
     const region = loc => { const t = String(loc || "").toLowerCase(); if (!t) return null;
@@ -1990,10 +1990,14 @@ boot();
         const spots = q.filter(i => i.type === "directory").map(i => { const d = i.data || {}, t = String(d.location || "").toLowerCase();
           const area = Object.keys(AREAS).find(a => t.indexOf(a) > -1);
           return { name: i.title, match: ALIAS[i.title.toLowerCase()] || "", type: d.category || "Listing", desc: d.description || "", region: d.location ? region(d.location) : "london", ll: area ? AREAS[area] : null, place: d.location || "", live: i.status === "live", stage: i.status }; });
+        const nLive = spots.filter(x => x.live).length, nPot = spots.length - nLive, nUn = spots.filter(x => !x.region).length;
+        stat.innerHTML = spots.length
+          ? "Preview for you only. <strong style=\"color:var(--cream)\">" + spots.length + "</strong> directory items from your Queue are sent to this map (" + nLive + " already on the site, " + nPot + " planned" + (nUn ? ", " + nUn + " with no place yet, listed under the map" : "") + "). Dashed dots are planned. Nothing here goes on the public map."
+          : "Your Queue has no directory items yet, so there is nothing to show. Open Queue → Directory → Import existing and choose <strong>kin-seed.json</strong>, then come back here.";
         fr.contentWindow.postMessage({ kin: "potential", spots: spots, regions: { bangkok: { name: "Bangkok", country: "Thailand", ll: [100.5018, 13.7563], span: 2.6, iso: "764" } } }, location.origin);
-      } catch (e) { /* preview only */ }
+      } catch (e) { stat.textContent = "Could not read your Queue for the map preview: " + (e && e.message || e); }
     };
-    fr.addEventListener("load", send);
+    fr.addEventListener("load", function () { send(); setTimeout(send, 1500); });
   };
   window.dynamicPanels["k-calendar"] = function (el) { embed(el, "✦ In development", "Events", "Events Calendar", "eventsmockup.html"); };
   window.dynamicPanels["k-store"] = function (el) { embed(el, "✦ In development · mockup", "Mockup", "KIN-Store", "store.html"); };

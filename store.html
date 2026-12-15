@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIN-Store — KIN-NECT (mockup)</title>
+<meta name="robots" content="noindex">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ochre: #C8732A;
+    --gold: #C8732A;
+    --cream: #F5EDD8;
+    --sage: #6B7C5E;
+    --blush: #E8C9A0;
+    --night: #0D0A06;
+    --dark: #1A0E06;
+    --border: rgba(200,115,42,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--night);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(13,10,6,0.95) 0%, transparent 100%);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--cream); font-style: italic; font-weight: 400; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a { color: var(--blush); text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
+  .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+
+  /* PAGE HEADER */
+  .page-header {
+    padding: 8rem 3rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .page-title em { color: var(--ochre); font-style: italic; }
+
+  .page-desc {
+    font-size: 1.25rem;
+    color: var(--blush);
+    opacity: 0.8;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* TABS */
+  .tabs {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 3rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: none;
+    color: var(--blush);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: var(--ochre);
+    color: var(--night);
+    border-color: var(--ochre);
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  .tab:hover:not(.active) { opacity: 1; border-color: rgba(200,115,42,0.4); }
+
+  /* FILTERS */
+  .filters {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 3rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.4;
+    margin-right: 0.5rem;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: none;
+    color: var(--blush);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--ochre);
+    color: var(--ochre);
+    opacity: 1;
+  }
+
+  /* GRID */
+  .grid-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 3rem 6rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  /* PRODUCT CARD */
+  .product-card {
+    background: rgba(26,14,6,0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200,115,42,0.35);
+  }
+
+  .product-img {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    background: rgba(200,115,42,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, rgba(26,14,6,0.6));
+  }
+
+  .product-vendor {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    opacity: 0.7;
+  }
+
+  .product-body { padding: 1rem 1.2rem 1.2rem; }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin: 0.3rem 0 0.5rem;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 1.05rem;
+    color: var(--blush);
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .btn-add {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    background: var(--ochre);
+    color: var(--night);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .btn-add:hover { background: var(--gold); }
+
+  .product-badge {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    background: rgba(13,10,6,0.85);
+    border: 1px solid rgba(200,115,42,0.3);
+    border-radius: 10px;
+    color: var(--ochre);
+  }
+
+  /* EVENT CARD */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .event-card {
+    background: rgba(26,14,6,0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ochre), transparent);
+  }
+
+  .event-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200,115,42,0.35);
+  }
+
+  .event-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .event-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--blush);
+    opacity: 0.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .event-desc {
+    font-size: 0.9rem;
+    color: var(--blush);
+    opacity: 0.65;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .event-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .event-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .btn-ticket {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    background: var(--ochre);
+    color: var(--night);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .btn-ticket:hover { background: var(--gold); }
+
+  .btn-waitlist {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: var(--ochre);
+    border: 1px solid rgba(200,115,42,0.4);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-waitlist:hover { border-color: var(--ochre); }
+
+  /* VENDOR CTA */
+  .vendor-cta {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 3rem;
+  }
+
+  .vendor-box {
+    background: rgba(200,115,42,0.04);
+    border: 1px solid rgba(200,115,42,0.15);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .vendor-box-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .vendor-box-text p {
+    font-size: 1rem;
+    color: var(--blush);
+    opacity: 0.65;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .btn-vendor {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.8rem;
+    background: transparent;
+    color: var(--ochre);
+    border: 1px solid rgba(200,115,42,0.4);
+    border-radius: 25px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .btn-vendor:hover { border-color: var(--ochre); background: rgba(200,115,42,0.08); }
+
+  /* SECTION DIVIDER */
+  .section-head {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 3rem 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .section-head span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.4;
+  }
+
+  /* HIDDEN */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--cream); font-style: italic; font-weight: 400; }
+
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.3;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .page-header, .tabs, .filters, .grid-wrap, .vendor-cta, .section-head { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+</style>
+<style>
+  html.embed nav, html.embed footer { display:none!important; }
+  html.embed .page-header { padding-top: 2.5rem; }
+  .mock { position:fixed; top:0; left:0; right:0; z-index:150; height:2.1rem; display:flex; align-items:center; justify-content:center; padding:0 1rem!important; background:rgba(200,115,42,.14); border-bottom:1px solid var(--border); text-align:center; padding:.6rem 1rem; color:var(--ochre); font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; }
+  body.has-mock { padding-top:2.1rem; } body.has-mock nav { top:2.1rem; }
+  .basket-btn { font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; background:none; border:1px solid rgba(200,115,42,.4); border-radius:20px; padding:.55rem 1.1rem; color:var(--blush); cursor:pointer; }
+  .basket-btn:hover { border-color:var(--ochre); color:var(--ochre); }
+  .nav-right { display:flex; align-items:center; gap:2rem; }
+  .btn-add.in { background:transparent; color:var(--ochre); border:1px solid var(--ochre); }
+  .product-img[class*="g-"] { background:none; }
+  .g-soursop { background:radial-gradient(circle at 30% 30%,#4f6b3c,#1f2d17)!important; }
+  .g-hibiscus { background:radial-gradient(circle at 30% 30%,#9a2b3a,#3a0d16)!important; }
+  .g-cerasee { background:radial-gradient(circle at 30% 30%,#6f7f35,#262d10)!important; }
+  .g-leaf { background:radial-gradient(circle at 30% 30%,#7da06a,#24391f)!important; }
+  .g-journal { background:radial-gradient(circle at 70% 25%,#c8732a,#3a1c08)!important; }
+  .g-moon { background:radial-gradient(circle at 70% 25%,#3b3f7a,#0d0f2b)!important; }
+  .g-trip { background:radial-gradient(circle at 70% 25%,#2d7f86,#0b2a2d)!important; }
+  .product-img small { position:absolute; bottom:.6rem; right:.8rem; z-index:1; font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; opacity:.5; }
+  .product-sub { font-family:'Space Mono',monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); margin-bottom:.6rem; display:block; }
+  .note-box { max-width:1200px; margin:0 auto 3rem; padding:0 3rem; }
+  .note-box p { border:1px dashed var(--border); padding:1.2rem 1.4rem; color:var(--blush); opacity:.8; font-style:italic; line-height:1.6; font-size:1.05rem; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.75); display:none; align-items:center; justify-content:center; padding:1rem; z-index:2000; }
+  .modal.open { display:flex; }
+  .sheet { background:var(--night); border:1px solid var(--ochre); border-radius:16px; max-width:540px; width:100%; max-height:90vh; overflow:auto; padding:1.8rem; }
+  .sheet h2 { font-family:'Playfair Display',serif; font-size:1.7rem; margin:.4rem 0 .8rem; }
+  .sheet p { font-size:1.1rem; line-height:1.65; color:var(--blush); margin-bottom:.9rem; }
+  .sheet ul { margin:0 0 1rem 1.2rem; line-height:1.7; font-size:1.05rem; color:var(--blush); }
+  .sheet .x { float:right; background:none; border:1px solid var(--border); border-radius:50%; width:40px; height:40px; cursor:pointer; color:var(--cream); }
+  .sheet .brow { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .basket-list { list-style:none; margin:1rem 0!important; } .basket-list li { display:flex; justify-content:space-between; gap:1rem; padding:.6rem 0; border-bottom:1px solid var(--border); font-size:1.1rem; }
+  .product-card { cursor:default; }
+  .product-img { cursor:pointer; border:none; width:100%; color:inherit; }
+  @media (max-width:768px){ .note-box{padding:0 1.5rem;} .nav-right{gap:1rem;} }
+</style>
+</head>
+<body class="has-mock">
+
+<div class="mock">✦ Mockup · sample prices and descriptions · nothing here is for sale yet</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">KIN<span>-</span>NECT</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="directory.html">Directory</a></li>
+      <li><a href="editorial.html">Editorial</a></li>
+      <li><a href="the-calendar.html">Calendar</a></li>
+      <li><a href="#" class="active">Store</a></li>
+    </ul>
+    <button class="basket-btn" id="basket-btn" type="button">Basket (<span id="basket-n">0</span>)</button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <span class="section-label">✦ KIN-Store</span>
+  <h1 class="page-title">Tools for the <em>Inner Work.</em><br>Herbs from <em>Home.</em></h1>
+  <p class="page-desc">Notion templates for reflection and planning, and wholefood herbs for teas and the kitchen. Small, slow and made with care.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" type="button" onclick="switchTab(this, 'herbs')">🌿 Wholefood Herbs</button>
+  <button class="tab" type="button" onclick="switchTab(this, 'templates')">📓 Notion Templates</button>
+</div>
+
+<div id="herbs" class="panel active">
+  <div class="filters">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" type="button" onclick="setFilter(this, 'all')">All</button>
+    <button class="filter-btn" type="button" onclick="setFilter(this, 'leaf')">🍃 Leaves</button>
+    <button class="filter-btn" type="button" onclick="setFilter(this, 'flower')">🌺 Flowers</button>
+  </div>
+  <div class="grid-wrap">
+    <div class="product-grid">
+      <div class="product-card" data-cat="leaf">
+        <button class="product-img g-soursop" type="button" data-open="h1" aria-label="View Soursop Leaf"><span aria-hidden="true">🍃</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Wholefood</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN Apothecary</span>
+          <div class="product-name">Soursop Leaf</div>
+          <span class="product-sub">Whole dried leaf · 50g</span>
+          <div class="product-desc">Whole dried soursop (graviola) leaf, traditionally steeped as a tea in Caribbean homes.</div>
+          <div class="product-footer">
+            <span class="product-price">£8.00</span>
+            <button class="btn-add" type="button" data-add="h1">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="flower">
+        <button class="product-img g-hibiscus" type="button" data-open="h2" aria-label="View Hibiscus"><span aria-hidden="true">🌺</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Wholefood</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN Apothecary</span>
+          <div class="product-name">Hibiscus</div>
+          <span class="product-sub">Dried flower · 50g</span>
+          <div class="product-desc">Deep red dried hibiscus (sorrel) with a bright, tart flavour. Hot, iced or simmered with spice.</div>
+          <div class="product-footer">
+            <span class="product-price">£7.00</span>
+            <button class="btn-add" type="button" data-add="h2">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="leaf">
+        <button class="product-img g-cerasee" type="button" data-open="h3" aria-label="View Cerasee"><span aria-hidden="true">🌿</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Wholefood</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN Apothecary</span>
+          <div class="product-name">Cerasee</div>
+          <span class="product-sub">Dried leaf and vine · 50g</span>
+          <div class="product-desc">A bitter Jamaican bush tea, passed down through generations. Often sweetened or blended.</div>
+          <div class="product-footer">
+            <span class="product-price">£8.00</span>
+            <button class="btn-add" type="button" data-add="h3">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="leaf">
+        <button class="product-img g-leaf" type="button" data-open="h4" aria-label="View Leaf of Life"><span aria-hidden="true">🍀</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Wholefood</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN Apothecary</span>
+          <div class="product-name">Leaf of Life</div>
+          <span class="product-sub">Dried leaf · 50g</span>
+          <div class="product-desc">A much-loved household plant, kept in many Caribbean yards and kitchens.</div>
+          <div class="product-footer">
+            <span class="product-price">£8.00</span>
+            <button class="btn-add" type="button" data-add="h4">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="templates" class="panel">
+  <div class="filters">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" type="button" onclick="setFilter(this, 'all')">All</button>
+    <button class="filter-btn" type="button" onclick="setFilter(this, 'reflect')">📖 Reflection</button>
+    <button class="filter-btn" type="button" onclick="setFilter(this, 'planning')">🗓 Planning</button>
+  </div>
+  <div class="grid-wrap">
+    <div class="product-grid">
+      <div class="product-card" data-cat="reflect">
+        <button class="product-img g-journal" type="button" data-open="t1" aria-label="View Spiritual Journal"><span aria-hidden="true">📖</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Notion</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN-NECT</span>
+          <div class="product-name">Spiritual Journal</div>
+          <span class="product-sub">Notion template · Instant download</span>
+          <div class="product-desc">A daily and weekly space for reflection, intentions, dreams and gratitude.</div>
+          <div class="product-footer">
+            <span class="product-price">£12.00</span>
+            <button class="btn-add" type="button" data-add="t1">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="reflect planning">
+        <button class="product-img g-moon" type="button" data-open="t2" aria-label="View Moon Cycle Tracker"><span aria-hidden="true">🌙</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Notion</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN-NECT</span>
+          <div class="product-name">Moon Cycle Tracker</div>
+          <span class="product-sub">Notion template · Instant download</span>
+          <div class="product-desc">Follow the moon phases alongside your energy, mood and intentions.</div>
+          <div class="product-footer">
+            <span class="product-price">£10.00</span>
+            <button class="btn-add" type="button" data-add="t2">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card" data-cat="planning">
+        <button class="product-img g-trip" type="button" data-open="t3" aria-label="View Trip Journal"><span aria-hidden="true">🧭</span><small>Photo to come</small></button>
+        <span class="product-badge">✦ Notion</span>
+        <div class="product-body">
+          <span class="product-vendor">KIN-NECT</span>
+          <div class="product-name">Trip Journal</div>
+          <span class="product-sub">Notion template · Instant download</span>
+          <div class="product-desc">Plan, record and remember your travels, from packing to the stories you bring home.</div>
+          <div class="product-footer">
+            <span class="product-price">£10.00</span>
+            <button class="btn-add" type="button" data-add="t3">Add to basket ✦</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-box"><p>Herb notes describe traditional and culinary use only. They are not medical advice, and these products are not intended to diagnose, treat or cure any condition. Speak to a doctor or pharmacist before using herbs if you are pregnant, nursing, on medication or have a health condition.</p></div>
+
+<div class="vendor-cta">
+  <div class="vendor-box">
+    <div class="vendor-box-text">
+      <h3>Be first to know</h3>
+      <p>The KIN-Store is in development. Join the list and we will tell you when the first herbs and templates are ready.</p>
+    </div>
+    <button class="btn-vendor" type="button">Join the waitlist ✦</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">KIN<span>-</span>NECT</div>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--blush);opacity:0.6;margin:0.5rem 0;">Stay KIN-nected with the Collective.</p>
+  <div class="footer-note" style="margin-top:1rem;">KIN-Store · Mockup</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const PRODUCTS = {
+  t1:{name:"Spiritual Journal",kind:"Notion template",price:"£12.00",more:"A calm, structured journal for people building a regular practice.",list:["Daily check-in and gratitude log","Weekly reflection and intention pages","Dream and synchronicity tracker","Practice and ritual library"]},
+  t2:{name:"Moon Cycle Tracker",kind:"Notion template",price:"£10.00",more:"Track how you feel across the lunar month and plan around it.",list:["New and full moon ritual pages","Mood, energy and sleep log by phase","Intention setting and release lists","Month-at-a-glance calendar view"]},
+  t3:{name:"Trip Journal",kind:"Notion template",price:"£10.00",more:"Built for slow travel, retreats and trips back home.",list:["Itinerary and booking tracker","Packing and wellness checklists","Daily travel log with photos","Places, food and people you want to remember"]},
+  h1:{name:"Soursop Leaf",kind:"Wholefood herb · whole dried leaf · 50g",price:"£8.00",more:"Soursop leaf is a long-standing household tea in Jamaica and across the Caribbean.",list:["Whole dried leaf, nothing added","Traditionally steeped as a tea","Store airtight, away from light","Origin and batch details: to be added"]},
+  h2:{name:"Hibiscus",kind:"Wholefood herb · dried flower · 50g",price:"£7.00",more:"Used for teas and for the traditional Christmas sorrel drink.",list:["Whole dried calyces","Hot or iced, or simmered with ginger and spice","Naturally tart and caffeine-free","Origin and batch details: to be added"]},
+  h3:{name:"Cerasee",kind:"Wholefood herb · dried leaf and vine · 50g",price:"£8.00",more:"Known for its distinctly bitter taste and traditionally sweetened or blended.",list:["Dried leaf and vine","Traditionally steeped as a tea, often sweetened","Strongly bitter by nature","Origin and batch details: to be added"]},
+  h4:{name:"Leaf of Life",kind:"Wholefood herb · dried leaf · 50g",price:"£8.00",more:"Leaf of life (Bryophyllum, also called air plant) has a long place in Caribbean folk tradition.",list:["Dried leaf","Traditionally used in teas and home remedies","Store airtight, away from light","Origin and batch details: to be added"]}
+};
+const basket = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function switchTab(btn, panel) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const p = $(panel); p.classList.add('active');
+  p.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  p.querySelectorAll('[data-cat]').forEach(c => c.style.display = '');
+}
+function setFilter(btn, cat) {
+  const panel = btn.closest('.panel');
+  panel.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  panel.querySelectorAll('[data-cat]').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat.split(' ').includes(cat)) ? '' : 'none';
+  });
+}
+function sync() {
+  document.querySelectorAll('[data-add]').forEach(b => {
+    const on = basket.includes(b.dataset.add);
+    b.classList.toggle('in', on); b.textContent = on ? 'In basket ✓' : 'Add to basket ✦';
+  });
+  $('basket-n').textContent = basket.length;
+}
+function openModal(html) { $('sheet').innerHTML = '<button class="x" type="button" id="m-x" aria-label="Close">×</button>' + html; $('modal').classList.add('open'); $('m-x').focus(); }
+function closeModal() { $('modal').classList.remove('open'); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]');
+  if (a) { const id = a.dataset.add, i = basket.indexOf(id); if (i < 0) basket.push(id); else basket.splice(i, 1); sync(); return; }
+  const o = e.target.closest('[data-open]');
+  if (o) {
+    const id = o.dataset.open, p = PRODUCTS[id];
+    openModal('<span class="product-vendor">' + esc(p.kind) + '</span><h2 id="m-title">' + esc(p.name) + '</h2><p>' + esc(p.more) + '</p><ul>' + p.list.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul><div class="brow"><span class="product-price">' + esc(p.price) + '</span><button class="btn-add' + (basket.includes(id) ? ' in' : '') + '" type="button" data-add="' + id + '">' + (basket.includes(id) ? 'In basket ✓' : 'Add to basket ✦') + '</button></div>');
+    return;
+  }
+  if (e.target === $('modal') || e.target.id === 'm-x') closeModal();
+  if (e.target.closest('.btn-vendor')) openModal('<h2 id="m-title">Waitlist</h2><p>This is a design mockup, so the waitlist is not connected yet.</p>');
+});
+$('basket-btn').addEventListener('click', () => {
+  const items = basket.map(id => PRODUCTS[id]);
+  openModal('<h2 id="m-title">Your basket</h2>' + (items.length ? '<ul class="basket-list">' + items.map(p => '<li><span>' + esc(p.name) + '</span><span>' + esc(p.price) + '</span></li>').join('') + '</ul><p>Checkout is not connected yet. This is a design mockup.</p>' : '<p>Your basket is empty.</p>'));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

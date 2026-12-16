@@ -1187,9 +1187,10 @@ const TYPES = {
   directory: { label: "Directory", icon: "🌿" },
   editorial: { label: "Editorial", icon: "✍🏾" },
   calendar: { label: "Calendar", icon: "🗓" },
-  library: { label: "Library", icon: "📚" }
+  library: { label: "Library", icon: "📚" },
+  event: { label: "KIN Events", icon: "🎟" }
 };
-const KIND_TO_TYPE = { directory: "directory", editorial: "editorial", calendar: "calendar", library: "library", other: "editorial" };
+const KIND_TO_TYPE = { directory: "directory", editorial: "editorial", calendar: "calendar", library: "library", event: "event", other: "editorial" };
 const STAGES = [["idea", "Idea"], ["prep", "Prep"], ["review", "Review"], ["ready", "Ready"]];
 const SUB_STATUS = ["new", "reviewing", "accepted", "rejected"];
 const ROLES = ["admin", "team", "partner", "member"];
@@ -1235,7 +1236,11 @@ function demoSeed() {
       q("directory", "Mind the Skin", "idea", null, { location: "London" }),
       q("directory", "Bud2Bloom", "idea", null, { location: "London" }),
       q("calendar", "Spring Equinox — launch gathering", "idea", "2027-03-20", { location: "London" }),
-      q("editorial", "Equinox explainer", "idea", "2027-03-10", {})
+      q("editorial", "Equinox explainer", "idea", "2027-03-10", {}),
+      q("event", "KIN-NECT EXCLUSIVE LAUNCH PARTY", "prep", "2027-03-20", { location: "Shai Space, Peckham", venue_confirmed: true, category: "Launch" }),
+      q("event", "Jayde's Conscious Listening Guided Session", "prep", "2027-05-01", { location: "Staffordshire Centre", category: "Listening session" }),
+      q("event", "MEDICATED MOMENTS: Supper club", "idea", null, { category: "Supper club" }),
+      q("event", "KIN-NECT Event", "idea", "2027-03-20", { location: "The Orange Room" })
     ]
   };
 }
@@ -1332,7 +1337,8 @@ const PILLARS = [
   { type: "editorial", n: "01", ico: "✍🏿", name: "The Editorial", tag: "Articles, stacks and cultural commentary. Watch · Read · Learn.", page: "editorial.html" },
   { type: "calendar", n: "02", ico: "🌙", name: "The Calendar", tag: "Equinoxes, cultural moments and gatherings. Gather · Celebrate · Mark.", page: "the-calendar.html" },
   { type: "library", n: "03", ico: "📚", name: "The Library", tag: "Books, research and curated reading. Read · Gather · Grow.", page: "library.html" },
-  { type: "directory", n: "04", ico: "🌿", name: "The Directory", tag: "Food, healers, spaces, makers and art. Find · Discover · KIN-NECT.", page: "directory.html" }
+  { type: "directory", n: "04", ico: "🌿", name: "The Directory", tag: "Food, healers, spaces, makers and art. Find · Discover · KIN-NECT.", page: "directory.html" },
+  { type: "event", n: "05", ico: "🎟", name: "KIN Events", tag: "Gatherings KIN-NECT hosts itself: launch parties, listening sessions, supper clubs. Plan · Host · Gather.", page: "" }
 ];
 function pillarCards(queue) {
   return '<div class="pl-grid">' + PILLARS.map(pl => {
@@ -1346,11 +1352,11 @@ function pillarCards(queue) {
       '<div class="pl-next">' + (nxt ? "Next due: " + esc(nxt.title) + " · " + esc(fmtDay(nxt.due_date)) : "Nothing scheduled yet.") + "</div>" +
       '<div class="pl-act"><button type="button" class="k-btn small pl-go" data-t="' + pl.type + '">Open</button>' +
       '<button type="button" class="k-btn small ghost pl-add" data-t="' + pl.type + '">+ Add</button>' +
-      '<a class="k-btn small ghost" href="' + pl.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a></div></div>';
+      (pl.page ? '<a class="k-btn small ghost" href="' + pl.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a>' : '<span class="pl-next" style="margin:0">Private. Not on the site.</span>') + '</div></div>';
   }).join("") + "</div>";
 }
 function wirePillars(root) {
-  const PANEL = { editorial: "s-editorial", calendar: "s-calendar", library: "s-library", directory: "s-directory" };
+  const PANEL = { editorial: "s-editorial", calendar: "s-calendar", library: "s-library", directory: "s-directory", event: "s-events" };
   root.querySelectorAll(".pl-go").forEach(b => { b.onclick = () => { window.gotoPanel(PANEL[b.dataset.t]); }; });
   root.querySelectorAll(".pl-add").forEach(b => { b.onclick = () => { queueState.openNew = true; window.gotoPanel(PANEL[b.dataset.t]); }; });
 }
@@ -1465,6 +1471,12 @@ function sitePreview(type, title, due, d) {
       '<h3 class="pv-dname">' + esc(t) + '</h3><p class="pv-ddesc">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description for the listing.</span>') + '</p>' +
       '<div class="pv-dfoot">' + (d.link ? "Visit " + esc(t) + " →" : "No link yet") + '</div></div></div>';
   }
+  if (type === "event") {
+    const dt = pvDate(due);
+    return '<div class="pv"><div class="pv-ev"><div><span class="pv-eday">' + esc(dt.day) + '</span><span class="pv-emon">' + esc(dt.mon) + '</span></div><div><span class="pv-etype">' + esc(cat || "KIN-NECT event") + '</span>' +
+      '<div class="pv-ename">' + esc(t) + '</div><div class="pv-edet">' + (desc ? esc(desc) : '<span class="pv-empty">Add a description.</span>') + '</div>' + (d.location ? '<span class="pv-eloc">📍 ' + esc(d.location) + (d.venue_confirmed ? " · venue confirmed ✓" : " · venue not confirmed yet") + '</span>' : "") +
+      (d.link ? '<span class="pv-eloc" style="display:block;margin-top:.3rem">🎟 Tickets / info link added</span>' : "") + '</div></div></div>';
+  }
   if (type === "calendar") {
     const dt = pvDate(due);
     return '<div class="pv"><div class="pv-ev"><div><span class="pv-eday">' + esc(dt.day) + '</span><span class="pv-emon">' + esc(dt.mon) + '</span></div><div><span class="pv-etype">' + esc(cat || "Event") + '</span>' +
@@ -1482,7 +1494,7 @@ const queueState = { filter: "all", openNew: false };
 async function viewQueue(el, lock) {
   const PL = lock ? PILLARS.find(x => x.type === lock) : null;
   if (lock) { queueState.filter = lock; queueState.locked = true; } else if (queueState.locked) { queueState.filter = "all"; queueState.locked = false; }
-  el.innerHTML = (PL ? head("Pillar " + PL.n, PL.name, PL.tag + " Everything here is in the Queue, from first idea to live.") : head("One pipeline for the whole site", "Queue", "Directory listings, editorial pieces, calendar entries and library picks, from first idea to ready to publish.")) + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
+  el.innerHTML = (PL ? head(PL.type === "event" ? "Hosted by KIN-NECT · private" : "Pillar " + PL.n, PL.name, PL.tag + " Everything here is in the Queue, from first idea to live.") : head("One pipeline for the whole site", "Queue", "Directory listings, editorial pieces, calendar entries and library picks, from first idea to ready to publish.")) + modeBanner() + '<div id="k-body" class="k-loading">Loading…</div>';
   const body = el.querySelector("#k-body");
   let items = [];
   async function reload() { items = await db.list("queue_items"); draw(); }
@@ -1492,7 +1504,7 @@ async function viewQueue(el, lock) {
     body.className = "";
     body.innerHTML = '<div class="k-bar"><div class="k-tabs">' +
       (lock ? [] : ["all"].concat(Object.keys(TYPES))).map(f => '<button type="button" class="k-tab' + (f === queueState.filter ? " on" : "") + '" data-f="' + f + '">' + (f === "all" ? "All" : TYPES[f].label) + "</button>").join("") +
-      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button>' + (lock === "editorial" ? '<button class="k-btn small ghost" id="q-posts" type="button">Write a post</button>' : "") + (lock === "calendar" ? '<button class="k-btn small ghost" id="q-sched" type="button">Scheduling calendar</button>' : "") + (PL ? '<a class="k-btn small ghost" href="' + PL.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a>' : "") + '<button class="k-btn small ghost" id="q-import" type="button">Import existing</button><button class="k-btn small ghost" id="q-bulk" type="button">Paste a list</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
+      '</div><div class="k-actions" style="margin:0"><button class="k-btn small ghost" id="q-export" type="button">Copy ready items</button>' + (lock === "editorial" ? '<button class="k-btn small ghost" id="q-posts" type="button">Write a post</button>' : "") + (lock === "calendar" ? '<button class="k-btn small ghost" id="q-sched" type="button">Scheduling calendar</button>' : "") + (PL && PL.page ? '<a class="k-btn small ghost" href="' + PL.page + '" target="_blank" rel="noopener" style="text-decoration:none">View page ↗</a>' : "") + '<button class="k-btn small ghost" id="q-import" type="button">Import existing</button><button class="k-btn small ghost" id="q-bulk" type="button">Paste a list</button><button class="k-btn small" id="q-new" type="button">+ New item</button></div></div>' +
       '<div class="k-board">' + STAGES.map(st => {
         const col = list.filter(i => i.status === st[0]).sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999"));
         return '<div class="k-col"><h4>' + st[1] + "<span>" + col.length + "</span></h4>" + col.map(i =>
@@ -1616,6 +1628,7 @@ function openQueueItem(item, done) {
     '<div id="q-lib" style="display:none"><div class="k-row2"><div><label class="k-l" for="q-author">Author</label><input id="q-author" class="fi" style="width:100%" value="' + esc(d.author || "") + '"></div>' +
     '<div><label class="k-l" for="q-isbn">ISBN (13 digits)</label><input id="q-isbn" class="fi" style="width:100%" inputmode="numeric" placeholder="9781398834170" value="' + esc(d.isbn || "") + '"></div></div>' +
     '<p class="k-help" id="q-aff" style="margin-top:.4rem;word-break:break-all"></p></div>' +
+    '<div id="q-ev" style="display:none"><label class="k-l" style="display:flex;gap:.5rem;align-items:center;text-transform:none;letter-spacing:0;margin-top:.6rem"><input type="checkbox" id="q-venue"' + (d.venue_confirmed ? " checked" : "") + '> Venue confirmed (location secured)</label></div>' +
     '<label class="k-l" for="q-cat">Category or tag (shown on the card)</label><input id="q-cat" class="fi" style="width:100%" placeholder="e.g. Body · Creators" value="' + esc(d.category || "") + '">' +
     '<label class="k-l" for="q-link">Link</label><input id="q-link" class="fi" style="width:100%" placeholder="https://" value="' + esc(d.link || "") + '">' +
     '<label class="k-l" for="q-desc">Description (one or two lines for the listing)</label><textarea id="q-desc" class="fi fta" style="width:100%">' + esc(d.description || "") + "</textarea>" +
@@ -1628,16 +1641,18 @@ function openQueueItem(item, done) {
   const syncLib = () => {
     const isLib = m.querySelector("#q-type").value === "library";
     m.querySelector("#q-lib").style.display = isLib ? "" : "none";
+    m.querySelector("#q-ev").style.display = m.querySelector("#q-type").value === "event" ? "" : "none";
     const a = affLink(cleanIsbn(m.querySelector("#q-isbn").value));
     m.querySelector("#q-aff").textContent = a ? "Your affiliate link: " + a : (isLib ? "Add the 13-digit ISBN and your affiliate link is made for you." : "");
   };
   const drawPv = () => {
     const g = id => m.querySelector(id).value.trim();
-    m.querySelector("#q-pv").innerHTML = sitePreview(g("#q-type"), g("#q-title"), g("#q-due"), Object.assign({}, d, { location: g("#q-loc"), link: g("#q-link"), description: g("#q-desc"), category: g("#q-cat"), author: g("#q-author") }));
+    m.querySelector("#q-pv").innerHTML = sitePreview(g("#q-type"), g("#q-title"), g("#q-due"), Object.assign({}, d, { location: g("#q-loc"), link: g("#q-link"), description: g("#q-desc"), category: g("#q-cat"), author: g("#q-author"), venue_confirmed: m.querySelector("#q-venue").checked }));
   };
   m.querySelector("#q-type").onchange = () => { syncLib(); drawPv(); };
   m.querySelector("#q-isbn").oninput = syncLib;
   ["#q-title", "#q-due", "#q-loc", "#q-link", "#q-desc", "#q-cat", "#q-author"].forEach(s => { m.querySelector(s).addEventListener("input", drawPv); });
+  m.querySelector("#q-venue").onchange = drawPv;
   syncLib(); drawPv();
   m.querySelector("#q-save").onclick = async () => {
     const title = m.querySelector("#q-title").value.trim();
@@ -1651,6 +1666,7 @@ function openQueueItem(item, done) {
       type: type, title: title, status: m.querySelector("#q-status").value,
       due_date: m.querySelector("#q-due").value || null, notes: m.querySelector("#q-notes").value,
       data: Object.assign({}, d, { location: m.querySelector("#q-loc").value.trim(), category: m.querySelector("#q-cat").value.trim(), link: link, description: m.querySelector("#q-desc").value.trim() },
+        type === "event" ? { venue_confirmed: m.querySelector("#q-venue").checked } : {},
         type === "library" ? { author: m.querySelector("#q-author").value.trim(), isbn: isbn, affiliate: affLink(isbn) } : {})
     };
     busy(true);
@@ -1818,14 +1834,14 @@ function viewPartner(el) {
 /* register panels so loadPanel() can render them */
 window.dynamicPanels = window.dynamicPanels || {};
 Object.assign(window.dynamicPanels, {
-  "s-overview": viewOverview, "s-library": el => viewQueue(el, "library"), "s-directory": el => viewQueue(el, "directory"), "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": el => viewQueue(el, "editorial"), "s-calendar": el => viewQueue(el, "calendar"), "s-posts": viewEditorial, "s-schedule": viewCalendar,
+  "s-overview": viewOverview, "s-library": el => viewQueue(el, "library"), "s-directory": el => viewQueue(el, "directory"), "s-inbox": viewInbox, "s-queue": viewQueue, "s-editorial": el => viewQueue(el, "editorial"), "s-calendar": el => viewQueue(el, "calendar"), "s-events": el => viewQueue(el, "event"), "s-posts": viewEditorial, "s-schedule": viewCalendar,
   "s-team": viewTeam, "p-overview": viewPartner
 });
 
 /* ────────────── navigation by role ────────────── */
 function navFor(role) {
   const studioHead = [{ sec: "Studio" }, { id: "s-overview", icon: "◈", label: "Overview" }, { id: "s-inbox", icon: "📬", label: "Inbox" }];
-  const queueNav = { id: "s-queue", icon: "🗂", label: "Queue", open: true, children: [{ id: "s-directory", icon: "🌿", label: "Directory" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-library", icon: "📚", label: "Library" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }] };
+  const queueNav = { id: "s-queue", icon: "🗂", label: "Queue", open: true, children: [{ id: "s-directory", icon: "🌿", label: "Directory" }, { id: "s-editorial", icon: "✍🏾", label: "Editorial" }, { id: "s-library", icon: "📚", label: "Library" }, { id: "s-calendar", icon: "🗓", label: "Calendar" }, { id: "s-events", icon: "🎟", label: "KIN Events" }] };
   const studio = studioHead.concat([queueNav]);
   const mySpace = communityNav.filter(i => i.id !== "c-overview");
   if (role === "admin") {

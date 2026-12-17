@@ -460,6 +460,61 @@
 </style>
 <style>html.embed nav,html.embed footer{display:none!important}</style>
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<style>
+  html { scroll-behavior: smooth; }
+  .dp-section { scroll-margin-top: calc(var(--navh, 4rem) + 4.5rem); }
+  nav { background: #0D0A06; }
+  #library .card-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  html.embed nav { background: none; }
+  html.embed .dp-section { scroll-margin-top: 4.5rem; }
+
+  /* jump bar */
+  .jump { position: sticky; top: var(--navh, 3.9rem); z-index: 90; background: rgba(13,10,6,0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  html.embed .jump { top: 0; }
+  .jump-in { max-width: 1200px; margin: 0 auto; padding: 0.7rem 3rem; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+  .jump-in::-webkit-scrollbar { display: none; }
+  .jump a { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blush); opacity: 0.65; text-decoration: none; padding: 0.5rem 0.95rem; border: 1px solid transparent; border-radius: 20px; white-space: nowrap; transition: opacity .2s, background .2s; }
+  .jump a:hover { opacity: 1; }
+  .jump a.on { opacity: 1; color: var(--cream); background: var(--rose-light); border-color: rgba(139,58,92,0.4); }
+
+  /* whole card is clickable */
+  .clickable { cursor: pointer; }
+  .clickable .dp-card-link::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+  .clickable:focus-within { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .clickable:hover .dp-card-link { opacity: 1; }
+  .soon { font-family: 'Space Mono', monospace; font-size: 0.45rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blush); opacity: 0.35; }
+
+  /* health sections */
+  .guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-bottom: 1.5rem; }
+  .guide .dp-card:hover { transform: none; }
+  .facts { list-style: none; margin: 0.4rem 0 1rem; }
+  .facts li { font-size: 1.02rem; color: var(--blush); opacity: 0.85; line-height: 1.65; padding: 0.55rem 0 0.55rem 1.2rem; border-bottom: 1px solid rgba(139,58,92,0.1); position: relative; }
+  .facts li::before { content: "✦"; position: absolute; left: 0; top: 0.95rem; color: var(--rose); font-size: 0.6rem; }
+  .facts li:last-child { border-bottom: none; }
+  .facts strong { color: var(--cream); font-weight: 600; }
+  .facts a, .alert a { color: var(--ochre); }
+  .src { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.06em; line-height: 1.9; color: var(--blush); opacity: 0.6; }
+  .src a { color: var(--rose); text-decoration: none; border-bottom: 1px solid rgba(139,58,92,0.3); }
+  .src a:hover { color: var(--cream); }
+  .alert { background: rgba(200,115,42,0.07); border: 1px solid rgba(200,115,42,0.25); border-radius: 12px; padding: 1rem 1.3rem; color: var(--blush); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
+  .disclaimer { font-size: 0.95rem; font-style: italic; color: var(--blush); opacity: 0.55; line-height: 1.7; max-width: 760px; }
+
+  /* cycle strip */
+  .cycle-strip { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; margin: 1rem 0 0.8rem; }
+  .cd { aspect-ratio: 1; border-radius: 4px; background: rgba(245,237,216,0.06); font-family: 'Space Mono', monospace; font-size: 0.55rem; display: flex; align-items: center; justify-content: center; color: var(--blush); opacity: 0.8; }
+  .cd.p { background: rgba(139,58,92,0.6); color: var(--cream); opacity: 1; }
+  .cd.ov { background: var(--ochre); color: var(--night); opacity: 1; font-weight: 700; }
+  .cycle-key { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; font-size: 0.95rem; color: var(--blush); opacity: 0.8; margin-bottom: 0.8rem; }
+  .cycle-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cycle-key i { width: 0.9rem; height: 0.9rem; border-radius: 3px; display: inline-block; }
+  .k-p { background: rgba(139,58,92,0.6); } .k-ov { background: var(--ochre); }
+  .cycle-note { font-size: 1rem; color: var(--blush); opacity: 0.7; line-height: 1.7; max-width: 760px; }
+
+  @media (max-width: 768px) {
+    .jump-in { padding: 0.6rem 1.5rem; }
+    .cycle-strip { grid-template-columns: repeat(14, 1fr); }
+  }
+</style>
 </head>
 <body>
 
@@ -491,9 +546,22 @@
     "For too long, our bodies have been politicised, pathologised and policed. Divine Play is the space where we reclaim them — through honest conversation, conscious relating, ancestral wisdom and the understanding that <em>pleasure is not a luxury</em>. It is a birthright."
   </blockquote>
 </div>
+<!-- JUMP BAR -->
+<div class="jump" id="jump">
+  <div class="jump-in">
+    <a href="#editorial">Editorial</a>
+    <a href="#library">Library</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#directory">Directory</a>
+    <a href="#cycle">Cycle &amp; Fertility</a>
+    <a href="#mens-health">Men's Health</a>
+    <a href="#store">Store</a>
+    <a href="#research">Research</a>
+  </div>
+</div>
 
 <!-- EDITORIAL -->
-<div class="dp-section">
+<div class="dp-section" id="editorial">
   <div class="wrap">
     <span class="section-label">✦ Editorial</span>
     <h2 class="section-title">The <em>Conversations</em><br>We're Not Having</h2>
@@ -508,11 +576,11 @@
       <div class="feed-excerpt">What happens when the therapist is also the subject? This dissertation sits at the intersection of race, sexuality, power and the therapeutic relationship — exploring what BDSM practice can teach us about consent, identity and healing, and what counselling training taught me about myself.</div>
       <div class="feed-footer">
         <span class="feed-byline">Jai F. — Integrative Counsellor & Researcher</span>
-        <a href="#" class="dp-card-link">Read on portfolio →</a>
+        <span class="soon">Link coming soon</span>
       </div>
     </div>
 
-    <div class="feed-item">
+    <div class="feed-item clickable">
       <div class="feed-meta">
         <span class="feed-tag">🎙 Podcast · Decisions Decisions</span>
         <span class="feed-date">Episode 386</span>
@@ -521,11 +589,11 @@
       <div class="feed-excerpt">A conversation about play, pleasure and what it means to approach intimacy with the same intentionality and discipline as an elite athlete. What would it look like to train for connection the way Olympians train for performance?</div>
       <div class="feed-footer">
         <span class="feed-byline">Decisions Decisions Podcast</span>
-        <a href="https://www.youtube.com/watch?v=fi2E5esr5UY&t=3877s" class="dp-card-link" target="_blank" rel="noopener">Listen now →</a>
+        <a href="https://www.youtube.com/watch?v=fi2E5esr5UY&amp;t=3877s" class="dp-card-link" target="_blank" rel="noopener">Listen now →</a>
       </div>
     </div>
 
-    <div class="feed-item">
+    <div class="feed-item clickable">
       <div class="feed-meta">
         <span class="feed-tag">📚 Featured Read</span>
         <span class="feed-date">Shan Boodram</span>
@@ -539,7 +607,7 @@
     </div>
 
     <!-- SHAN BOODRAM -->
-    <div class="feed-item">
+    <div class="feed-item clickable">
       <div class="feed-meta">
         <span class="feed-tag">🎙 Video · Shan Boodram</span>
         <span class="feed-date">Shan Boodram</span>
@@ -548,7 +616,7 @@
       <div class="feed-excerpt">Shan Boodram on the patterns we mistake for chemistry — why we're drawn to people who feel familiar rather than healthy, and how to tell the difference. Essential viewing for anyone doing the work on themselves.</div>
       <div class="feed-footer">
         <span class="feed-byline">Shan Boodram</span>
-        <a href="https://www.youtube.com/watch?v=YDXe2A4kSwk&t=2586s" class="dp-card-link" target="_blank" rel="noopener">Watch now →</a>
+        <a href="https://www.youtube.com/watch?v=YDXe2A4kSwk&amp;t=2586s" class="dp-card-link" target="_blank" rel="noopener">Watch now →</a>
       </div>
     </div>
 
@@ -560,7 +628,7 @@
       <div class="feed-excerpt">Shan Boodram and DeWanda Wise on the conversations we don't have early enough in relationships — what compatibility actually means beyond surface-level attraction and shared taste in music.</div>
       <div class="feed-footer">
         <span class="feed-byline">Shan Boodram × DeWanda Wise</span>
-        <a href="#" class="dp-card-link">Listen now →</a>
+        <span class="soon">Link coming soon</span>
       </div>
     </div>
 
@@ -572,7 +640,7 @@
       <div class="feed-excerpt">Seema Anand on the ancient erotic wisdom traditions of South Asia — the Kama Sutra not as a sex manual but as a philosophy of pleasure, connection and the art of living fully. Reclaiming ancestral knowledge about the body.</div>
       <div class="feed-footer">
         <span class="feed-byline">Seema Anand · Storyteller & Mythologist</span>
-        <a href="#" class="dp-card-link">Watch now →</a>
+        <span class="soon">Link coming soon</span>
       </div>
     </div>
 
@@ -593,36 +661,41 @@
 
 <hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
 
-<!-- DIRECTORY -->
-<div class="dp-section">
+<!-- READING SHELF -->
+<div class="dp-section" id="library">
   <div class="wrap">
-    <span class="section-label">🌹 Directory</span>
-    <h2 class="section-title">Conscious Intimacy <em>Practitioners</em></h2>
-    <p class="section-desc">Somatic intimacy coaches, psychosexual therapists, sex-positive counsellors and conscious relating practitioners. Vetted, culturally aware, trauma-informed.</p>
+    <span class="section-label">📚 Library</span>
+    <h2 class="section-title">Where to <em>Begin</em></h2>
+    <p class="section-desc">Books on pleasure, desire, consent and the body, chosen by KIN-NECT. We earn a small commission on purchases through Bookshop.org, at no extra cost to you, and it supports independent bookshops.</p>
 
     <div class="card-grid">
 
-      <div class="dp-card">
-        <span class="dp-card-tag">Psychosexual Therapy · London</span>
-        <div class="dp-card-title">JF Therapy</div>
-        <div class="dp-card-sub">Jai F. — Integrative Counsellor</div>
-        <div class="dp-card-body">Integrative counselling with a psychosexual specialism. Working with identity, intimacy, BDSM, conscious relating and the intersections of race and sexuality. Culturally competent, trauma-informed.</div>
-        <a href="directory.html" class="dp-card-link">Book a session →</a>
+      <div class="dp-card clickable">
+        <span class="dp-card-tag">Book · Shan Boodram</span>
+        <div class="dp-card-title">The Game of Desire</div>
+        <div class="dp-card-body">Five secrets to dating with intention. A sexologist and educator on self-knowledge, communication and genuine desire.</div>
+        <a href="https://uk.bookshop.org/a/17452/9780062952547" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
       </div>
 
-      <div class="dp-card">
-        <span class="dp-card-tag">Womb Work · Somatic Healing · London</span>
-        <div class="dp-card-title">Nao</div>
-        <div class="dp-card-sub">Womb Work Practitioner</div>
-        <div class="dp-card-body">Somatic womb work — connecting to the body's wisdom, releasing stored trauma and returning to cyclical living. Gatherings, 1-2-1 sessions and community healing circles.</div>
-        <a href="#" class="dp-card-link">Find out more →</a>
+      <div class="dp-card clickable">
+        <span class="dp-card-tag">Book · adrienne maree brown</span>
+        <div class="dp-card-title">Pleasure Activism</div>
+        <div class="dp-card-body">The politics of feeling good. Pleasure as a source of liberation and a practice for building justice, from a Black queer feminist writer and organiser.</div>
+        <a href="https://uk.bookshop.org/a/17452/9781849353267" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
       </div>
 
-      <div class="dp-card" style="opacity:0.6;border-style:dashed;">
-        <span class="dp-card-tag">Sex Educator · Coming</span>
-        <div class="dp-card-title">Your educator here</div>
-        <div class="dp-card-body">Sex educators, intimacy coaches and conscious relating facilitators. This space is being curated carefully.</div>
-        <a href="directory.html#submit" class="dp-card-link">Submit a listing →</a>
+      <div class="dp-card clickable">
+        <span class="dp-card-tag">Book · Emily Nagoski</span>
+        <div class="dp-card-title">Come As You Are</div>
+        <div class="dp-card-body">The science of sexual wellbeing, explained with warmth and clarity. Context, stress and desire, and why there is no one “normal”.</div>
+        <a href="https://uk.bookshop.org/a/17452/9781925228014" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
+      </div>
+
+      <div class="dp-card clickable">
+        <span class="dp-card-tag">Book · Audre Lorde</span>
+        <div class="dp-card-title">Sister Outsider</div>
+        <div class="dp-card-body">Essays and speeches, including “Uses of the Erotic”, Lorde’s foundational case for the erotic as a source of power and knowledge.</div>
+        <a href="https://uk.bookshop.org/a/17452/9780241410509" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
       </div>
 
     </div>
@@ -632,9 +705,9 @@
 <hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
 
 <!-- EVENTS -->
-<div class="dp-section">
+<div class="dp-section" id="calendar">
   <div class="wrap">
-    <span class="section-label">🎟 Events</span>
+    <span class="section-label">🗓 Calendar</span>
     <h2 class="section-title">Conscious <em>Gatherings</em></h2>
     <p class="section-desc">Boundaried spaces for exploring intimacy, pleasure and relating. Workshops, conversations, somatic experiences — thoughtful and safe.</p>
 
@@ -663,41 +736,36 @@
 
 <hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
 
-<!-- READING SHELF -->
-<div class="dp-section">
+<!-- DIRECTORY -->
+<div class="dp-section" id="directory">
   <div class="wrap">
-    <span class="section-label">📚 Reading Shelf</span>
-    <h2 class="section-title">Where to <em>Begin</em></h2>
-    <p class="section-desc">Books on pleasure, desire, consent and the body, chosen by KIN-NECT. We earn a small commission on purchases through Bookshop.org, at no extra cost to you, and it supports independent bookshops.</p>
+    <span class="section-label">🌹 Directory</span>
+    <h2 class="section-title">Conscious Intimacy <em>Practitioners</em></h2>
+    <p class="section-desc">Somatic intimacy coaches, psychosexual therapists, sex-positive counsellors and conscious relating practitioners. Vetted, culturally aware, trauma-informed.</p>
 
     <div class="card-grid">
 
-      <div class="dp-card">
-        <span class="dp-card-tag">Book · Shan Boodram</span>
-        <div class="dp-card-title">The Game of Desire</div>
-        <div class="dp-card-body">Five secrets to dating with intention. A sexologist and educator on self-knowledge, communication and genuine desire.</div>
-        <a href="https://uk.bookshop.org/a/17452/9780062952547" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
+      <div class="dp-card clickable">
+        <span class="dp-card-tag">Psychosexual Therapy · London</span>
+        <div class="dp-card-title">JF Therapy</div>
+        <div class="dp-card-sub">Jai F. — Integrative Counsellor</div>
+        <div class="dp-card-body">Integrative counselling with a psychosexual specialism. Working with identity, intimacy, BDSM, conscious relating and the intersections of race and sexuality. Culturally competent, trauma-informed.</div>
+        <a href="directory.html" class="dp-card-link">Book a session →</a>
       </div>
 
       <div class="dp-card">
-        <span class="dp-card-tag">Book · adrienne maree brown</span>
-        <div class="dp-card-title">Pleasure Activism</div>
-        <div class="dp-card-body">The politics of feeling good. Pleasure as a source of liberation and a practice for building justice, from a Black queer feminist writer and organiser.</div>
-        <a href="https://uk.bookshop.org/a/17452/9781849353267" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
+        <span class="dp-card-tag">Womb Work · Somatic Healing · London</span>
+        <div class="dp-card-title">Nao</div>
+        <div class="dp-card-sub">Womb Work Practitioner</div>
+        <div class="dp-card-body">Somatic womb work — connecting to the body's wisdom, releasing stored trauma and returning to cyclical living. Gatherings, 1-2-1 sessions and community healing circles.</div>
+        <span class="soon">Link coming soon</span>
       </div>
 
-      <div class="dp-card">
-        <span class="dp-card-tag">Book · Emily Nagoski</span>
-        <div class="dp-card-title">Come As You Are</div>
-        <div class="dp-card-body">The science of sexual wellbeing, explained with warmth and clarity. Context, stress and desire, and why there is no one “normal”.</div>
-        <a href="https://uk.bookshop.org/a/17452/9781982165314" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
-      </div>
-
-      <div class="dp-card">
-        <span class="dp-card-tag">Book · Audre Lorde</span>
-        <div class="dp-card-title">Sister Outsider</div>
-        <div class="dp-card-body">Essays and speeches, including “Uses of the Erotic”, Lorde’s foundational case for the erotic as a source of power and knowledge.</div>
-        <a href="https://uk.bookshop.org/a/17452/9780241503706" class="dp-card-link" target="_blank" rel="noopener sponsored">Find the book →</a>
+      <div class="dp-card clickable" style="opacity:0.6;border-style:dashed;">
+        <span class="dp-card-tag">Sex Educator · Coming</span>
+        <div class="dp-card-title">Your educator here</div>
+        <div class="dp-card-body">Sex educators, intimacy coaches and conscious relating facilitators. This space is being curated carefully.</div>
+        <a href="directory.html#submit" class="dp-card-link">Submit a listing →</a>
       </div>
 
     </div>
@@ -706,8 +774,137 @@
 
 <hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
 
+<!-- CYCLE & FERTILITY -->
+<div class="dp-section" id="cycle">
+  <div class="wrap">
+    <span class="section-label">🌙 Cycle &amp; Fertility</span>
+    <h2 class="section-title">Know Your <em>Cycle</em></h2>
+    <p class="section-desc">A plain-language guide to the menstrual cycle and to trying for a baby, built on UK guidance from the NHS, NICE and Tommy's. It is for anyone who has a cycle.</p>
+
+    <div class="dp-card" style="margin-bottom:1.2rem;">
+      <span class="dp-card-tag">A typical 28-day cycle · yours may differ</span>
+      <div class="cycle-strip" role="img" aria-label="A 28-day cycle: period on days 1 to 5, ovulation around day 14"><span class="cd p">1</span><span class="cd p">2</span><span class="cd p">3</span><span class="cd p">4</span><span class="cd p">5</span><span class="cd">6</span><span class="cd">7</span><span class="cd">8</span><span class="cd">9</span><span class="cd">10</span><span class="cd">11</span><span class="cd">12</span><span class="cd">13</span><span class="cd ov">14</span><span class="cd">15</span><span class="cd">16</span><span class="cd">17</span><span class="cd">18</span><span class="cd">19</span><span class="cd">20</span><span class="cd">21</span><span class="cd">22</span><span class="cd">23</span><span class="cd">24</span><span class="cd">25</span><span class="cd">26</span><span class="cd">27</span><span class="cd">28</span></div>
+      <div class="cycle-key"><span><i class="k-p"></i>Period (how long it lasts varies)</span><span><i class="k-ov"></i>Ovulation, usually about 14 days before your next period starts</span></div>
+      <p class="cycle-note">Count from the first day of one period to the first day of the next. The NHS says the average is about 28 days, and regular cycles from 21 to 35 days are normal. If your cycle is shorter or longer, ovulation moves with it.</p>
+    </div>
+
+    <div class="guide">
+
+      <div class="dp-card">
+        <span class="dp-card-tag">Understanding the cycle</span>
+        <div class="dp-card-title">What is happening and when</div>
+        <ul class="facts">
+          <li>Ovulation is when an egg is released. It is usually about 14 days before your next period, but it depends on how long your cycle is.</li>
+          <li>You cannot get pregnant if ovulation does not happen.</li>
+          <li>The NHS says sperm can survive inside the body for up to 7 days, so your fertile time starts before ovulation, not on the day.</li>
+          <li>Around ovulation, vaginal discharge usually becomes thinner and stretchy, a bit like raw egg white.</li>
+          <li>Tracking your own pattern helps you learn what is normal for you. If it changes, or your periods stop, speak to a GP.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener">NHS, periods and fertility ↗</a> · <a href="https://tommys.org/pregnancy-information/planning-a-pregnancy/how-to-get-pregnant/understanding-your-menstrual-cycle" target="_blank" rel="noopener">Tommy's ↗</a></p>
+      </div>
+
+      <div class="dp-card">
+        <span class="dp-card-tag">If you're trying for a baby</span>
+        <div class="dp-card-title">What UK guidance says</div>
+        <ul class="facts">
+          <li><strong>Folic acid:</strong> take a 400 microgram tablet every day while you are trying, and until you are 12 weeks pregnant.</li>
+          <li>Some people need a higher dose (5mg, on prescription), for example with diabetes, epilepsy, a family history of neural tube defects, a BMI over 30, or sickle cell or thalassaemia. Ask your GP.</li>
+          <li><strong>Vitamin D:</strong> the NHS also recommends it. A pharmacist can advise on a supplement suitable for pregnancy.</li>
+          <li><strong>Alcohol:</strong> the safest approach when pregnant or trying is not to drink at all.</li>
+          <li>A healthy diet, a healthy weight and stopping smoking all help. Do not stop a prescribed medicine without talking to your GP first.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/" target="_blank" rel="noopener">NHS, trying to get pregnant ↗</a> · <a href="https://nidirect.gov.uk/node/1986" target="_blank" rel="noopener">NI Direct ↗</a></p>
+      </div>
+
+      <div class="dp-card">
+        <span class="dp-card-tag">When to ask for help</span>
+        <div class="dp-card-title">See a GP if</div>
+        <ul class="facts">
+          <li>You have been trying to get pregnant for over a year.</li>
+          <li>You are 36 or over, or you already know there may be a fertility problem. See a GP sooner.</li>
+          <li>You have a long-term condition such as diabetes and want advice before getting pregnant.</li>
+          <li>There is a risk of passing on a condition such as sickle cell disease to your baby.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/" target="_blank" rel="noopener">NHS ↗</a> · <a href="https://www.ekhuft.nhs.uk/patients-and-visitors/services/pregnancy-and-childbirth/before-your-pregancy/trying/" target="_blank" rel="noopener">East Kent NHS Trust ↗</a></p>
+      </div>
+
+    </div>
+
+    <p class="alert">Looking for support alongside the medical side? Womb work and somatic practitioners are listed in the <a href="#directory">Directory</a>. They are a complement to your GP, not a replacement.</p>
+    <p class="disclaimer">General information for adults, based on NHS, NICE and Tommy's guidance as checked in December 2026. It is not medical advice. Guidance changes, so follow the links for the latest.</p>
+  </div>
+</div>
+
+<hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
+
+<!-- MEN'S HEALTH -->
+<div class="dp-section" id="mens-health">
+  <div class="wrap">
+    <span class="section-label">🌿 Men's Health</span>
+    <h2 class="section-title">Men's <em>Health</em></h2>
+    <p class="section-desc">Prostate, testicles, fertility and mental health, using UK guidance from the NHS, Prostate Cancer UK and Cancer Research UK. It applies to anyone with a prostate or testicles.</p>
+
+    <div class="guide">
+
+      <div class="dp-card">
+        <span class="dp-card-tag">Prostate · Black men's risk</span>
+        <div class="dp-card-title">Know your risk, and ask</div>
+        <ul class="facts">
+          <li>About 1 in 4 Black men will be diagnosed with prostate cancer in their lifetime, compared with about 1 in 8 white men.</li>
+          <li>Prostate Cancer UK strongly recommends that Black men talk to their GP about their risk and the PSA blood test from the age of 45. You can talk to them at any age if you are worried, or if weeing changes or becomes painful.</li>
+          <li>There is no national screening programme, so you will not be invited. You have to ask.</li>
+          <li>The PSA test has advantages and disadvantages. Talk them through with your GP or practice nurse. If your GP will not discuss it, you can ask to see another GP.</li>
+          <li><strong>2026 update:</strong> the UK National Screening Committee confirmed targeted screening for men aged 45 to 61 with a BRCA2 gene change and a family history of cancer, with the rollout expected in 2027. For Black men it says it is uncertain whether screening would do more good than harm, and the TRANSFORM trial is being expanded to invite all eligible Black men.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://prostatecanceruk.org/black-community" target="_blank" rel="noopener">Prostate Cancer UK ↗</a> · <a href="https://news.cancerresearchuk.org/2026/05/28/uk-nsc-recommends-prostate-cancer-screening-for-men-with-a-brca2-gene-change-and-family-history-of-cancer/" target="_blank" rel="noopener">Cancer Research UK ↗</a> · <a href="https://www.gov.uk/government/news/major-expansion-of-research-and-treatment-for-prostate-cancer" target="_blank" rel="noopener">GOV.UK ↗</a></p>
+      </div>
+
+      <div class="dp-card">
+        <span class="dp-card-tag">Testicular health</span>
+        <div class="dp-card-title">Get to know what's normal</div>
+        <ul class="facts">
+          <li>The NHS suggests checking your testicles regularly, around once a month, during or after a warm bath or shower. They should feel smooth and firm, but not hard.</li>
+          <li>Look and feel for lumps or swellings, changes in size, weight or shape, or anything that is not normal for you. It is common for one testicle to be slightly bigger or hang lower.</li>
+          <li>Cancer Research UK adds that there is no good evidence for any set routine. What matters is knowing your own body and getting changes checked.</li>
+          <li>Most lumps are not serious, but always see a GP. Do not try to diagnose it yourself.</li>
+          <li><strong>Emergency:</strong> sudden, severe pain in a testicle needs A&amp;E straight away, or call 999.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.nhs.uk/conditions/how-to-check-your-testicles/" target="_blank" rel="noopener">NHS, how to check ↗</a> · <a href="https://www.nhs.uk/conditions/testicle-lumps-and-swellings/" target="_blank" rel="noopener">NHS, lumps ↗</a> · <a href="https://about-cancer.cancerresearchuk.org/about-cancer/testicular-cancer/getting-diagnosed/finding-early" target="_blank" rel="noopener">CRUK ↗</a></p>
+      </div>
+
+      <div class="dp-card">
+        <span class="dp-card-tag">Fertility · sperm health</span>
+        <div class="dp-card-title">What helps, what to check</div>
+        <ul class="facts">
+          <li>The UK Chief Medical Officers advise no more than 14 units of alcohol a week, spread over 3 days or more. Drinking excessively can affect sperm quality.</li>
+          <li>Smoking is linked to poorer semen quality. Stopping helps your general health too.</li>
+          <li>Being a healthy weight helps. Anabolic steroids and some recreational drugs can lower sperm quality.</li>
+          <li>If you have been trying for a baby for a year, see a GP. They can arrange tests, including a semen analysis.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://nhs.uk/common-health-questions/mens-health/how-can-i-improve-my-chances-of-becoming-a-dad/" target="_blank" rel="noopener">NHS ↗</a> · <a href="https://www.nhs.uk/conditions/low-sperm-count/" target="_blank" rel="noopener">NHS, low sperm count ↗</a> · <a href="https://www.nice.org.uk/guidance/ng257/chapter/Advice-about-factors-that-can-affect-fertility" target="_blank" rel="noopener">NICE ↗</a></p>
+      </div>
+
+      <div class="dp-card">
+        <span class="dp-card-tag">Mind and body</span>
+        <div class="dp-card-title">Check in with yourself</div>
+        <ul class="facts">
+          <li>If your mood, sleep or stress has been heavy for a while, talk to your GP. The NHS mental health pages explain the options, including talking therapies.</li>
+          <li>The Samaritans are free, any time, on <a href="tel:116123">116 123</a>.</li>
+          <li>If you are in England and aged 40 to 74, ask about a free NHS Health Check, which looks at things like blood pressure and cholesterol.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.nhs.uk/mental-health/" target="_blank" rel="noopener">NHS mental health ↗</a> · <a href="https://www.samaritans.org/" target="_blank" rel="noopener">Samaritans ↗</a> · <a href="https://www.nhs.uk/conditions/nhs-health-check/" target="_blank" rel="noopener">NHS Health Check ↗</a></p>
+      </div>
+
+    </div>
+
+    <p class="disclaimer">General information for adults, based on NHS, NICE, Prostate Cancer UK and Cancer Research UK guidance as checked in December 2026. It is not medical advice. Guidance changes, so follow the links for the latest.</p>
+  </div>
+</div>
+
+<hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
+
 <!-- STORE -->
-<div class="dp-section">
+<div class="dp-section" id="store">
   <div class="wrap">
     <span class="section-label">🛍 Store</span>
     <h2 class="section-title">Conscious <em>Products</em></h2>
@@ -766,7 +963,7 @@
 <hr class="divider" style="margin: 0; border-color: rgba(139,58,92,0.1);">
 
 <!-- RESEARCH -->
-<div class="dp-section">
+<div class="dp-section" id="research">
   <div class="wrap">
     <span class="section-label">🔬 Research</span>
     <h2 class="section-title">Evidence for <em>Change</em></h2>
@@ -784,7 +981,7 @@
         <div class="dp-card-title">From Pleasure to Practice</div>
         <div class="dp-card-sub">Jai F. — Available on portfolio</div>
         <div class="dp-card-body">An auto-ethnographic navigation of the intersections between BDSM, racial identity and counselling training. Original research sitting at the frontier of psychosexual and psychodynamic practice.</div>
-        <a href="#" class="dp-card-link">Read on portfolio →</a>
+        <span class="soon">Link coming soon</span>
       </div>
 
       <div class="dp-card" style="opacity:0.6;border-style:dashed;">
@@ -803,5 +1000,26 @@
   <p style="font-family:'Space Mono',monospace;font-size:0.45rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--rose);opacity:0.4;margin-top:1rem;">18+ · Trauma-informed · Culturally rooted ✦</p>
 </footer>
 
+<script>
+(function () {
+  var bar = document.getElementById("jump"); if (!bar) return;
+  function setNav() { var n = document.querySelector("nav"); var h = (n && getComputedStyle(n).display !== "none") ? Math.round(n.getBoundingClientRect().height) : 0; document.documentElement.style.setProperty("--navh", h + "px"); }
+  setNav(); window.addEventListener("resize", setNav);
+  var links = [].slice.call(bar.querySelectorAll("a"));
+  var map = {}; links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+  function setOn(id) {
+    links.forEach(function (a) { a.classList.toggle("on", a === map[id]); });
+    var a = map[id], row = bar.querySelector(".jump-in");
+    if (a && row && row.scrollWidth > row.clientWidth) row.scrollLeft = a.offsetLeft - 40;
+  }
+  function onScroll() {
+    var y = (window.scrollY || document.documentElement.scrollTop) + 160, cur = null;
+    secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    setOn(cur);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
 </body>
 </html>
